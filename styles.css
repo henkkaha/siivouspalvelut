@@ -7,6 +7,7 @@ button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,te
 button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:inherit;text-decoration:none}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
 button{touch-action:manipulation}img{max-width:100%;display:block}
+.icon-arrow{display:inline-block;width:16px;height:16px;flex-shrink:0;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.045em}h1,h2{font-weight:900}p{overflow-wrap:break-word}
 .container{width:min(calc(100% - 80px),var(--container));margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

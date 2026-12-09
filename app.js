@@ -111,7 +111,7 @@
     if (tags.length > 1) tags.push('<button class="clear-filters" type="button" data-action="clear-filters">Poista rajaukset</button>');
     el.filters.innerHTML = tags.join('');
     if (!filtered.length) {
-      el.grid.innerHTML = '<div class="empty-state"><h3>Sopivia yrityksiä ei vielä löytynyt.</h3><p>Kokeile toista kaupunkia tai laajempaa palveluhakua. Ensimmäisen julkaisun yrityslista ei vielä kata koko Suomea.</p><button class="button button-dark" type="button" data-action="clear-filters">Näytä kaikki yritykset <span aria-hidden="true">↗</span></button></div>';
+      el.grid.innerHTML = '<div class="empty-state"><h3>Sopivia yrityksiä ei vielä löytynyt.</h3><p>Kokeile toista kaupunkia tai laajempaa palveluhakua. Ensimmäisen julkaisun yrityslista ei vielä kata koko Suomea.</p><button class="button button-dark" type="button" data-action="clear-filters">Näytä kaikki yritykset <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button></div>';
     } else {
       el.grid.innerHTML = filtered.map(renderCard).join('');
     }
@@ -130,7 +130,7 @@
       '<p class="card-location"><svg aria-hidden="true" viewBox="0 0 16 19"><path d="M14 7c0 4-6 10-6 10S2 11 2 7a6 6 0 1 1 12 0Z"/><circle cx="8" cy="7" r="2"/></svg><span>' + escapeHTML(places || 'Tarkista toiminta-alue yritykseltä') + '</span></p>' +
       '<div class="card-metrics"><div><span class="card-metric-label">Hintatieto</span><span class="card-metric-value' + (hasPrice(company) ? ' has-price' : '') + '">' + escapeHTML(priceLabel(company)) + '</span>' + (hasPrice(company) && company.priceNote ? '<p class="card-metric-note">' + escapeHTML(company.priceNote) + '</p>' : '') + '</div>' +
       '<div><span class="card-metric-label">Asiakasarviot</span><span class="card-metric-value">Avautuvat myöhemmin</span></div></div></div>' +
-      '<div class="card-actions"><button type="button" class="card-profile" data-action="profile" data-id="' + escapeHTML(company.id) + '">Tutustu yritykseen <span aria-hidden="true">↗</span></button><label class="compare-label"><input type="checkbox" data-compare="' + escapeHTML(company.id) + '" ' + (selected ? 'checked ' : '') + ((!selected && state.selected.size >= 3) ? 'disabled ' : '') + 'aria-label="Lisää ' + escapeHTML(company.name) + ' vertailuun">Vertailuun</label></div>' +
+      '<div class="card-actions"><button type="button" class="card-profile" data-action="profile" data-id="' + escapeHTML(company.id) + '">Tutustu yritykseen <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button><label class="compare-label"><input type="checkbox" data-compare="' + escapeHTML(company.id) + '" ' + (selected ? 'checked ' : '') + ((!selected && state.selected.size >= 3) ? 'disabled ' : '') + 'aria-label="Lisää ' + escapeHTML(company.name) + ' vertailuun">Vertailuun</label></div>' +
       '<p class="card-source">' + (checked ? 'Julkiset tiedot tarkistettu ' + escapeHTML(checked) : 'Tiedot yrityksen julkisilta verkkosivuilta') + '</p></article>';
   }
 
@@ -191,9 +191,9 @@
     var source = sourceURL(company);
     var checked = dateLabel(company.checkedAt);
     var actions = '';
-    if (email) actions += '<button type="button" class="button button-dark" data-action="quote" data-id="' + escapeHTML(company.id) + '">Valmistele tarjouspyyntö <span aria-hidden="true">↗</span></button>';
+    if (email) actions += '<button type="button" class="button button-dark" data-action="quote" data-id="' + escapeHTML(company.id) + '">Valmistele tarjouspyyntö <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button>';
     if (phone) actions += '<a class="button button-outline" href="tel:' + escapeHTML(phone) + '">Soita ' + escapeHTML(company.phone) + '</a>';
-    if (website) actions += '<a class="button button-outline" href="' + escapeHTML(website) + '" target="_blank" rel="noopener noreferrer">Yrityksen verkkosivuille <span aria-hidden="true">↗</span></a>';
+    if (website) actions += '<a class="button button-outline" href="' + escapeHTML(website) + '" target="_blank" rel="noopener noreferrer">Yrityksen verkkosivuille <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a>';
     var content = '<p class="profile-intro">' + escapeHTML(company.description || '') + '</p>' +
       '<dl class="profile-summary"><div><dt>Palvelut</dt><dd>' + company.services.map(function (key) { return escapeHTML(serviceLabel(key)); }).join('<br>') + '</dd></div>' +
       '<div><dt>Toiminta-alueet</dt><dd>' + escapeHTML(company.areas.join(', ') || 'Varmista yritykseltä') + '</dd></div>' +
@@ -202,7 +202,7 @@
       '<h3>Yhteys suoraan yritykseen</h3><p>Varmista yritykseltä saatavuus, tarkka palvelusisältö ja kokonaishinta. Sopimus syntyy sinun ja valitsemasi yrityksen välille.</p>' +
       '<div class="profile-contact">' + actions + '</div>' +
       (email ? '<p>Tarjouspyyntö avataan luonnoksena omaan sähköpostiohjelmaasi. Tarkistat ja lähetät viestin siellä itse.</p>' : '<p>Yrityksen julkista sähköpostiosoitetta ei ole vahvistettu tähän profiiliin. Voit soittaa tai käyttää yrityksen omaa yhteydenottolomaketta sen verkkosivulla.</p>') +
-      '<p class="profile-source">Profiili on koottu julkisista tiedoista' + (checked ? '. Tiedot tarkistettu ' + escapeHTML(checked) : '') + '. ' + (source ? '<a href="' + escapeHTML(source) + '" target="_blank" rel="noopener noreferrer">Katso alkuperäinen lähde ↗</a>' : '') + '<br>Yrityslistan tiedot eivät ole laatutodistus tai lupaus palvelun saatavuudesta.</p>';
+      '<p class="profile-source">Profiili on koottu julkisista tiedoista' + (checked ? '. Tiedot tarkistettu ' + escapeHTML(checked) : '') + '. ' + (source ? '<a href="' + escapeHTML(source) + '" target="_blank" rel="noopener noreferrer">Katso alkuperäinen lähde <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></a>' : '') + '<br>Yrityslistan tiedot eivät ole laatutodistus tai lupaus palvelun saatavuudesta.</p>';
     openDialog(company.name, content);
   }
 
@@ -215,7 +215,7 @@
       ['Hintatieto', function (company) { return '<strong>' + escapeHTML(priceLabel(company)) + '</strong>' + (hasPrice(company) && company.priceNote ? '<br>' + escapeHTML(company.priceNote) : ''); }],
       ['Asiakasarviot', function () { return 'Avautuvat myöhemmin'; }],
       ['Tietojen tarkistus', function (company) { return escapeHTML(dateLabel(company.checkedAt) || 'Julkiset verkkosivut'); }],
-      ['Yhteydenotto', function (company) { return '<button type="button" class="button button-dark" data-action="profile" data-id="' + escapeHTML(company.id) + '">Avaa profiili ↗</button>'; }]
+      ['Yhteydenotto', function (company) { return '<button type="button" class="button button-dark" data-action="profile" data-id="' + escapeHTML(company.id) + '">Avaa profiili <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></button>'; }]
     ];
     var html = '<p class="comparison-note">Vertailussa näkyvät yritysten julkiset tiedot. Pienellä näytöllä voit vierittää taulukkoa sivusuunnassa.</p><div class="comparison-scroller" tabindex="0" role="region" aria-label="Yritysten vertailutaulukko"><table class="comparison-table"><thead><tr><th scope="col">Vertailutieto</th>' +
       companies.map(function (company) { return '<th scope="col">' + escapeHTML(company.name) + '</th>'; }).join('') +
@@ -239,7 +239,7 @@
       '<div class="form-group"><label for="quote-email">Sähköposti *</label><input id="quote-email" name="email" type="email" required maxlength="160" autocomplete="email"></div>' +
       '<div class="form-group"><label for="quote-phone">Puhelin</label><input id="quote-phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>' +
       '<div class="form-group full"><label for="quote-message">Lisätiedot</label><textarea id="quote-message" name="message" rows="4" maxlength="1400" placeholder="Kerro kohteesta, tarpeistasi ja toivotusta palvelusisällöstä."></textarea><p class="form-help">Tietoja ei tallenneta sivustolle. Älä lisää arkaluonteisia tietoja.</p></div>' +
-      '<div class="form-submit"><button class="button button-dark" type="submit">Avaa sähköpostiluonnos ↗</button><button class="button button-outline" type="button" data-action="copy-quote">Kopioi tarjouspyyntö</button></div>' +
+      '<div class="form-submit"><button class="button button-dark" type="submit">Avaa sähköpostiluonnos <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></button><button class="button button-outline" type="button" data-action="copy-quote">Kopioi tarjouspyyntö</button></div>' +
       '<p id="quote-status" class="quote-status" role="status" aria-live="polite">Viestiä ei lähetetä automaattisesti. Tarkista ja lähetä luonnos sähköpostiohjelmassasi.</p></form>';
     openDialog('Tarjouspyyntö: ' + company.name, html);
   }
