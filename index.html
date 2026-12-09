@@ -11,9 +11,9 @@
   <meta property="og:description" content="Siivousyritysten vertailupalvelu. Sinä valitset yritykset.">
   <title>Siivouspalvelut.fi — Löydä luottosiivoojasi</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=b5bf087ca4">
+  <link rel="stylesheet" href="styles.css?v=b447186c91">
   <script src="compare-engine.js?v=f8e3ff990e" defer></script>
-  <script src="app.js?v=efcc627575" defer></script>
+  <script src="app.js?v=db47882110" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Siirry sisältöön</a>
@@ -24,7 +24,7 @@
       <nav class="main-nav" id="main-nav" aria-label="Päävalikko">
         <a href="#yritykset">Löydä siivous</a>
         <a href="#hintapuntari">Hintapuntari</a>
-        <a class="nav-company" href="#yrityksille">Yrityksille <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a>
+        <button class="nav-company" type="button" data-open="company">Yrityksille <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button>
       </nav>
     </div>
   </header>
@@ -33,9 +33,9 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> SIIVOUSYRITYSTEN VERTAILUPALVELU</p>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SIIVOUSYRITYSTEN VERTAILU</p>
           <h1 id="hero-title">Löydä<br>luottosiivoojasi.</h1>
-          <p class="hero-intro">Hinnat, asiakkaiden kokemukset ja olennaiset ehdot. Löydä omaan arkeesi sopiva siivousyritys.</p>
+          <p class="hero-intro">Vertaile hinnat ja arviot.</p>
           <form id="search-form" class="search-panel" role="search" aria-label="Etsi siivousyrityksiä">
             <div class="search-field">
               <span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-8h6v8"/></svg></span>
@@ -58,15 +58,10 @@
             </div>
             <button type="submit" class="button button-dark search-button">Vertaile yrityksiä <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button>
           </form>
-          <div class="hero-promises">
-            <span><span aria-hidden="true">✓</span> Maksuton vertailu</span>
-            <span><span aria-hidden="true">✓</span> Sinä valitset yritykset</span>
-            <span><span aria-hidden="true">✓</span> Yhteys suoraan</span>
-          </div>
+
         </div>
         <figure class="hero-visual">
           <img src="assets/brand-cleaners.webp" width="1122" height="1402" fetchpriority="high" alt="Kaksi iloista naissiivoojaa hiilenharmaissa työpaidoissa. Kuvitteelliset brändihahmot.">
-          <figcaption class="photo-caption">HYVÄ SIIVOUS.<br><span>ENEMMÄN ELÄMÄÄ.</span></figcaption>
         </figure>
       </div>
     </section>
@@ -74,8 +69,8 @@
     <section id="yritykset" class="section companies-section" aria-labelledby="companies-title">
       <div class="container">
         <div class="section-heading compact-heading">
-          <div><p class="eyebrow">HYVÄ VALINTA ALKAA TIEDOSTA</p><h2 id="companies-title">Vertaile. Valitse. Valmista.</h2></div>
-          <button class="text-button" type="button" data-open="methodology">Miten vertailu toimii?</button>
+          <div><h2 id="companies-title">Siivousyritykset</h2></div>
+          <button class="text-button" type="button" data-open="methodology">Vertailun perusteet</button>
         </div>
         <div class="comparison-basis" aria-label="Vertailun hintaperuste">
           <div class="basis-options" role="group" aria-label="Siivouksen tyyppi">
@@ -83,9 +78,9 @@
             <button type="button" class="basis-button" data-kind="oneoff" aria-pressed="false">Kertasiivous</button>
           </div>
           <div class="frequency-control" id="frequency-control"><label for="frequency-select">Kuinka usein?</label><select id="frequency-select"><option value="biweekly">Joka toinen viikko</option><option value="weekly">Viikoittain</option><option value="monthly">Kerran kuussa</option></select></div>
-          <span class="basis-note">Kuluttajahinnat ennen kotitalousvähennystä</span>
+          <span class="basis-note">Ennen kotitalousvähennystä</span>
         </div>
-        <section id="hintapuntari" class="price-benchmark" aria-label="Alueen hintapuntari"><div class="benchmark-loading">Hintapuntari muodostetaan yritysten hinnastoista.</div></section>
+        <section id="hintapuntari" class="price-benchmark" aria-label="Alueen hintapuntari"><div class="benchmark-loading">Hintapuntari</div></section>
         <div class="results-toolbar">
           <div class="results-count" id="results-count" role="status" aria-live="polite">Ladataan yrityksiä…</div>
           <div class="results-controls">
@@ -103,27 +98,7 @@
         <div id="company-grid" class="company-grid" aria-busy="true">
           <div class="loading-state"><span class="loading-dot"></span><p>Haetaan yritysten tietoja…</p></div>
         </div>
-        <p class="data-note">Hinnat ja ehdot perustuvat linkitettyihin lähteisiin. Varmista lopullinen tarjous ja saatavuus yritykseltä. <button class="inline-button" type="button" data-open="methodology">Katso vertailun perusteet.</button></p>
-      </div>
-    </section>
-
-    <section class="rating-explainer" id="arviointi" aria-labelledby="rating-title">
-      <div class="container rating-explainer-grid">
-        <div><p class="eyebrow">ASIAKKAAN PUOLELLA</p><h2 id="rating-title">Hyvä hinta.<br>Selkeät perusteet.</h2><p>Katso, mitä tiedetään ja mistä tieto tulee. Sinä päätät, mikä on tärkeintä.</p><button class="text-button" type="button" data-open="methodology">Näin arvioimme tietoja</button></div>
-        <div class="rating-pillars">
-          <article><span class="pillar-number">01</span><div><h3>Asiakkaiden kokemukset</h3><p>Google-arvioiden yhteydessä näkyvät lähde, arvioiden määrä ja toimipiste.</p></div></article>
-          <article><span class="pillar-number">02</span><div><h3>Tietojen avoimuus</h3><p>Selvitämme, löytyvätkö hinnat, lisäkulut, ehdot ja palvelusisältö.</p></div></article>
-          <article><span class="pillar-number">03</span><div><h3>Hinta suhteessa muihin</h3><p>Hintapuntari vertaa saman palvelun julkaistuja tuntihintoja valitulla alueella.</p></div></article>
-        </div>
-      </div>
-    </section>
-    <section class="own-reviews-strip"><div class="container"><div><span class="small-label">SEURAAVAKSI</span><h2>Sinun kokemuksellasi on merkitystä.</h2><p>Valmistelemme palvelun omia, siivouskokemukseen perustuvia asiakasarvioita.</p></div><button class="button button-outline" type="button" data-open="own-reviews">Näin omat arviot toimivat</button></div></section>
-    <section id="yrityksille" class="section company-offer-section" aria-labelledby="offer-title">
-      <div class="container">
-        <div class="company-offer">
-          <div><p class="eyebrow">SIIVOUSYRITYKSILLE</p><h2 id="offer-title">Onko tämä<br>sinun yrityksesi?</h2><p>Profiilin hallinta 50 €/vuosi on tulossa. Maksu ei vaikuta arvosanaan tai hakujärjestykseen.</p><button class="button button-light" type="button" data-open="company">Tutustu yritysprofiiliin <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button></div>
-          <div class="price-block"><span class="coming-label">TULOSSA</span><p class="price-amount">50<span>€</span></p><p class="price-period">vuodessa / yritysprofiili</p><div class="price-divider"></div><p>Perusprofiili ja näkyminen haussa säilyvät maksuttomina.</p></div>
-        </div>
+        <p class="data-note">Lisäkulut, ehdot ja lähteet löytyvät yrityksen tiedoista.</p>
       </div>
     </section>
 
@@ -131,9 +106,9 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-top"><a class="wordmark" href="./">SIIVOUSPALVELUT<span>.FI</span></a><p>Siivousyritysten vertailupalvelu.<br>Sinä teet valinnan.</p></div>
-      <div class="footer-bottom"><p>© <span id="current-year">2026</span> Siivouspalvelut.fi</p><div><button type="button" data-open="privacy">Tietosuoja</button><button type="button" data-open="methodology">Vertailun perusteet</button><a id="feedback-link" href="https://github.com/henkkaha/siivouspalvelut/issues/new" target="_blank" rel="noopener noreferrer">Ilmoita tietovirhe <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a></div></div>
-      <p class="footer-note">Brändikuvan henkilöt ovat kuvitteellisia tekoälyhahmoja. Tietovirhepalaute GitHubissa on julkinen: älä lisää henkilötietoja.</p>
+      <div class="footer-top"><a class="wordmark" href="./">SIIVOUSPALVELUT<span>.FI</span></a></div>
+      <div class="footer-bottom"><p>© <span id="current-year">2026</span> Siivouspalvelut.fi</p><div><button type="button" data-open="company">Yrityksille · 50 €/vuosi</button><button type="button" data-open="own-reviews">Omat asiakasarviot</button><button type="button" data-open="privacy">Tietosuoja</button><button type="button" data-open="methodology">Vertailun perusteet</button><a id="feedback-link" href="https://github.com/henkkaha/siivouspalvelut/issues/new" target="_blank" rel="noopener noreferrer">Ilmoita tietovirhe <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a></div></div>
+      <p class="footer-note">Brändikuva on tekoälyllä luotu. Julkiseen palautteeseen ei henkilötietoja.</p>
     </div>
   </footer>
 

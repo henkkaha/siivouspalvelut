@@ -295,3 +295,87 @@ h1,h2,h3,p,figure{margin:0}h1,h2,h3{line-height:1.04;letter-spacing:-.045em}h1,h
 @media(max-width:800px){.hero-visual{min-height:440px}}
 @media(max-width:580px){.hero-visual{min-height:0;height:210px}}
 @media(max-width:360px){.hero-visual{height:190px}}
+
+/* Compact comparison: name, price and review numbers. */
+body{background:#f5f2f4}
+.main-nav .nav-company{font:inherit;background:transparent;color:inherit;white-space:nowrap;display:inline-flex;align-items:center;gap:12px;line-height:1.5}
+.main-nav .nav-company span{margin-left:0}
+.hero-grid{min-height:440px}
+.hero-visual{min-height:440px}
+.hero-copy{padding:38px 0}
+.hero-intro{font-size:17px;margin-bottom:26px}
+.companies-section{background:#f5f2f4;padding:38px 0 42px}
+.compact-heading{margin-bottom:22px;gap:20px}
+.compact-heading h2{font-size:30px}
+.compact-heading .text-button{font-size:11px}
+.comparison-basis{margin-bottom:16px;gap:16px}
+.basis-options{background:#eae5e8}
+.basis-note{font-size:9px}
+.price-benchmark{padding:20px 24px;margin-bottom:24px;min-height:96px;border-color:#e9d8e0;background:#f5e5ed;border-radius:12px;flex-direction:row;align-items:center;gap:18px 30px}
+.benchmark-compact-title{display:flex;flex-direction:column;gap:5px;margin-right:auto}
+.benchmark-compact-title>.small-label{font-size:8px;letter-spacing:.09em}
+.benchmark-compact-title>strong{font-size:29px;font-weight:800;line-height:1.12;letter-spacing:-.05em}
+.benchmark-compact-title>strong>span{font-size:14px;letter-spacing:-.02em}
+.benchmark-small-note{font-size:10px;line-height:1.5;color:var(--muted)}
+.benchmark-compact-range{display:flex;flex-direction:column;gap:5px}
+.benchmark-compact-range>strong{font-size:19px;letter-spacing:-.04em;font-weight:700;line-height:1.2}
+.benchmark-compact-range>strong>span{font-size:12px;letter-spacing:0}
+.benchmark-compact-range>span{font-size:10px;color:var(--muted)}
+.benchmark-info,.rating-info{border:1px solid #b8aeb4;background:transparent;border-radius:50%;display:inline-grid;place-items:center;flex:none;width:20px;height:20px;padding:0;font:700 11px/1 Arial,Helvetica,sans-serif;color:#6b5f66;text-decoration:none}
+.benchmark-info:hover,.rating-info:hover{background:#fff;border-color:var(--ink);color:var(--ink)}
+.popular-cities{max-width:none;gap:7px}
+.popular-cities button{padding:8px 13px;font-size:11px;min-height:36px;border-color:#e1cdd7}
+.results-toolbar{margin-bottom:16px}
+.results-controls input,.results-controls select{border-color:#e1d9dd;background:#fff}
+.active-filters{margin-bottom:16px}
+.filter-tag{background:#eae3e7;padding:6px 10px;font-size:11px}
+.company-grid{gap:18px}
+.compact-card{border:1px solid #e6dfe2;box-shadow:0 3px 14px #26262604;border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.compact-card:hover{border-color:#cfc3c9;box-shadow:0 7px 25px #26262608}
+.compact-card.is-selected{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.compact-card .card-top{padding:22px 22px 18px;display:block}
+.compact-card .card-title{font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.035em}
+.compact-card-metrics{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin:0 22px;padding:0 0 17px;border-bottom:1px solid #f0ebee}
+.compact-price{min-width:0;display:flex;flex-direction:column;gap:7px}
+.compact-metric-label{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:500;line-height:1.4;color:#746a70;min-height:20px}
+.compact-price>strong{font-size:28px;line-height:1.12;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
+.compact-tax{font-size:9px;min-height:13px;line-height:1.4;color:#867b81}
+.compact-rating{border-left:1px solid #f0ebee;padding-left:17px;min-width:0}
+.compact-rating .rating-info{width:15px;height:15px;font-size:9px;border-color:#c5bbc0;font-weight:600}
+.compact-rating-number{display:flex;align-items:center;gap:5px;line-height:1.12;margin-top:7px;height:31px;white-space:nowrap}
+.compact-rating-number .icon-star{width:14px;height:14px;margin-right:1px}
+.compact-rating-number>strong{font-size:27px;font-weight:800;letter-spacing:-.05em}
+.compact-rating-number>span{font-size:11px;color:#746a70;letter-spacing:-.02em}
+.compact-rating-number .no-rating{font-weight:500;color:#9a8f95}
+.reported-chip{font-size:8px;color:#8a7b83;line-height:1.4;display:block;margin-top:6px}
+.compact-card .card-actions{padding:16px 22px 15px;display:flex;gap:12px;align-items:center}
+.compact-card .card-actions>.button{min-height:40px;padding:11px 13px;font-size:11px;border-radius:6px;gap:12px}
+.compact-card .card-details{font-size:11px}
+.compact-card .card-call{width:32px;height:34px}
+.compact-card .card-footer{padding:0 22px 16px;border:0;background:#fff;justify-content:flex-start}
+.compact-card .card-footer .compare-label{font-size:10px;color:#80747b;line-height:1.5;gap:6px}
+.compact-card .compare-label input{width:13px;height:13px;border-color:#c8bec3}
+.data-note{font-size:9px;color:#8a7f85;text-align:center;margin-top:18px}
+.site-footer{padding:28px 0 21px}
+.footer-top{padding-bottom:22px;display:block}
+.footer-top .wordmark{font-size:28px}
+.footer-bottom{font-size:10px;align-items:flex-start;padding-top:18px;gap:20px}
+.footer-bottom>div{gap:18px}
+.footer-note{font-size:8px;margin-top:14px;color:#a49aa0}
+.review-detail-block{padding:12px 0 5px}
+.review-detail-block .review-count{margin-left:12px}
+.review-detail-block .review-provenance{font-size:11px}
+@media(max-width:1100px){
+ .hero-grid,.hero-visual{min-height:420px}.hero-copy{padding:32px 0}.hero-intro{font-size:15px}
+ .compact-card .card-top{padding:20px 18px 16px}.compact-card .card-title{font-size:20px}.compact-card-metrics{margin-inline:18px;gap:13px;grid-template-columns:1.2fr 1fr}.compact-price>strong{font-size:24px}.compact-rating{padding-left:12px}.compact-rating-number{gap:4px}.compact-rating-number>strong{font-size:24px}.compact-rating-number>span{font-size:10px}.compact-rating-number .icon-star{width:12px;height:12px;margin:0}.compact-card .card-actions{padding:14px 18px;gap:10px}.compact-card .card-actions>.button{padding-inline:11px;font-size:10px;gap:7px}.compact-card .card-details{font-size:10px}.compact-card .card-call{width:29px;height:32px}.compact-card .card-footer{padding:0 18px 15px}.company-grid{gap:16px}
+}
+@media(max-width:800px){
+ .hero-grid,.hero-visual{min-height:400px}.hero-intro{font-size:14px}.compact-heading h2{font-size:28px}.compact-heading .text-button{font-size:10px}.companies-section{padding:32px 0 36px}.price-benchmark{padding:18px 20px;gap:18px 25px}.benchmark-compact-title>strong{font-size:27px}.benchmark-compact-range>strong{font-size:18px}.benchmark-compact-range>span{font-size:9px}.basis-note{width:auto;margin-left:auto}.popular-cities button{padding-inline:11px;font-size:10px}
+ .compact-card .card-top{padding:22px 21px 18px}.compact-card .card-title{font-size:22px}.compact-card-metrics{margin-inline:21px;gap:16px}.compact-price>strong{font-size:27px}.compact-rating{padding-left:15px}.compact-rating-number>strong{font-size:26px}.compact-rating-number>span{font-size:11px}.compact-rating-number .icon-star{width:14px;height:14px}.compact-card .card-actions{padding:16px 21px;gap:12px}.compact-card .card-actions>.button{font-size:11px;padding-inline:12px}.compact-card .card-details{font-size:11px}.compact-card .card-call{width:31px;height:34px}.compact-card .card-footer{padding:0 21px 16px}.footer-bottom>div{gap:13px}
+}
+@media(max-width:580px){
+ .hero-grid{min-height:0}.hero-copy{padding:27px 0 24px}.hero h1{margin-bottom:14px}.hero-intro{font-size:14px;margin-bottom:21px}.hero-visual{min-height:0;height:185px}.hero-visual img{object-position:center 27%}
+ .companies-section{padding:27px 0 29px}.compact-heading{align-items:center;margin-bottom:19px}.compact-heading h2{font-size:27px}.compact-heading .text-button{max-width:none;padding:0;font-size:10px;white-space:normal;text-align:right;line-height:1.5}.comparison-basis{gap:10px;margin-bottom:15px}.basis-note{font-size:8px;max-width:122px}.price-benchmark{padding:16px 18px;gap:13px 15px;margin-bottom:20px;min-height:0;flex-wrap:wrap;flex-direction:row}.benchmark-compact-title{gap:4px}.benchmark-compact-title>.small-label{font-size:7px;letter-spacing:.06em}.benchmark-compact-title>strong{font-size:26px}.benchmark-compact-title>strong>span{font-size:12px}.benchmark-small-note{font-size:8px}.benchmark-compact-range>strong{font-size:16px}.benchmark-compact-range>strong>span{font-size:10px}.benchmark-compact-range>span{font-size:8px;max-width:116px;line-height:1.5}.benchmark-info{width:18px;height:18px;font-size:10px;margin-left:0}.price-benchmark:has(.popular-cities){display:block}.price-benchmark:has(.popular-cities) .benchmark-compact-title>strong{font-size:20px}.popular-cities{margin-top:12px;flex-wrap:nowrap;gap:7px}.popular-cities button{font-size:11px;padding:8px 11px;flex:1;justify-content:center;min-height:34px}.results-count{margin-bottom:12px}.results-controls select,.results-controls input{height:40px;font-size:10px}.results-controls{gap:7px}.results-toolbar{margin-bottom:14px}.active-filters{margin-bottom:14px}.filter-tag{font-size:10px;padding:5px 9px;gap:7px}.filter-tag>span{font-size:14px}
+ .company-grid{gap:14px}.compact-card{border-radius:12px}.compact-card .card-top{padding:20px 20px 17px}.compact-card .card-title{font-size:23px}.compact-card-metrics{margin-inline:20px;grid-template-columns:1.15fr 1fr;gap:17px;padding-bottom:16px}.compact-metric-label{font-size:10px;min-height:18px}.compact-price{gap:7px}.compact-price>strong{font-size:30px}.compact-tax{font-size:9px;min-height:13px}.compact-rating{padding-left:17px}.compact-rating-number{height:33px;margin-top:7px;gap:5px}.compact-rating-number>strong{font-size:29px}.compact-rating-number>span{font-size:12px}.compact-rating-number .icon-star{width:15px;height:15px}.reported-chip{font-size:8px;margin-top:5px}.compact-rating .rating-info{width:15px;height:15px;font-size:9px}.compact-card .card-actions{padding:16px 20px 13px;gap:14px}.compact-card .card-actions>.button{min-height:42px;font-size:12px;padding:11px 15px;gap:12px}.compact-card .card-details{font-size:12px}.compact-card .card-call{width:34px;height:36px}.compact-card .card-footer{padding:0 20px 16px}.compact-card .card-footer .compare-label{font-size:10px}.compact-card .compare-label input{width:14px;height:14px}.data-note{font-size:9px;line-height:1.6;margin-top:16px}.site-footer{padding:26px 0 18px}.site-footer .footer-top .wordmark{font-size:25px}.footer-top{padding-bottom:20px}.footer-bottom{gap:17px;font-size:9px}.footer-bottom>div{gap:13px 17px;line-height:1.6}.footer-note{font-size:8px;margin-top:11px}
+}
+@media(max-width:360px){.hero-visual{height:170px}.compact-price>strong{font-size:26px}.compact-rating-number>strong{font-size:26px}.compact-rating-number>span{font-size:11px}.compact-card-metrics{gap:12px}.compact-rating{padding-left:12px}.compact-card .card-actions{gap:11px}.compact-card .card-actions>.button{font-size:11px;padding-inline:12px}.compact-heading h2{font-size:25px}.compact-heading .text-button{font-size:9px}.benchmark-compact-title>strong{font-size:24px}.benchmark-compact-range>strong{font-size:15px}.basis-note{max-width:110px}}

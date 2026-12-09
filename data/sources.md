@@ -135,3 +135,5 @@ Hakemiston palvelu- ja kuntalistat kuvaavat yrityksen ilmoitettua tarjontaa ylei
 Ametron omalla etusivulla havaittu Google-widget: 4,7/5 ja 287 arviota, tarkistettu 9.12.2026. Julkaisussa se on yrityksen ilmoittama tieto, ei riippumattomasti varmennettu Google-luku. Lähde: https://www.ametro.fi/ . Widgetin Google-linkki: https://search.google.com/local/reviews?placeid=ChIJByrkFEb2jUYR8l5J7G6CdEM . Luku ei vaikuta hakujärjestykseen.
 
 Muiden yritysten Google-numeroita ei julkaista, koska suora tarkistus estyi. Lähdelinkit ovat yritys- ja toimipistetunnistukseen perustuvia ehdokkaita. Kotiringin linkki koskee Espoonlahden paikallista yrittäjää, ei koko ketjua. Ulkoiset arviot pidetään erillään palvelun tulevista omista asiakasarvioista.
+
+Yrityssivujen uusi läpikäynti on dokumentoitu tiedostossa [review-audit.md](review-audit.md). Omien asiakaskyselyiden tai eri lähteistä koottujen arvioiden lukuja ei nimetä Google-koonneiksi.

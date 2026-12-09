@@ -253,7 +253,9 @@
       "independentlyVerified": false,
       "useForRanking": false,
       "note": "Yrityksen etusivun Google-widget näyttää 4,7/5 ja linkin 287 arvosteluun. Suoraa Google-sivua ei voitu tarkistaa. Luku ei ole Siivouspalvelut.fi:n keräämien tai varmentamien asiakaskokemusten keskiarvo.",
-      "googleMapsUrl": "https://search.google.com/local/reviews?placeid=ChIJByrkFEb2jUYR8l5J7G6CdEM"
+      "googleMapsUrl": "https://search.google.com/local/reviews?placeid=ChIJByrkFEb2jUYR8l5J7G6CdEM",
+      "reviewCountQualifier": "exact",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
@@ -645,7 +647,8 @@
       "sourceUrl": "https://www.freska.fi/",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Yrityksen sivulla näkyy valittuja Google-arvioita, mutta Googlen kokonaiskeskiarvoa ja arviomäärää ei voitu vahvistaa. Sivuston erillistä siivouspalautetta ei käytetä Google-lukuna.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
@@ -909,7 +912,8 @@
       "sourceUrl": "https://helgipalvelut.fi/yhteystiedot/",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Tarkistetuilla yrityssivuilla on asiakaskokemuksia, mutta Googlen arvosanaa ja arvioiden kokonaismäärää ei julkaista. Puuttuva tieto ei tarkoita nollaa arviota.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
@@ -1294,17 +1298,29 @@
       ],
       "placeId": "ChIJ43vAcmQJkkYRFgTeLL4NGAM",
       "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Koti+Puhtaaksi+Oy&query_place_id=ChIJ43vAcmQJkkYRFgTeLL4NGAM",
-      "sourceUrl": "https://www.kotipuhtaaksi.fi/yhteystiedot/",
+      "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/kokemuksia/",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Yrityksen kokemussivu ilmoittaa asiakastyytyväisyydeksi 4,8/5 yli 1 800 arviosta. Samassa osiossa on Google-merkittyjä esimerkkejä, mutta koontilause ei yksilöi lähdettä tai toimipisteitä. Tätä yhteenvetoa ei siksi julkaista Google-koontiarvona.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
       "status": "not_open",
       "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
     },
-    "areaSources": []
+    "areaSources": [],
+    "companyReviewSummary": {
+      "rating": 4.8,
+      "reviewCount": 1800,
+      "reviewCountQualifier": "more_than",
+      "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/kokemuksia/",
+      "provenance": "company_summary_unspecified",
+      "checkedAt": "2026-12-09",
+      "useForGoogleRating": false,
+      "useForRanking": false,
+      "note": "Yrityksen oma yhteenveto; sitä ei tulkita erilliseksi Google-koontiarvoksi."
+    }
   },
   {
     "id": "kotirinki",
@@ -1555,7 +1571,8 @@
       "sourceUrl": "https://kotirinki.fi/siivous-espoo",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Yrityksen oma asiakaspalaute ja Trustmary-koonti on erotettu Google-arvioista. Tutkituista yrityssivuista ei löytynyt Googlen arvosanan ja kokonaismäärän paria. Google-linkki koskee Espoonlahden paikallista yrittäjää.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
@@ -1806,7 +1823,8 @@
       "sourceUrl": "https://kotova.fi/palvelut/siivous/",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Yrityksen sivulla on yleinen siivousarvostelujen keskiarvo ja Google-merkittyjä esimerkkejä, mutta Googlen kokonaismäärää ja siihen yhdistettyä keskiarvoa ei voitu vahvistaa.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
@@ -2279,7 +2297,8 @@
       "sourceUrl": "https://www.lempi.fi/uusimaa",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Yrityksen sivun arvio-osiossa on sekä Google- että Trustmary-palautteita. Erillistä Googlen arvosanan ja arviomäärän yhdistelmää ei voitu vahvistaa.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
@@ -2494,7 +2513,8 @@
       "sourceUrl": "https://nclean.fi/siivouspalvelu-helsinki/",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Tarkistetuissa yrityksen julkaisuissa on asiakasreferenssejä, mutta Googlen arvosanaa ja arvioiden kokonaismäärää ei voitu vahvistaa.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,
@@ -2644,7 +2664,8 @@
       "sourceUrl": "https://siskonsiivous.fi/yhteystiedot/",
       "checkedAt": "2026-12-09",
       "useForRanking": false,
-      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+      "note": "Tarkistetuilta etu- ja kokemussivuilta löytyi asiakasreferenssejä, mutta ei Googlen arvosanan ja kokonaismäärän yhdistelmää.",
+      "verificationCheckedAt": "2026-12-09"
     },
     "platformReviews": {
       "count": 0,

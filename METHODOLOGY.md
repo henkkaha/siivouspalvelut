@@ -6,7 +6,7 @@ Yksi yritys on yksi havainto. Vertailuun hyväksytään samalle palvelulle, kaup
 
 Mediaani ja vaihteluväli näytetään vasta vähintään kolmesta hinnastosta. Yrityksen nimihaku ei muuta kaupungin vertailujoukkoa. Puuttuva hinta ei ole nolla. Säännöllisiä kuukausipaketteja, ensisiivousta ja kertasiivousta ei sekoiteta. Verottomia yrityshintoja ei yhdistetä verollisiin kuluttajahintoihin.
 
-Tuntihintamediaani ei sisällä matka-, käynti- ja välinelisiä. Kortit ja profiilit näyttävät nämä erikseen. Kolmen henkilötyötunnin esimerkkisumma lasketaan vain, kun tuntihinta, minimiveloitus ja pakollinen käyntimaksu ovat vahvistettuja. Mahdollisia valinnaisia lisäpalveluja ei sisällytetä. Tuntematonta maksua ei tulkita nollaksi.
+Tuntihintamediaani ei sisällä matka-, käynti- ja välinelisiä. Tarkat lisäkulut avautuvat yrityksen tiedoista; kortin hinta nimetään tuntihinnaksi. Kolmen henkilötyötunnin esimerkkisumma lasketaan vain, kun tuntihinta, minimiveloitus ja pakollinen käyntimaksu ovat vahvistettuja. Mahdollisia valinnaisia lisäpalveluja ei sisällytetä. Tuntematonta maksua ei tulkita nollaksi.
 
 Päivätty sesonkikorotus sovelletaan vain ilmoitettuna aikana ja niihin kaupunkeihin, joille se on vahvistettu. Yli120päivää vanhaa tarkistusta ei hyväksytä ajantasaiseen hintapuntariin. Vertailu on rajattu julkisten hinnastojen otos, ei tilastollinen markkinatutkimus eikä sitova tarjous.
 
@@ -28,7 +28,7 @@ Pisteet mittaavat julkaistun tiedon avoimuutta. Ne eivät todista työn laatua, 
 
 ## 3. Ulkoiset arviot
 
-Google-toimipisteen arviota ei esitetä koko ketjun arvosanana. Arvosanan rinnalla pitää olla arvioiden määrä, toimipiste, lähde ja tarkistuspäivä. Yrityksen omalla sivulla ilmoitettu Google-luku merkitään yrityksen ilmoittamaksi eikä se vaikuta hakujärjestykseen. Varmistamattoman lähteen paikkahakutuloksesta ei päätellä Google-arvosanaa.
+Google-toimipisteen arviota ei esitetä koko ketjun arvosanana. Kortissa näkyvät numero ja arvioiden määrä. Toimipiste, lähde ja tarkistuspäivä avautuvat numeron viereisestä infopainikkeesta ja yrityksen profiilista. Yrityksen omalla sivulla ilmoitettu Google-luku merkitään yrityksen ilmoittamaksi eikä se vaikuta hakujärjestykseen. Varmistamattoman lähteen paikkahakutuloksesta ei päätellä Google-arvosanaa. Koontilauseen sijainti Google-merkittyjen esimerkkiarvioiden lähellä ei yksin vahvista koonnin Google-alkuperää.
 
 Google-arvioiden asiakkuutta ei ole varmennettu tässä palvelussa. Mukana voi olla muitakin kokemuksia kuin ostettu siivoustyö. Ulkoisia arvioita ei sekoiteta tuleviin omiin asiakasarvioihin. Tekstiarvioita ja arvioijien henkilötietoja ei kopioida.
 
@@ -40,4 +40,4 @@ Näkymä näyttää hinnan suhteen vertailun mediaaniin, ulkoisen kokemustiedon 
 
 Suunniteltu50€/vuosi koskee yritysprofiilin hallintaa. Se ei tuo pisteitä, poista negatiivisia arvioita tai anna parempaa sijaa orgaaniseen hakujärjestykseen. Julkisten tietojen oikaisureitin tulee olla maksuton.
 
-Menetelmäversio2,9.12.2026.
+Menetelmäversio 3, 9.12.2026.

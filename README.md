@@ -7,6 +7,7 @@ GitHub: https://github.com/henkkaha/siivouspalvelut
 ## Toteutettu
 
 - Vaalea pinkki, valkoinen ja hiilenharmaa; responsiivinen käyttöliittymä ja kuvitteelliset AI-brändikasvot.
+- Valkoiset, tiiviit yrityskortit vaalealla harmaanpinkillä pohjalla. Kortissa nimi, hinta ja Google-luvut; hinnaston ehdot, lähteet ja avoimuuden arviointi avautuvat tarkemmista tiedoista.
 - Palvelu-, kaupunki- ja nimihaku sekä näppäimistöllä toimiva kaupunkien ehdotusvalikko.
 - Säännöllisen ja kertasiivouksen erottelu; säännöllisen siivouksen tiheys vaikuttaa hintaan.
 - Yhdeksän yritystä, 47 kaupunkia, 43 palvelu-/alue-/tiheyskohtaista hintariviä ja 63 lähteistettyä tietohavaintoa.
@@ -19,6 +20,8 @@ GitHub: https://github.com/henkkaha/siivouspalvelut
 ## Arvioiden tämänhetkinen tila
 
 Google Maps esti suoran automaattisen tarkistuksen. Tuntemattoman lähteen paikkahaun arvosanoja ei julkaista Google-arvioina. Ametron oma etusivu näytti tarkistettaessa Google-widgetissä 4,7/5 ja 287 arviota: tämä on merkitty yrityksen ilmoittamaksi, ei riippumattomasti varmennetuksi. Muille on lähdelinkki, ei keksittyjä lukuja. Google-arvioiden tekstejä tai arvioijien henkilötietoja ei kopioida.
+
+Kaikkien yhdeksän yrityksen viralliset arviointilähteet tarkistettiin uudelleen. Koti Puhtaaksin 4,8 / yli 1 800 on säilytetty erillisenä yrityksen omana yhteenvetona; sitä ei julkaista Google-kortin numerona, koska koontilause ei yksilöi lähteitä tai toimipisteitä. Muut löydetyt omat asiakaskyselyt ja sekoitetut arviointipalveluiden koonnit pidetään myös erillään. Yrityskohtainen tarkistus: [data/review-audit.md](data/review-audit.md).
 
 Palvelu ei vielä vastaanota omia asiakasarvioita. Jatkossa ne pidetään erillään ulkoisista arvioista ja niiden varmennustaso kerrotaan. Katso ROADMAP.md.
 

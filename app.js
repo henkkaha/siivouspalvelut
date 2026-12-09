@@ -67,13 +67,17 @@
   }
   function reviewMarkup(company, detailed) {
     var g = reputationFor(company);
-    if (!g || typeof g.rating !== 'number' || !Number.isFinite(g.rating) || g.provenance === 'unverified') return '<div class="review-unavailable">' + sourceLink(googleSearch(company), 'Katso Google-arviot', 'review-link') + '</div>';
-    var count = typeof g.reviewCount === 'number' ? g.reviewCount.toLocaleString('fi-FI') + ' arviota' : 'arviomäärä ei vahvistettu';
+    if (!g || typeof g.rating !== 'number' || !Number.isFinite(g.rating) || g.provenance === 'unverified') return '<div class="review-unavailable">' + sourceLink(googleSearch(company), 'Katso Google-arviot', 'review-link') + '</div>' + (detailed && g && g.note ? '<p class="metric-detail">' + escapeHTML(g.note) + '</p>' : '');
+    var count = typeof g.reviewCount === 'number' ? g.reviewCount.toLocaleString('fi-FI') + (g.reviewCountQualifier === 'more_than' ? '+' : '') + ' arviota' : 'arviomäärä ei vahvistettu';
     var location = g.locationLabel || '';
     var source = safeURL(g.sourceUrl) || googleSearch(company);
     var html = '<div class="review-value">' + star + '<strong>' + money(g.rating) + '</strong><span>/ 5</span><span class="review-count">' + escapeHTML(count) + '</span></div><p class="review-provenance">' + sourceLink(source, reputationLabel(g), 'review-source') + (location ? '<span>' + escapeHTML(location) + '</span>' : '') + '</p>';
     if (g.limitedSample) html += '<p class="metric-detail">Pieni arviomäärä: alle 20 arviota.</p>';
-    if (detailed) html += '<p class="metric-detail">Tarkistettu ' + escapeHTML(dateLabel(g.checkedAt)) + '. Arvosana koskee nimettyä profiilia' + (g.provenance === 'company_reported' ? ' ja on yrityksen omalla sivulla ilmoitettu tieto' : '') + '. Se ei ole koko ketjun tai yksittäisen tulevan siivouksen arvosana.</p>';
+    if (detailed) {
+      var scopeNote = g.scopeType === 'company_summary_unspecified' ? 'Yrityksen julkaisema koonti. Toimipisteitä tai arvioiden yhdistämistapaa ei ilmoitettu; luku ei ole paikallinen toimipistearvio.' : 'Arvosana koskee nimettyä profiilia. Se ei ole koko ketjun tai yksittäisen tulevan siivouksen arvosana.';
+      html += '<p class="metric-detail">Tarkistettu ' + escapeHTML(dateLabel(g.checkedAt)) + '. ' + escapeHTML(scopeNote) + '</p>';
+      if (g.note) html += '<p class="metric-detail">' + escapeHTML(g.note) + '</p>';
+    }
     return html;
   }
   function transparencyFor(company) { return engine ? engine.transparency(company) : {score:0,max:0,percent:0,items:[]}; }
@@ -197,36 +201,37 @@
   }
 
   function renderBenchmark() {
-    var b = state.benchmark;
-    var city = el.area.value.trim();
+    var b=state.benchmark;
+    var city=el.area.value.trim();
     if (!city) {
-      el.benchmark.innerHTML = '<div class="benchmark-intro"><span class="small-label">ALUEEN HINTAPUNTARI</span><h3>Mitä siivous maksaa sinun alueellasi?</h3><p>Valitse kaupunki. Näet vertailun tuntihinnat ja niiden mediaanin.</p></div><div class="popular-cities">' + ['Espoo','Helsinki','Vantaa','Tampere','Turku'].filter(function (name) {return state.cities.includes(name);}).map(function (name) {return '<button type="button" data-city="' + escapeHTML(name) + '">' + escapeHTML(name) + ' ' + arrow + '</button>';}).join('') + '</div>';
+      el.benchmark.innerHTML='<div class="benchmark-compact-title"><span class="small-label">HINTAPUNTARI</span><strong>Valitse kaupunki</strong></div><div class="popular-cities">'+['Espoo','Helsinki','Tampere'].filter(function(name){return state.cities.includes(name);}).map(function(name){return '<button type="button" data-city="'+escapeHTML(name)+'">'+escapeHTML(name)+'</button>';}).join('')+'</div>';
       return;
     }
     if (!b || !b.eligible) {
-      el.benchmark.innerHTML = '<div class="benchmark-intro"><span class="small-label">HINTAPUNTARI · ' + escapeHTML(city.toLocaleUpperCase('fi')) + '</span><h3>' + (b && b.n ? b.n + ' vertailukelpoista hintaa' : 'Pyydä tarjoukset ja vertaa sisältöä.') + '</h3><p>' + escapeHTML(b && b.reason || 'Hintapuntari tarvitsee vähintään kolmen yrityksen vertailukelpoisen tuntihinnan.') + '</p></div><button class="text-button" type="button" data-open="benchmark">Katso hintaperusteet</button>';
+      el.benchmark.innerHTML='<div class="benchmark-compact-title"><span class="small-label">'+escapeHTML(city)+' · HINTAPUNTARI</span><strong>'+(b&&b.n?b.n+' hintaa':'Ei vielä hintavertailua')+'</strong></div><span class="benchmark-small-note">Mediaani vähintään 3 hinnastosta</span><button class="benchmark-info" type="button" data-open="benchmark" aria-label="Hintapuntarin perusteet" title="Hintapuntarin perusteet">i</button>';
       return;
     }
-    var marker = b.max === b.min ? 50 : Math.max(8,Math.min(92,100 * (b.median - b.min) / (b.max - b.min)));
-    el.benchmark.innerHTML = '<div class="benchmark-intro"><span class="small-label">HINTAPUNTARI · ' + escapeHTML(city.toLocaleUpperCase('fi')) + '</span><h3>' + escapeHTML(serviceLabel(el.service.value)) + ' alueellasi</h3><p>' + escapeHTML(basisLabel()) + '<br>' + b.n + ' yrityksen hinnastot · sis. alv</p></div><div class="benchmark-main"><div class="benchmark-median"><strong>' + money(b.median) + '<span> €/h</span></strong><span>Vertailun mediaani</span></div><div class="benchmark-scale" aria-label="Tuntihinnat ' + money(b.min) + '–' + money(b.max) + ' euroa, mediaani ' + money(b.median) + ' euroa"><div class="benchmark-track"><span style="left:' + marker.toFixed(1) + '%"></span></div><div class="scale-labels"><span>' + money(b.min) + ' €/h</span><span>' + money(b.max) + ' €/h</span></div></div></div><div class="benchmark-footer"><p>Tuntihinnat ennen käynti- ja matkakuluja.' + (b.hasStartingPrices ? ' Mukana alkaen-hintoja.' : '') + ' Otos tämän vertailun yrityksistä.</p><button class="text-button" type="button" data-open="benchmark">Hinnat ja laskentaperusteet ' + arrow + '</button></div>';
+    el.benchmark.innerHTML='<div class="benchmark-compact-title"><span class="small-label">'+escapeHTML(city)+' · HINTAPUNTARI</span><strong>'+money(b.median)+' <span>€/h</span></strong><span class="benchmark-small-note">Mediaani · ennen lisäkuluja</span></div><div class="benchmark-compact-range"><strong>'+money(b.min)+'–'+money(b.max)+' <span>€/h</span></strong><span>'+b.n+' yritystä'+(b.hasStartingPrices?' · sis. alkaen-hintoja':'')+'</span></div><button class="benchmark-info" type="button" data-open="benchmark" aria-label="Hintapuntarin perusteet, hinnastot ja mahdolliset lisäkulut" title="Hinnastot ja laskentaperusteet">i</button>';
   }
-
+  function compactRating(company) {
+    var g=reputationFor(company);
+    var numeric=g&&typeof g.rating==='number'&&Number.isFinite(g.rating)&&g.provenance!=='unverified';
+    var count=numeric&&typeof g.reviewCount==='number'?g.reviewCount.toLocaleString('fi-FI')+(g.reviewCountQualifier==='more_than'?'+':''):'';
+    var description=numeric?reputationLabel(g)+'. '+money(g.rating)+'/5, '+count+' arviota. '+(g.locationLabel||'')+'. Tarkistettu '+dateLabel(g.checkedAt)+'.':'Google-arvosanaa ja arviomäärää ei ole vahvistettu. Katso yrityksen Google Maps -profiili.';
+    return '<div class="compact-rating"><div class="compact-metric-label">Google <button class="rating-info" type="button" data-action="reviews" data-id="'+escapeHTML(company.id)+'" aria-label="'+escapeHTML(description)+'" title="'+escapeHTML(description)+'">i</button></div><div class="compact-rating-number"'+(numeric?' aria-describedby="review-note-'+escapeHTML(company.id)+'"':' aria-label="Ei vahvistettua Google-arvosanaa"')+'>'+ (numeric?star+'<strong>'+money(g.rating)+'</strong><span>('+escapeHTML(count)+')</span>':'<strong class="no-rating">—</strong>')+'</div>'+(numeric&&g.provenance==='company_reported'?'<span class="reported-chip" title="Yrityksen omalla verkkosivulla ilmoitettu Google-arvio">Ilmoitettu</span>':'')+'<span class="sr-only" id="review-note-'+escapeHTML(company.id)+'">'+escapeHTML(description)+'</span></div>';
+  }
   function renderCard(company) {
-    var selected = state.selected.has(company.id);
-    var offer = offerFor(company);
-    var score = transparencyFor(company);
-    var value = engine && offer ? engine.value(company, state.benchmark, offer) : null;
-    var places = el.area.value.trim() || company.areas.slice(0, 2).join(', ') + (company.areas.length > 2 ? ' +' + (company.areas.length - 2) : '');
-    var primary = emailFor(company) ? '<button type="button" class="button button-dark" data-action="quote" data-id="' + escapeHTML(company.id) + '">Pyydä tarjous ' + arrow + '</button>' : sourceLink(company.website, 'Pyydä tarjous yritykseltä', 'button button-dark');
-    var facts = cardFacts(company, offer);
-    return '<article class="company-card' + (selected ? ' is-selected' : '') + '">' +
-      '<div class="card-top"><div class="company-monogram" aria-hidden="true">' + escapeHTML(initials(company)) + '</div><div class="card-identity"><h3 class="card-title"><button type="button" data-action="profile" data-id="' + escapeHTML(company.id) + '">' + escapeHTML(company.name) + '</button></h3><p class="card-area">' + escapeHTML(places) + '</p></div></div>' +
-      '<div class="card-body"><div class="card-price"><span class="small-label">' + escapeHTML(serviceLabel(el.service.value) || 'HINTA') + '</span><strong>' + escapeHTML(offerLabel(offer)) + '</strong><span class="price-basis">' + escapeHTML(priceNotes(offer) || 'Kerro tarpeesi yritykselle') + '</span>' + (value ? '<span class="price-position">' + escapeHTML(value.label) + '</span>' : '') + '</div>' +
-      '<div class="card-review">' + reviewMarkup(company, false) + '</div>' +
-      '<ul class="card-facts">' + facts.map(function (fact) { return '<li><span aria-hidden="true">✓</span>' + escapeHTML(fact) + '</li>'; }).join('') + '</ul>' +
-      '<button class="transparency-strip" type="button" data-action="evidence" data-id="' + escapeHTML(company.id) + '"><span>Tietojen avoimuus</span><strong>' + (score.available !== false && score.max ? money(score.score) + '<span>/' + score.max + '</span>' : '–') + '</strong><span class="mini-meter" aria-hidden="true"><i style="width:' + Math.max(0,Math.min(100,Number(score.percent)||0)) + '%"></i></span><span class="info-circle" aria-hidden="true">i</span></button></div>' +
-      '<div class="card-actions">' + primary + '<button class="card-details" type="button" data-action="profile" data-id="' + escapeHTML(company.id) + '">Tiedot</button>' + (phoneFor(company) ? '<a class="card-call" href="tel:' + escapeHTML(phoneFor(company)) + '" aria-label="Soita yritykselle ' + escapeHTML(company.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c0 3-2 5-5 4C8 19 5 16 3 8c-1-3 1-5 4-5Z"/></svg></a>' : '') + '</div>' +
-      '<div class="card-footer"><label class="compare-label"><input type="checkbox" data-compare="' + escapeHTML(company.id) + '" ' + (selected ? 'checked ' : '') + ((!selected && state.selected.size >= 3) ? 'disabled ' : '') + 'aria-label="Lisää ' + escapeHTML(company.name) + ' vertailuun">Lisää vertailuun</label><span>' + escapeHTML(dateLabel(company.checkedAt)) + '</span></div></article>';
+    var selected=state.selected.has(company.id);
+    var offer=offerFor(company);
+    var known=offer&&typeof offer.amount==='number'&&Number.isFinite(offer.amount)&&offer.amount>0;
+    var tax=known?(offer.vatIncluded===true?'sis. alv':offer.vatIncluded===false?'alv ei sisälly':'alv varmistettava'):'';
+    var price=known?offerLabel(offer):'—';
+    var primary=emailFor(company)?'<button type="button" class="button button-dark" data-action="quote" data-id="'+escapeHTML(company.id)+'">Pyydä tarjous '+arrow+'</button>':sourceLink(company.website,'Pyydä tarjous','button button-dark');
+    return '<article class="company-card compact-card'+(selected?' is-selected':'')+'"><div class="card-top"><h3 class="card-title"><button type="button" data-action="profile" data-id="'+escapeHTML(company.id)+'">'+escapeHTML(company.name)+'</button></h3></div><div class="compact-card-metrics"><div class="compact-price"><span class="compact-metric-label">'+(known&&offer.unit==='visit'?'Käyntihinta':'Tuntihinta')+'</span><strong'+(!known?' aria-label="Julkista hintaa ei saatavilla"':'')+'>'+escapeHTML(price)+'</strong><span class="compact-tax">'+escapeHTML(tax)+(known&&offer.locationUnspecified?' · aluekohtainen':'')+'</span></div>'+compactRating(company)+'</div><div class="card-actions">'+primary+'<button class="card-details" type="button" data-action="profile" data-id="'+escapeHTML(company.id)+'">Tiedot</button>'+(phoneFor(company)?'<a class="card-call" href="tel:'+escapeHTML(phoneFor(company))+'" aria-label="Soita yritykselle '+escapeHTML(company.name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c0 3-2 5-5 4C8 19 5 16 3 8c-1-3 1-5 4-5Z"/></svg></a>':'')+'</div><div class="card-footer"><label class="compare-label"><input type="checkbox" data-compare="'+escapeHTML(company.id)+'" '+(selected?'checked ':'')+((!selected&&state.selected.size>=3)?'disabled ':'')+'aria-label="Lisää '+escapeHTML(company.name)+' vertailuun">Vertaa</label></div></article>';
+  }
+  function showReviews(company) {
+    if(!company)return;
+    openDialog(company.name+' — Google-arviot','<div class="review-detail-block">'+reviewMarkup(company,true)+'</div><p>'+sourceLink(googleSearch(company),'Avaa Google Maps')+'</p><p class="metric-detail">Google-arviot ovat ulkopuolisen palvelun tietoja. Yrityksen ilmoittama luku on erotettu suoraan vahvistetusta tiedosta. Arvion tekijöiden asiakkuutta ei ole varmennettu tässä palvelussa.</p>');
   }
 
   function openCities() {
@@ -505,6 +510,7 @@
       if (button.dataset.open) { showInformation(button.dataset.open); return; }
       switch (button.dataset.action) {
         case 'profile': profile(companyById(button.dataset.id)); break;
+        case 'reviews': showReviews(companyById(button.dataset.id)); break;
         case 'evidence': var company=companyById(button.dataset.id); if(company)openDialog(company.name+' — tietojen avoimuus',evidenceMarkup(company)); break;
         case 'quote': showQuote(companyById(button.dataset.id)); break;
         case 'copy-quote': copyQuote(); break;
@@ -536,7 +542,7 @@
       nav.classList.toggle('is-open', open);
     });
     nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) {
+      if (event.target.closest('a, [data-open]')) {
         menu.setAttribute('aria-expanded', 'false');
         menu.setAttribute('aria-label', 'Avaa valikko');
         nav.classList.remove('is-open');
