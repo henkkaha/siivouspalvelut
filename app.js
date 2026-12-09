@@ -14,6 +14,13 @@
   var star = '<svg class="icon-star" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L2.2 7.7l5.4-.8Z"/></svg>';
   var evidenceLabels = {price_public:'Hinnasto',scope_clear:'Palvelun sisältö',extras_clear:'Lisäkulut',terms_public:'Sopimus- ja peruutusehdot',identity_clear:'Yrityksen tunnistetiedot',contact_clear:'Yhteystiedot',guarantee_public:'Palvelulupaus ja reklamaatio-ohje'};
   var el = {};
+  var googleRatingsPromise = null;
+
+  function googleRatings() {
+    if (!window.SiivousGoogleRatings) return Promise.resolve(null);
+    if (!googleRatingsPromise) googleRatingsPromise = window.SiivousGoogleRatings.load('integrations/google-ratings.config.json').catch(function () { return null; });
+    return googleRatingsPromise;
+  }
 
   function escapeHTML(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (char) {
@@ -82,6 +89,50 @@
   }
   function transparencyFor(company) { return engine ? engine.transparency(company) : {score:0,max:0,percent:0,items:[]}; }
   function transparencyLabel(company) { var t = transparencyFor(company); return t.available !== false && t.max ? money(t.score) + '/' + t.max : 'Ei kartoitettu'; }
+  function businessFactsFor(company) {
+    if (engine && typeof engine.businessFacts === 'function') return engine.businessFacts(company);
+    return {size:{level:0,label:'—'},profitability:{level:0,label:'—',marginPercent:null},foundedYear:null,ageYears:null,financials:{},scopeLabel:'',periodLabel:'',methodology:{}};
+  }
+  function sizeBars(level) {
+    return '<span class="business-size-bars" aria-hidden="true">'+[1,2,3].map(function(n){return '<span'+(level>=n?' class="is-filled"':'')+'></span>';}).join('')+'</span>';
+  }
+  function compactBusinessFacts(company, inProfile) {
+    var facts=businessFactsFor(company);
+    var size=facts.size||{level:0,label:'—'}, profit=facts.profitability||{level:0,label:'—'};
+    var founded=facts.foundedYear==null?'—':String(facts.foundedYear);
+    var context=[facts.scopeLabel,facts.periodLabel].filter(Boolean).join(' · ');
+    var description=company.name+': koko '+(size.level?size.label:'ei vahvistettu')+', kannattavuus '+(profit.level?profit.label:'ei vahvistettu')+', '+(facts.foundingLabel||'Perustettu').toLocaleLowerCase('fi')+' '+(facts.foundedYear==null?'ei vahvistettu':founded)+'. Avaa luvut, lähteet ja luokittelun perusteet.';
+    return '<button class="business-facts'+(inProfile?' business-facts-profile':'')+'" type="button" data-action="financials" data-id="'+escapeHTML(company.id)+'" aria-label="'+escapeHTML(description)+'"><span class="business-facts-grid"><span class="business-fact"><span class="business-fact-label">Koko</span><span class="business-fact-value'+(!size.level?' is-unknown':'')+'">'+sizeBars(size.level)+'<strong>'+escapeHTML(size.label)+'</strong></span></span><span class="business-fact"><span class="business-fact-label">Kannattavuus</span><span class="business-fact-value'+(!profit.level?' is-unknown':'')+'"><strong>'+escapeHTML(profit.label)+'</strong></span></span><span class="business-fact"><span class="business-fact-label">'+escapeHTML(facts.foundingLabel||'Perustettu')+'</span><span class="business-fact-value'+(facts.foundedYear==null?' is-unknown':'')+'"><strong>'+escapeHTML(founded)+'</strong><span class="business-info" aria-hidden="true">i</span></span></span></span>'+(context?'<span class="business-facts-context">'+escapeHTML(context)+'</span>':'')+'</button>';
+  }
+  function financialDetail(company) {
+    var facts=businessFactsFor(company), financials=facts.financials||{}, size=facts.size||{}, profit=facts.profitability||{};
+    var finite=function(n){return typeof n==='number'&&Number.isFinite(n);};
+    var rows=[['Yhtiö',financials.legalName||'Ei vahvistettu'],['Y-tunnus',financials.businessId||'Ei vahvistettu']];
+    if (facts.scopeLabel) rows.push(['Tietojen kohde',facts.scopeLabel]);
+    rows.push(['Tilikausi',facts.periodLabel||'Ei vahvistettu']);
+    if (financials.fiscalPeriodMonths!=null && financials.fiscalPeriodMonths!==12) rows.push(['Tilikauden pituus',String(financials.fiscalPeriodMonths)+' kuukautta']);
+    rows.push(['Liikevaihto',finite(financials.revenueEur)?money(financials.revenueEur)+' €':'Ei vahvistettu']);
+    rows.push(['Liikevoitto / -tappio',finite(financials.operatingProfitEur)?money(financials.operatingProfitEur)+' €':'Ei vahvistettu']);
+    rows.push(['Liikevoittomarginaali',finite(profit.marginPercent)?money(profit.marginPercent)+' %':finite(financials.operatingMarginPercent)?money(financials.operatingMarginPercent)+' %':'Ei vahvistettu']);
+    rows.push(['Kokoluokka',size.level?size.label:'Ei luokitusta']);
+    rows.push(['Kannattavuusluokka',profit.level?profit.label:'Ei luokitusta']);
+    rows.push([facts.foundingLabel==='Rekisteröity'?'Rekisteröintivuosi':'Perustamisvuosi',facts.foundedYear==null?'Ei vahvistettu':String(facts.foundedYear)]);
+    var html='<dl class="detail-rows financial-detail-rows">'+rows.map(function(row){return '<div><dt>'+escapeHTML(row[0])+'</dt><dd>'+escapeHTML(row[1])+'</dd></div>';}).join('')+'</dl>';
+    if (facts.foundedYear==null && financials.registeredAt) html+='<p class="metric-detail">Taustayhtiö rekisteröity '+escapeHTML(dateLabel(financials.registeredAt))+'.</p>';
+    if (financials.foundingBasis) html+='<p class="metric-detail">'+escapeHTML(financials.foundingBasis)+'</p>';
+    if (financials.note) html+='<p class="financial-note">'+escapeHTML(financials.note)+'</p>';
+    if (Array.isArray(facts.notes)) html+=facts.notes.filter(Boolean).map(function(note){return '<p class="financial-note">'+escapeHTML(note)+'</p>';}).join('');
+    var methodology=facts.methodology||{};
+    html+='<details class="profile-details financial-methodology"><summary>Näin luokat muodostuvat</summary><p><strong>Koko.</strong> '+escapeHTML(methodology.size||'Pieni: liikevaihto alle 1 miljoona euroa. Keskisuuri: 1–alle 10 miljoonaa euroa. Suuri: vähintään 10 miljoonaa euroa. Siivouspalvelut.fi:n oma luokitus, ei virallinen pk-yrityksen määritelmä.')+'</p><p><strong>Kannattavuus.</strong> '+escapeHTML(methodology.profitability||'Liikevoittomarginaali alle 0 %: tappiollinen; 0 %: nollatulos; yli 0–10 %: kannattava; yli 10 %: vahva. Luokitus ei vertaa yritystä toimialan keskiarvoon.')+'</p><p>Luokat kuvaavat ilmoitettua tilikautta. Ne eivät ole luottoluokitus, maksukyvyn takuu tai arvio siivoustyön laadusta. Puuttuva tieto merkitään viivalla.</p></details>';
+    var sources=Array.isArray(financials.sources)?financials.sources.filter(function(source){return source&&safeURL(source.url);}):[];
+    if (sources.length) html+='<h3>Lähteet</h3><ul class="financial-sources">'+sources.map(function(source){return '<li>'+sourceLink(source.url,source.label||'Alkuperäinen lähde')+'</li>';}).join('')+'</ul>';
+    if (financials.checkedAt) html+='<p class="metric-detail">Tarkistettu '+escapeHTML(dateLabel(financials.checkedAt))+'.</p>';
+    return html;
+  }
+  function showFinancials(company) {
+    if (!company) return;
+    openDialog(company.name+' — yrityksen tausta',financialDetail(company));
+  }
   function priceNotes(offer) {
     if (!offer || offer.amount == null) return '';
     var parts = [];
@@ -227,11 +278,27 @@
     var tax=known?(offer.vatIncluded===true?'sis. alv':offer.vatIncluded===false?'alv ei sisälly':'alv varmistettava'):'';
     var price=known?offerLabel(offer):'—';
     var primary=emailFor(company)?'<button type="button" class="button button-dark" data-action="quote" data-id="'+escapeHTML(company.id)+'">Pyydä tarjous '+arrow+'</button>':sourceLink(company.website,'Pyydä tarjous','button button-dark');
-    return '<article class="company-card compact-card'+(selected?' is-selected':'')+'"><div class="card-top"><h3 class="card-title"><button type="button" data-action="profile" data-id="'+escapeHTML(company.id)+'">'+escapeHTML(company.name)+'</button></h3></div><div class="compact-card-metrics"><div class="compact-price"><span class="compact-metric-label">'+(known&&offer.unit==='visit'?'Käyntihinta':'Tuntihinta')+'</span><strong'+(!known?' aria-label="Julkista hintaa ei saatavilla"':'')+'>'+escapeHTML(price)+'</strong><span class="compact-tax">'+escapeHTML(tax)+(known&&offer.locationUnspecified?' · aluekohtainen':'')+'</span></div>'+compactRating(company)+'</div><div class="card-actions">'+primary+'<button class="card-details" type="button" data-action="profile" data-id="'+escapeHTML(company.id)+'">Tiedot</button>'+(phoneFor(company)?'<a class="card-call" href="tel:'+escapeHTML(phoneFor(company))+'" aria-label="Soita yritykselle '+escapeHTML(company.name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c0 3-2 5-5 4C8 19 5 16 3 8c-1-3 1-5 4-5Z"/></svg></a>':'')+'</div><div class="card-footer"><label class="compare-label"><input type="checkbox" data-compare="'+escapeHTML(company.id)+'" '+(selected?'checked ':'')+((!selected&&state.selected.size>=3)?'disabled ':'')+'aria-label="Lisää '+escapeHTML(company.name)+' vertailuun">Vertaa</label></div></article>';
+    return '<article class="company-card compact-card'+(selected?' is-selected':'')+'"><div class="card-top"><h3 class="card-title"><button type="button" data-action="profile" data-id="'+escapeHTML(company.id)+'">'+escapeHTML(company.name)+'</button></h3></div><div class="compact-card-metrics"><div class="compact-price"><span class="compact-metric-label">'+(known&&offer.unit==='visit'?'Käyntihinta':'Tuntihinta')+'</span><strong'+(!known?' aria-label="Julkista hintaa ei saatavilla"':'')+'>'+escapeHTML(price)+'</strong><span class="compact-tax">'+escapeHTML(tax)+(known&&offer.locationUnspecified?' · aluekohtainen':'')+'</span></div>'+compactRating(company)+'</div>'+compactBusinessFacts(company,false)+'<div class="card-actions">'+primary+'<button class="card-details" type="button" data-action="profile" data-id="'+escapeHTML(company.id)+'">Tiedot</button>'+(phoneFor(company)?'<a class="card-call" href="tel:'+escapeHTML(phoneFor(company))+'" aria-label="Soita yritykselle '+escapeHTML(company.name)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c0 3-2 5-5 4C8 19 5 16 3 8c-1-3 1-5 4-5Z"/></svg></a>':'')+'</div><div class="card-footer"><label class="compare-label"><input type="checkbox" data-compare="'+escapeHTML(company.id)+'" '+(selected?'checked ':'')+((!selected&&state.selected.size>=3)?'disabled ':'')+'aria-label="Lisää '+escapeHTML(company.name)+' vertailuun">Vertaa</label></div></article>';
   }
   function showReviews(company) {
     if(!company)return;
-    openDialog(company.name+' — Google-arviot','<div class="review-detail-block">'+reviewMarkup(company,true)+'</div><p>'+sourceLink(googleSearch(company),'Avaa Google Maps')+'</p><p class="metric-detail">Google-arviot ovat ulkopuolisen palvelun tietoja. Yrityksen ilmoittama luku on erotettu suoraan vahvistetusta tiedosta. Arvion tekijöiden asiakkuutta ei ole varmennettu tässä palvelussa.</p>');
+    openDialog(company.name+' — Google-arviot','<div class="review-detail-block">'+reviewMarkup(company,true)+'</div><div id="google-live-slot" data-company="'+escapeHTML(company.id)+'" hidden></div><p>'+sourceLink(googleSearch(company),'Avaa Google Maps')+'</p><p class="metric-detail">Google-arviot ovat ulkopuolisen palvelun tietoja. Yrityksen ilmoittama luku on erotettu suoraan vahvistetusta tiedosta. Arvion tekijöiden asiakkuutta ei ole varmennettu tässä palvelussa.</p>');
+    var slot = document.getElementById('google-live-slot');
+    googleRatings().then(function (controller) {
+      if (!controller || !slot.isConnected || !el.dialog.open || controller.status(company.id, {city:el.area.value.trim()}).status !== 'ready') return;
+      slot.hidden = false;
+      slot.innerHTML = '<button type="button" class="button button-outline" data-action="live-google" data-id="'+escapeHTML(company.id)+'">Lataa ajantasaiset Google-arviot</button><p class="metric-detail">Lataus muodostaa yhteyden Googleen. '+sourceLink('https://policies.google.com/privacy','Googlen tietosuoja')+'</p>';
+    });
+  }
+  function loadLiveGoogle(company) {
+    var slot = document.getElementById('google-live-slot');
+    if (!company || !slot || slot.dataset.company !== company.id || !el.dialog.open) return;
+    var button = slot.querySelector('button');
+    if (button) button.disabled = true;
+    googleRatings().then(function (controller) {
+      if (!controller || !slot.isConnected || !el.dialog.open) return;
+      return controller.mount(slot, company.id, {city:el.area.value.trim()});
+    });
   }
 
   function openCities() {
@@ -347,7 +414,7 @@
     if (!company) return;
     var contact = emailFor(company) ? '<button type="button" class="button button-dark" data-action="quote" data-id="'+escapeHTML(company.id)+'">Pyydä tarjous '+arrow+'</button>' : sourceLink(company.website,'Pyydä tarjous yritykseltä','button button-dark');
     if (phoneFor(company)) contact+='<a class="button button-outline" href="tel:'+escapeHTML(phoneFor(company))+'">Soita '+escapeHTML(company.phone)+'</a>';
-    var html = '<p class="profile-intro">'+escapeHTML(company.description||'')+'</p><div class="profile-contact">'+contact+sourceLink(company.website,'Yrityksen verkkosivu','button button-outline')+'</div><div class="profile-rating-row"><div>'+reviewMarkup(company,true)+'</div><button type="button" class="profile-score" data-action="evidence" data-id="'+escapeHTML(company.id)+'"><strong>'+transparencyLabel(company)+'</strong><span>Tietojen avoimuus</span></button></div><h3>Hinta ja ehdot</h3>'+priceDetail(company)+alternatePriceMarkup(company)+'<details class="profile-details"><summary>Palvelut ja toiminta-alueet</summary><dl class="detail-rows"><div><dt>Palvelut</dt><dd>'+company.services.map(function(key){return escapeHTML(serviceLabel(key));}).join(', ')+'</dd></div><div><dt>Alueet</dt><dd>'+escapeHTML(company.areas.join(', '))+'</dd></div></dl></details><details class="profile-details"><summary>Tietojen avoimuuden perusteet</summary>'+evidenceMarkup(company)+'</details><div class="own-review-note"><strong>Palvelun omat asiakasarviot</strong><p>Kerääminen avataan, kun siivouskokemuksen varmennus ja arvioiden käsittely ovat käytössä.</p><button class="inline-button" type="button" data-open="own-reviews">Näin arviot toimivat</button></div><p class="profile-source">'+sourceLink(sourceURL(company),'Yritystietojen lähde')+' · tarkistettu '+escapeHTML(dateLabel(company.checkedAt))+'</p>';
+    var html = '<p class="profile-intro">'+escapeHTML(company.description||'')+'</p><div class="profile-contact">'+contact+sourceLink(company.website,'Yrityksen verkkosivu','button button-outline')+'</div><div class="profile-rating-row"><div>'+reviewMarkup(company,true)+'</div><button type="button" class="profile-score" data-action="evidence" data-id="'+escapeHTML(company.id)+'"><strong>'+transparencyLabel(company)+'</strong><span>Tietojen avoimuus</span></button></div>'+compactBusinessFacts(company,true)+'<h3>Hinta ja ehdot</h3>'+priceDetail(company)+alternatePriceMarkup(company)+'<details class="profile-details"><summary>Palvelut ja toiminta-alueet</summary><dl class="detail-rows"><div><dt>Palvelut</dt><dd>'+company.services.map(function(key){return escapeHTML(serviceLabel(key));}).join(', ')+'</dd></div><div><dt>Alueet</dt><dd>'+escapeHTML(company.areas.join(', '))+'</dd></div></dl></details><details class="profile-details"><summary>Tietojen avoimuuden perusteet</summary>'+evidenceMarkup(company)+'</details><div class="own-review-note"><strong>Palvelun omat asiakasarviot</strong><p>Kerääminen avataan, kun siivouskokemuksen varmennus ja arvioiden käsittely ovat käytössä.</p><button class="inline-button" type="button" data-open="own-reviews">Näin arviot toimivat</button></div><p class="profile-source">'+sourceLink(sourceURL(company),'Yritystietojen lähde')+' · tarkistettu '+escapeHTML(dateLabel(company.checkedAt))+'</p>';
     openDialog(company.name,html);
   }
   function showComparison() {
@@ -355,6 +422,9 @@
     var rows=[
       ['Tuntihinta / palvelu',function(company){return '<strong>'+escapeHTML(priceLabel(company))+'</strong><br><span class="metric-detail">'+escapeHTML(priceNotes(offerFor(company)))+'</span>';}],
       ['Google ja muut lähdearviot',function(company){return reviewMarkup(company,false);}],
+      ['Yrityksen koko',function(company){var f=businessFactsFor(company);return '<button class="inline-button" type="button" data-action="financials" data-id="'+escapeHTML(company.id)+'">'+escapeHTML(f.size&&f.size.label||'—')+'</button>'+(f.periodLabel?'<br><span class="metric-detail">'+escapeHTML(f.periodLabel)+'</span>':'');}],
+      ['Kannattavuus',function(company){var f=businessFactsFor(company);return escapeHTML(f.profitability&&f.profitability.label||'—');}],
+      ['Yhtiön alku',function(company){var f=businessFactsFor(company);return f.foundedYear==null?'—':escapeHTML(f.foundingLabel||'Perustettu')+' '+escapeHTML(f.foundedYear);}],
       ['Tietojen avoimuus',function(company){return '<button class="inline-button" type="button" data-action="evidence" data-id="'+escapeHTML(company.id)+'">'+transparencyLabel(company)+' · näytä perusteet</button>';}],
       ['Käyntimaksu',function(company){var o=offerFor(company);return o&&typeof o.visitFee==='number'?money(o.visitFee)+' €':'Varmista yritykseltä';}],
       ['Minimiveloitus',function(company){var o=offerFor(company);return o&&typeof o.minimumHours==='number'?money(o.minimumHours)+' h':'Varmista yritykseltä';}],
@@ -449,7 +519,7 @@
     if (type === 'company') {
       openDialog('Oma yritysprofiili — tulossa', '<p class="profile-intro">Hyvä työ ansaitsee löytyä. Yritysprofiilin hallinta on suunnitteilla 50 euron vuosihinnalla.</p><div class="info-panel"><strong>50 € / vuosi</strong><p>Itsepalvelu ja maksaminen eivät ole vielä avoinna. Tässä julkaisussa ei voi tehdä tilausta eikä maksuja veloiteta.</p></div><h3>Mitä profiilin hallintaan kuuluu?</h3><ul><li>Yrityksen kuvauksen, palvelujen ja toiminta-alueiden muokkaaminen.</li><li>Hinnaston, kuvien ja yhteystietojen päivittäminen.</li><li>Profiilin tietojen hallinta varmennetulla yritystunnuksella.</li></ul><h3>Näkyvyys ja arviot</h3><p>Perusprofiili ja hakutuloksissa näkyminen ovat maksuttomia. Vuosimaksu koskee profiilin hallintaa. Maksaminen ei paranna asiakasarvosanaa tai orgaanista hakusijoitusta.</p><p>Yritystietoja kerätään tällä hetkellä julkisista lähteistä. Profiilin lähde ja tarkistuspäivä näytetään avoimesti.</p><button type="button" class="button button-dark" data-action="close-dialog">Selvä</button>');
     } else if (type === 'methodology') {
-      openDialog('Mihin vertailu perustuu?', '<h3>Kolme erillistä näkökulmaa</h3><p><strong>Asiakkaiden kokemukset:</strong> lähteeseen yhdistetty arvosana, arvioiden määrä ja toimipiste. Yrityksen itse julkaisema Google-luku merkitään yrityksen ilmoittamaksi. Se ei ole palvelumme varmentama asiakasarvio.</p><p><strong>Tietojen avoimuus:</strong> tarkistuslista hinnastosta, palvelun sisällöstä, lisäkuluista, sopimusehdoista, yrityksen tunnistetiedoista, yhteystiedoista ja palvelulupauksesta. Löytynyt tieto saa yhden pisteen ja osittainen puoli pistettä. Soveltumattomat kohdat poistetaan jakajasta.</p><p><strong>Hintataso:</strong> saman palvelun ja valitun siivoustiheyden julkaistut verolliset tuntihinnat. Pienempi tuntihinta ei yksin osoita parempaa hinta-laatusuhdetta.</p><div class="info-panel">Hintalaatua arvioidaan yhdessä hinnan, asiakkaiden kokemusten ja ehtojen avulla. Avoimuuspisteet kuvaavat julkaistujen tietojen selkeyttä; työn laatu selviää toteutuneista asiakaskokemuksista.</div><h3>Hintapuntarin otos</h3><p>Mediaani näytetään, kun kaupungista ja valitusta palvelusta löytyy vähintään kolme vertailukelpoista yritystä. Jokaiselta yritykseltä otetaan yksi sopiva hinta. Hintapuntari kattaa mukana olevat hinnastot, ei koko alueen markkinaa. Alkaen-hinnat merkitään. Käynti- ja matkakulut eivät sisälly tuntihintojen mediaaniin.</p><h3>Hakujärjestys</h3><p>Oletuksena yritykset ovat aakkosjärjestyksessä. Voit järjestää tulokset verollisen tuntihinnan tai tietojen avoimuuden mukaan. Puuttuvia ja epävarmoja arvoja ei arvata. Yrityksen maksama profiilin vuosimaksu ei paranna pisteitä tai hakusijoitusta.</p>');
+      openDialog('Mihin vertailu perustuu?', '<h3>Kolme erillistä näkökulmaa</h3><p><strong>Asiakkaiden kokemukset:</strong> lähteeseen yhdistetty arvosana, arvioiden määrä ja toimipiste. Yrityksen itse julkaisema Google-luku merkitään yrityksen ilmoittamaksi. Se ei ole palvelumme varmentama asiakasarvio.</p><p><strong>Tietojen avoimuus:</strong> tarkistuslista hinnastosta, palvelun sisällöstä, lisäkuluista, sopimusehdoista, yrityksen tunnistetiedoista, yhteystiedoista ja palvelulupauksesta. Löytynyt tieto saa yhden pisteen ja osittainen puoli pistettä. Soveltumattomat kohdat poistetaan jakajasta.</p><p><strong>Hintataso:</strong> saman palvelun ja valitun siivoustiheyden julkaistut verolliset tuntihinnat. Pienempi tuntihinta ei yksin osoita parempaa hinta-laatusuhdetta.</p><div class="info-panel">Hintalaatua arvioidaan yhdessä hinnan, asiakkaiden kokemusten ja ehtojen avulla. Avoimuuspisteet kuvaavat julkaistujen tietojen selkeyttä; työn laatu selviää toteutuneista asiakaskokemuksista.</div><h3>Hintapuntarin otos</h3><p>Mediaani näytetään, kun kaupungista ja valitusta palvelusta löytyy vähintään kolme vertailukelpoista yritystä. Jokaiselta yritykseltä otetaan yksi sopiva hinta. Hintapuntari kattaa mukana olevat hinnastot, ei koko alueen markkinaa. Alkaen-hinnat merkitään. Käynti- ja matkakulut eivät sisälly tuntihintojen mediaaniin.</p><h3>Yrityksen tausta</h3><p>Koko perustuu saman yhtiön liikevaihtoon, kannattavuus liikevoittomarginaaliin ja vuosiluku perustamiseen tai rekisteröintiin. Tarkat rajat, luvut, tilikausi ja lähteet avautuvat kortin kolmen pikatiedon rivistä. Ketjun tietoja ei siirretä paikalliselle yrittäjälle.</p><h3>Hakujärjestys</h3><p>Oletuksena yritykset ovat aakkosjärjestyksessä. Voit järjestää tulokset verollisen tuntihinnan tai tietojen avoimuuden mukaan. Puuttuvia ja epävarmoja arvoja ei arvata. Yrityksen maksama profiilin vuosimaksu ei paranna pisteitä tai hakusijoitusta.</p>');
     } else if (type === 'benchmark') {
       var b = state.benchmark;
       var offers = b && b.offers || [];
@@ -462,7 +532,7 @@
     } else if (type === 'own-reviews') {
       openDialog('Omat, varmennetut asiakasarviot', '<p class="profile-intro">Tavoitteena ovat aidot kokemukset toteutuneesta siivouksesta.</p><div class="info-panel"><strong>Arvioiden vastaanotto valmistellaan erikseen.</strong><p>Tässä vaiheessa palvelu ei vielä vastaanota tai julkaise omia asiakasarvioita. Näkyvät ulkopuoliset arviot pidetään niistä erillään.</p></div><h3>Mitä arvioidaan?</h3><ul><li>Työn jälki ja sovittujen tehtävien toteutuminen.</li><li>Täsmällisyys, yhteydenpito ja ongelmien ratkaisu.</li><li>Toteutunut hinta ja asiakkaan kokema hinta-laatusuhde.</li></ul><h3>Miten kokemus varmistetaan?</h3><p>Arvion yhteys toteutuneeseen palveluun ja arvioijan yhteystieto tarkistetaan yksityisesti. Henkilötiedot, tarkka kotiosoite ja lasku eivät tule julkiseen arvioon. Yritys voi vastata arvioon, mutta maksaminen ei anna oikeutta poistaa asiallista palautetta.</p><p>Varmennustapa, tietosuoja ja moderointikäytännöt julkaistaan ennen keräämisen avaamista.</p>');
     } else if (type === 'privacy') {
-      openDialog('Tietosuoja tässä julkaisussa', '<h3>Haku ilman käyttäjätiliä</h3><p>Voit selata ja vertailla yrityksiä ilman kirjautumista. Sivusto ei käytä analytiikkaevästeitä tai markkinointiseurantaa eikä tallenna hakuja tai vertailuvalintoja selaimen pysyvään tallennustilaan.</p><h3>Tarjouspyyntö</h3><p>Lomakkeen tiedot käsitellään selaimessasi sähköpostiluonnoksen muodostamista varten. Sivusto ei lähetä niitä palvelimelle eikä yritykselle. Kun avaat luonnoksen, tiedot siirtyvät valitsemaasi sähköpostiohjelmaan. Lähetät viestin siellä itse.</p><h3>Ulkoiset palvelut</h3><p>Sivusto julkaistaan GitHub Pages -palvelussa, joka toimittaa sivun ja siihen kuuluvat tiedostot. Yritysten sivuille, GitHub-palautteeseen tai sähköpostiohjelmaan siirtyessä sovelletaan myös kyseisen palvelun omia käytäntöjä.</p><h3>Julkiset yritystiedot ja palaute</h3><p>Yritystiedot on koottu profiileissa mainituista julkisista lähteistä. Tietovirheistä voi ilmoittaa sivun alalaidan GitHub-linkin kautta. GitHub-ilmoitus on julkinen: älä lisää siihen omia tai muiden henkilötietoja, asiakastietoja tai tarjouspyyntöjä.</p><div class="info-panel">Asiakastilit, arvioiden lähettäminen ja yritysten maksullinen hallinta avautuvat myöhemmin. Niiden henkilötietojen käsittelyä koskevat tiedot julkaistaan ennen käyttöönottoa.</div>');
+      openDialog('Tietosuoja tässä julkaisussa', '<h3>Haku ilman käyttäjätiliä</h3><p>Voit selata ja vertailla yrityksiä ilman kirjautumista. Sivusto ei käytä analytiikkaevästeitä tai markkinointiseurantaa eikä tallenna hakuja tai vertailuvalintoja selaimen pysyvään tallennustilaan.</p><h3>Tarjouspyyntö</h3><p>Lomakkeen tiedot käsitellään selaimessasi sähköpostiluonnoksen muodostamista varten. Sivusto ei lähetä niitä palvelimelle eikä yritykselle. Kun avaat luonnoksen, tiedot siirtyvät valitsemaasi sähköpostiohjelmaan. Lähetät viestin siellä itse.</p><h3>Ulkoiset palvelut</h3><p>Sivusto julkaistaan GitHub Pages -palvelussa, joka toimittaa sivun ja siihen kuuluvat tiedostot. Yritysten sivuille, GitHub-palautteeseen tai sähköpostiohjelmaan siirtyessä sovelletaan myös kyseisen palvelun omia käytäntöjä.</p><h3>Google-arviot</h3><p>Google-linkit avaavat Googlen palvelun. Jos lataat Google-arvioelementin sivulla, selain muodostaa yhteyden Googleen, joka voi käsitellä esimerkiksi IP-osoitettasi ja selaimen teknisiä tietoja. Lataus käynnistyy omasta painalluksestasi. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Googlen tietosuoja</a> · <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google Mapsin käyttöehdot</a>.</p><h3>Julkiset yritystiedot ja palaute</h3><p>Yritystiedot on koottu profiileissa mainituista julkisista lähteistä. Tietovirheistä voi ilmoittaa sivun alalaidan GitHub-linkin kautta. GitHub-ilmoitus on julkinen: älä lisää siihen omia tai muiden henkilötietoja, asiakastietoja tai tarjouspyyntöjä.</p><div class="info-panel">Asiakastilit, arvioiden lähettäminen ja yritysten maksullinen hallinta avautuvat myöhemmin. Niiden henkilötietojen käsittelyä koskevat tiedot julkaistaan ennen käyttöönottoa.</div>');
     }
   }
 
@@ -511,6 +581,8 @@
       switch (button.dataset.action) {
         case 'profile': profile(companyById(button.dataset.id)); break;
         case 'reviews': showReviews(companyById(button.dataset.id)); break;
+        case 'live-google': loadLiveGoogle(companyById(button.dataset.id)); break;
+        case 'financials': showFinancials(companyById(button.dataset.id)); break;
         case 'evidence': var company=companyById(button.dataset.id); if(company)openDialog(company.name+' — tietojen avoimuus',evidenceMarkup(company)); break;
         case 'quote': showQuote(companyById(button.dataset.id)); break;
         case 'copy-quote': copyQuote(); break;

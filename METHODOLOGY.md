@@ -40,4 +40,18 @@ Näkymä näyttää hinnan suhteen vertailun mediaaniin, ulkoisen kokemustiedon 
 
 Suunniteltu50€/vuosi koskee yritysprofiilin hallintaa. Se ei tuo pisteitä, poista negatiivisia arvioita tai anna parempaa sijaa orgaaniseen hakujärjestykseen. Julkisten tietojen oikaisureitin tulee olla maksuton.
 
-Menetelmäversio 3, 9.12.2026.
+## 6. Yrityksen koko, kannattavuus ja ikä
+
+Yhtiö kohdistetaan Y-tunnuksella. Liikevaihto ja liikevoitto ovat saman ilmoitetun tilikauden julkisia lukuja. Talousluvut eivät vaikuta hakujärjestykseen tai Google-arvosanaan. Lähde, oikea juridinen yhtiö, tilikausi ja tarkistuspäivä avautuvat kortin kolmen pikatiedon rivistä.
+
+Kokoluokka on palvelun oma: pieni alle 1 M€, keskisuuri 1–alle 10 M€, suuri vähintään 10 M€. Se ei ole virallinen pk-yritysluokitus. Kokoluokkaan käytetään 12 kuukauden tilikautta; poikkeavaa jaksoa ei kerrota keinotekoisesti vuositasolle. Jos 12 kuukauden pituus on päätelty lähteen peräkkäisistä tilikausista, tämä kerrotaan lisätiedoissa.
+
+Kannattavuus lasketaan ensisijaisesti liikevoitosta / liikevaihdosta × 100. Lähteen ilmoittama prosentti säilyy erikseen taustatiedossa, sillä sen nimittäjä voi sisältää liiketoiminnan muita tuottoja. Laskettu prosentti pyöristetään kahteen desimaaliin. Alle 0 % on tappiollinen, yli 0–10 % kannattava ja yli 10 % vahva. Tarkka nollatulos nimetään erikseen. Tämä ei ole toimialan keskiarvoon perustuva luokitus eikä ennuste tulevasta maksukyvystä. Liiketulos on ennen rahoituseriä ja veroja, eikä sitä pidä sekoittaa nettotulokseen.
+
+Perustamisvuosi ja kaupparekisteriin merkintä erotetaan nimillä Perustettu ja Rekisteröity. Brändin vanhempaa historiaa ei käytetä automaattisesti nykyisen juridisen yhtiön ikänä. Paikallisen franchising-yrittäjän puuttuessa ketjuyhtiön lukuja ei sijoiteta paikallisen yrityksen pikatiedoiksi. Puuttuva tai yli 24 kuukautta vanhan tilikauden taloustieto ei tuota ajantasaista luokkaa.
+
+## 7. Googlen suora komponentti
+
+Virallista Places UI Kit -komponenttia käytetään mahdollisen aktivoinnin jälkeen käyttäjän pyynnöstä. Oikea toimipiste yhdistetään ennen Google-pyyntöä. Googlen komponentti näyttää itse arvosanan, arviomäärän ja lähdemerkinnän. Sisältöä ei irroteta komponentista, tallenneta eikä käytetä palvelun omien pisteiden laskentaan. Yrityksen omalta verkkosivulta löytyvä aiemmin lähteistetty tieto säilyy erillisenä yrityksen ilmoittamana tietona. Käyttöönotto on dokumentoitu tiedostossa docs/google-ratings.md.
+
+Menetelmäversio 4, 9.12.2026.

@@ -262,7 +262,72 @@
       "status": "not_open",
       "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
     },
-    "areaSources": []
+    "areaSources": [],
+    "financials": {
+      "legalName": "Ametro Oy",
+      "businessId": "2499036-0",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2024-12",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 4375000,
+      "operatingProfitEur": 550000,
+      "operatingMarginPercent": 12.6,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": null,
+      "registeredAt": "2013-03-04",
+      "registeredYear": 2013,
+      "foundingBasis": "Nykyisen juridisen yhtiön kaupparekisteriin merkitseminen",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://www.ametro.fi/yhteystiedot/",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/ametro-oy/24990360/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2025-12: liikevaihto 4375000 euroa, liikevoitto 550000 euroa, lähteen liikevoittoprosentti 12.6 %. Edellinen taulukon päättymiskuukausi 2024-12.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/ametro-oy/24990360/rekisteritiedot",
+          "label": "Suomen Asiakastieto · rekisteritiedot (lähde YTJ)",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteriin 2013-03-04.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Tiedot koskevat Ametro Oy:tä, Y-tunnus 2499036-0. Kaupparekisterivuosi 2013 kuvaa nykyistä yhtiötä; se ei ole Ametro-brändin syntymävuosi.",
+      "foundingLabel": "Rekisteröity"
+    }
   },
   {
     "id": "freska",
@@ -655,7 +720,81 @@
       "status": "not_open",
       "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
     },
-    "areaSources": []
+    "areaSources": [],
+    "financials": {
+      "legalName": "Freska Finland Oy",
+      "businessId": "3246808-9",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2024-12",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 5353000,
+      "operatingProfitEur": 161000,
+      "operatingMarginPercent": 3.0,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": 2021,
+      "registeredAt": "2021-11-19",
+      "registeredYear": 2021,
+      "foundingBasis": "Nykyisen juridisen yhtiön kaupparekisteriin merkitseminen",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://www.freska.fi/en/terms-and-conditions-general",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/freska-finland-oy/32468089/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2025-12: liikevaihto 5353000 euroa, liikevoitto 161000 euroa, lähteen liikevoittoprosentti 3.0 %. Edellinen taulukon päättymiskuukausi 2024-12.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/freska-finland-oy/32468089/rekisteritiedot",
+          "label": "Suomen Asiakastieto · rekisteritiedot (lähde YTJ)",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteriin 2021-11-19.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://haku.vainu.com/company/freska-finland-oy-taloustiedot-ja-liikevaihto/FI32468089/yritystiedot",
+          "label": "Perustamisvuoden lähde",
+          "supports": [
+            "foundedYear"
+          ],
+          "evidence": "Yhtiö perustettu 2021.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Tiedot koskevat Freska Finland Oy:tä. Kansainvälisen konsernin luvut ja Freska-brändin vanhempi historia ovat eri kokonaisuus.",
+      "foundingLabel": "Rekisteröity"
+    }
   },
   {
     "id": "helgi-palvelut",
@@ -920,7 +1059,84 @@
       "status": "not_open",
       "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
     },
-    "areaSources": []
+    "areaSources": [],
+    "financials": {
+      "legalName": "Helgi Palvelut Oy",
+      "businessId": "2930334-7",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2024-12",
+      "periodLengthBasis": "source_explicit",
+      "periodLengthConfidence": "reported",
+      "periodLengthNote": "Urakkamaailman tuore hakutulos ilmoittaa tilikaudelle 12/2025 pituudeksi 12 kk.",
+      "revenueEur": 324165,
+      "operatingProfitEur": 7443,
+      "operatingMarginPercent": 2.2961,
+      "calculationBasis": "operatingProfitEur/revenueEur",
+      "amountPrecision": "euro",
+      "foundedYear": 2018,
+      "registeredAt": "2018-09-19",
+      "registeredYear": 2018,
+      "foundingBasis": "Nykyisen juridisen yhtiön kaupparekisteriin merkitseminen",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://helgipalvelut.fi/yhteystiedot/",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.urakkamaailma.fi/urakoitsija/helgi-palvelut-oy",
+          "label": "Urakkamaailma · julkaistut taloustiedot",
+          "supports": [
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd",
+            "fiscalPeriodMonths"
+          ],
+          "evidence": "12/2025: liikevaihto 324165 euroa; liiketulos 7443 euroa; tilikauden pituus 12 kk.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/helgi-palvelut-oy/29303347/rekisteritiedot",
+          "label": "Suomen Asiakastieto · rekisteritiedot (lähde YTJ)",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteriin 2018-09-19.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://haku.vainu.com/company/helgi-palvelut-oy-taloustiedot-ja-liikevaihto/FI29303347/yritystiedot",
+          "label": "Perustamisvuoden lähde",
+          "supports": [
+            "foundedYear",
+            "businessId",
+            "revenueEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd"
+          ],
+          "evidence": "Yhtiö perustettu 2018.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Liikevaihto ja liiketulos perustuvat Urakkamaailman julkaisemaan tilikauden 12/2025 taulukkoon. Liikevoittomarginaali lasketaan näistä euromääristä.",
+      "foundingLabel": "Rekisteröity"
+    }
   },
   {
     "id": "koti-puhtaaksi",
@@ -1320,6 +1536,80 @@
       "useForGoogleRating": false,
       "useForRanking": false,
       "note": "Yrityksen oma yhteenveto; sitä ei tulkita erilliseksi Google-koontiarvoksi."
+    },
+    "financials": {
+      "legalName": "Sahera Koti Puhtaaksi Oy",
+      "businessId": "2395527-2",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2024-12",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 11373000,
+      "operatingProfitEur": 1411000,
+      "operatingMarginPercent": 12.3,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": 2011,
+      "registeredAt": "2011-04-13",
+      "registeredYear": 2011,
+      "foundingBasis": "Yhtiön oma ilmoitus perustamisvuodesta",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://www.kotipuhtaaksi.fi/yhteystiedot/",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/sahera-koti-puhtaaksi-oy/23955272/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2025-12: liikevaihto 11373000 euroa, liikevoitto 1411000 euroa, lähteen liikevoittoprosentti 12.3 %. Edellinen taulukon päättymiskuukausi 2024-12.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/sahera-koti-puhtaaksi-oy/23955272/rekisteritiedot",
+          "label": "Suomen Asiakastieto · rekisteritiedot (lähde YTJ)",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteriin 2011-04-13.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.kotipuhtaaksi.fi/",
+          "label": "Perustamisvuoden lähde",
+          "supports": [
+            "foundedYear"
+          ],
+          "evidence": "Yhtiö perustettu 2011.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Palvelun markkinointinimi on Koti Puhtaaksi; juridinen yhtiö on Sahera Koti Puhtaaksi Oy. Liikevoitto on ennen rahoituseriä ja veroja, joten se eroaa tilikauden nettotuloksesta.",
+      "foundingLabel": "Perustettu"
     }
   },
   {
@@ -1579,7 +1869,83 @@
       "status": "not_open",
       "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
     },
-    "areaSources": []
+    "areaSources": [],
+    "financials": {
+      "legalName": "Kotirinki Oy",
+      "businessId": "1784293-3",
+      "scope": "legal_entity",
+      "scopeLabel": "Ketjuyhtiö · ei paikallinen yrittäjä",
+      "cardScopeAppropriate": false,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2024-12",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 4158000,
+      "operatingProfitEur": -51000,
+      "operatingMarginPercent": -1.2,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": null,
+      "registeredAt": "2002-09-30",
+      "registeredYear": 2002,
+      "foundingBasis": "Nykyisen juridisen yhtiön kaupparekisteriin merkitseminen",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://kotirinki.fi/",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/kotirinki-oy/17842933/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2025-12: liikevaihto 4158000 euroa, liikevoitto -51000 euroa, lähteen liikevoittoprosentti -1.2 %. Edellinen taulukon päättymiskuukausi 2024-12.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/kotirinki-oy/17842933/rekisteritiedot",
+          "label": "Suomen Asiakastieto · rekisteritiedot (lähde YTJ)",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteriin 2002-09-30.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://kotirinki.fi/yrittajaksi",
+          "label": "Kotirinki · yrittäjämalli",
+          "supports": [
+            "scope",
+            "cardScopeAppropriate"
+          ],
+          "evidence": "Palvelut tuotetaan itsenäisten paikallisten Kotirinki-yrittäjien kautta.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Nämä ovat ketjuyhtiö Kotirinki Oy:n luvut. Kotirinki-palveluja tuottavat itsenäiset paikalliset yrittäjät, joiden liikevaihto, kannattavuus ja perustamisvuosi voivat olla erilaiset. Paikallinen palveluyhtiö on vahvistettava ennen luokitusta.",
+      "localProviderBusinessId": null,
+      "foundingLabel": "Rekisteröity"
+    }
   },
   {
     "id": "kotova",
@@ -1831,7 +2197,81 @@
       "status": "not_open",
       "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
     },
-    "areaSources": []
+    "areaSources": [],
+    "financials": {
+      "legalName": "Kotova Oy",
+      "businessId": "2947291-7",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2026,
+      "fiscalPeriodEnd": "2026-03",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2025-03",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 3654000,
+      "operatingProfitEur": 690000,
+      "operatingMarginPercent": 18.9,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": 2018,
+      "registeredAt": "2018-11-13",
+      "registeredYear": 2018,
+      "foundingBasis": "Nykyisen juridisen yhtiön kaupparekisteriin merkitseminen",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://kotova.fi/tietoa/yhteystiedot/",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/kotova-oy/29472917/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2026-03: liikevaihto 3654000 euroa, liikevoitto 690000 euroa, lähteen liikevoittoprosentti 18.9 %. Edellinen taulukon päättymiskuukausi 2025-03.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/kotova-oy/29472917/rekisteritiedot",
+          "label": "Suomen Asiakastieto · rekisteritiedot (lähde YTJ)",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteriin 2018-11-13.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://luottoriskit.fi/fi/yritykset/2947291-7/kotova-oy/",
+          "label": "Perustamisvuoden lähde",
+          "supports": [
+            "foundedYear"
+          ],
+          "evidence": "Yhtiö perustettu 2018.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Tilikausi päättyi 03/2026. Luvut koskevat Kotova Oy:tä.",
+      "foundingLabel": "Rekisteröity"
+    }
   },
   {
     "id": "lempi-kodinhoito",
@@ -2346,7 +2786,73 @@
         "sourceUrl": "https://www.lempi.fi/hinnasto",
         "checkedAt": "2026-12-09"
       }
-    ]
+    ],
+    "financials": {
+      "legalName": "Lempi kodinhoito Oy",
+      "businessId": "3141130-4",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2024-12",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 8300000,
+      "operatingProfitEur": -178000,
+      "operatingMarginPercent": -2.1,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": 2020,
+      "registeredAt": "2020-06-18",
+      "registeredYear": 2020,
+      "foundingBasis": "Nykyisen juridisen yhtiön kaupparekisteriin merkitseminen",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://www.lempi.fi/tietosuojaseloste",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/lempi-kodinhoito-oy/31411304/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2025-12: liikevaihto 8300000 euroa, liikevoitto -178000 euroa, lähteen liikevoittoprosentti -2.1 %. Edellinen taulukon päättymiskuukausi 2024-12.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://haku.vainu.com/company/lempi-kodinhoito-oy-taloustiedot-ja-liikevaihto/FI31411304/yritystiedot",
+          "label": "Vainu · rekisteröinti ja perustamisvuosi",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt",
+            "foundedYear"
+          ],
+          "evidence": "Perustamispäivä ja kaupparekisterimerkintä 18.6.2020.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Tiedot koskevat Lempi kodinhoito Oy:tä. Nykyinen yhtiö rekisteröitiin vuonna 2020; liiketoiminnan käynnistymisvuosi voi olla eri. Tappiollinen liiketulos kuvaa ilmoitettua tilikautta.",
+      "foundingLabel": "Rekisteröity"
+    }
   },
   {
     "id": "n-clean",
@@ -2521,7 +3027,72 @@
       "status": "not_open",
       "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
     },
-    "areaSources": []
+    "areaSources": [],
+    "financials": {
+      "legalName": "N-Clean Oy",
+      "businessId": "1009938-2",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 12,
+      "previousFiscalPeriodEnd": "2024-12",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 73578000,
+      "operatingProfitEur": 3060000,
+      "operatingMarginPercent": 4.1,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": null,
+      "registeredAt": "1995-05-03",
+      "registeredYear": 1995,
+      "foundingBasis": "Nykyisen juridisen yhtiön kaupparekisteriin merkitseminen",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://nclean.fi/yhteystiedot/",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/n-clean-oy/10099382/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2025-12: liikevaihto 73578000 euroa, liikevoitto 3060000 euroa, lähteen liikevoittoprosentti 4.1 %. Edellinen taulukon päättymiskuukausi 2024-12.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/n-clean-oy/10099382/rekisteritiedot",
+          "label": "Suomen Asiakastieto · rekisteritiedot (lähde YTJ)",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteriin 1995-05-03.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Luvut koskevat N-Clean Oy:tä. MIAB-konserni ja N-CleanTech Oy ovat erillisiä kokonaisuuksia.",
+      "foundingLabel": "Rekisteröity"
+    }
   },
   {
     "id": "siskon-siivous",
@@ -2678,6 +3249,100 @@
         "sourceUrl": "https://siskonsiivous.fi/yrityssiivous-espoo/",
         "checkedAt": "2026-12-09"
       }
-    ]
+    ],
+    "financials": {
+      "legalName": "Siskon Siivous Oy",
+      "businessId": "0977912-9",
+      "scope": "legal_entity",
+      "scopeLabel": "Yhtiön tiedot",
+      "cardScopeAppropriate": true,
+      "fiscalYear": 2025,
+      "fiscalPeriodEnd": "2025-12",
+      "fiscalPeriodEndPrecision": "month",
+      "fiscalPeriodMonths": 11,
+      "previousFiscalPeriodEnd": "2025-01",
+      "periodLengthBasis": "consecutive_reported_period_ends",
+      "periodLengthConfidence": "inferred",
+      "periodLengthNote": "Kuukausimäärä on päätelty kahdesta peräkkäisestä tilikauden päättymiskuukaudesta; sitä ei ilmoitettu lähteessä erillisenä lukuna.",
+      "revenueEur": 35733000,
+      "operatingProfitEur": 2550000,
+      "operatingMarginPercent": 7.1,
+      "calculationBasis": "source_reported_operating_margin",
+      "amountPrecision": "nearest_1000_eur",
+      "foundedYear": 1994,
+      "registeredAt": "1994-01-12",
+      "registeredYear": 1994,
+      "foundingBasis": "Yhtiön oma ilmoitus perustamisvuodesta",
+      "checkedAt": "2026-12-09",
+      "sources": [
+        {
+          "url": "https://siskonsiivous.fi/",
+          "label": "Yrityksen omat yhteys- tai sopimustiedot",
+          "supports": [
+            "legalName",
+            "businessId"
+          ],
+          "evidence": "Yrityksen oma sivu yhdistää palvelubrändin tähän yhtiöön ja Y-tunnukseen.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.asiakastieto.fi/yritykset/fi/siskon-siivous-oy/09779129/taloustiedot",
+          "label": "Suomen Asiakastieto · taloustiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "revenueEur",
+            "operatingProfitEur",
+            "operatingMarginPercent",
+            "fiscalPeriodEnd",
+            "previousFiscalPeriodEnd"
+          ],
+          "evidence": "2025-12: liikevaihto 35733000 euroa, liikevoitto 2550000 euroa, lähteen liikevoittoprosentti 7.1 %. Edellinen taulukon päättymiskuukausi 2025-01.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.proff.fi/yrityksen/siskon-siivous-oy/helsinki/siivous/0977912-9I08NB",
+          "label": "Proff / Asiakastieto · rekisteritiedot",
+          "supports": [
+            "legalName",
+            "businessId",
+            "registeredAt"
+          ],
+          "evidence": "Kaupparekisteri 12.1.1994.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://siskonsiivous.fi/siskon-siivous-oy/",
+          "label": "Perustamisvuoden lähde",
+          "supports": [
+            "foundedYear"
+          ],
+          "evidence": "Yhtiö perustettu 1994.",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://siskonsiivous.fi/wp-content/uploads/2026/04/Siskon-Siivous-Oy-vastuullisuusraportti-2025.pdf",
+          "label": "Siskon Siivous · vastuullisuusraportti 2025",
+          "supports": [
+            "foundedYear",
+            "alternativeReportingPeriod"
+          ],
+          "evidence": "Raportissa perustamisvuosi 1994; sivulla 21 eri liikevaihto- ja liikevoittopari kuin rekisteriyhteenvedossa.",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "note": "Hakemiston tilikausi päättyy 12/2025 ja edellinen 01/2025. Jakson pituudeksi on päätelty 11 kuukautta, joten kokoluokkaa ei esitetä 12 kuukauden liikevaihtoluokkana. Yhtiön oma vastuullisuusraportti ilmoittaa vuodelle 2025 eri luvut (38,5 M€ ja 2,713 M€); ajanjaksojen vastaavuutta ei ole vahvistettu.",
+      "alternatives": [
+        {
+          "revenueEur": 38500000,
+          "operatingProfitEur": 2713000,
+          "periodLabel": "Vastuullisuusraportti 2025",
+          "fiscalPeriodMonths": null,
+          "sourceUrl": "https://siskonsiivous.fi/wp-content/uploads/2026/04/Siskon-Siivous-Oy-vastuullisuusraportti-2025.pdf",
+          "note": "Yrityksen oma raportti sivu 21; ajanjakso ei selviä yksiselitteisesti. Ei yhdistetty hakemiston 12/2025-lukuihin."
+        }
+      ],
+      "foundingLabel": "Perustettu"
+    }
   }
 ]

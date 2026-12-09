@@ -1,0 +1,117 @@
+{
+  "enabled": false,
+  "browserApiKey": "",
+  "allowedOrigins": [
+    "https://henkkaha.github.io"
+  ],
+  "profiles": {
+    "ametro": {
+      "placeId": "ChIJByrkFEb2jUYR8l5J7G6CdEM",
+      "mappingVerified": true,
+      "locationLabel": "Ametro Oy · Espoo",
+      "scopeCities": [
+        "Espoo"
+      ],
+      "verificationMethod": "company_owned_google_link",
+      "verificationSourceUrl": "https://www.ametro.fi/",
+      "verifiedAt": "2026-12-09",
+      "note": "Yritys itse linkittää tähän Google-profiiliin. Tämä yhdistää toimipisteen, ei vahvista arvosanaa."
+    },
+    "freska": {
+      "placeId": "ChIJKVjmwFkKkkYRMuRi85M4Sts",
+      "mappingVerified": false,
+      "locationLabel": "Annankatu 27 A, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://www.freska.fi/",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    },
+    "helgi-palvelut": {
+      "placeId": "ChIJiaFYJZt4j2UYRQMu_hx0di5E",
+      "mappingVerified": false,
+      "locationLabel": "Palvelualuelistaus · Vantaa",
+      "scopeCities": [
+        "Vantaa"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://helgipalvelut.fi/yhteystiedot/",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    },
+    "koti-puhtaaksi": {
+      "placeId": "ChIJ43vAcmQJkkYRFgTeLL4NGAM",
+      "mappingVerified": false,
+      "locationLabel": "Annankatu 27 A, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://www.kotipuhtaaksi.fi/yritys/kokemuksia/",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    },
+    "kotirinki": {
+      "placeId": "ChIJPXDNp670jUYR6ywbAUreFPw",
+      "mappingVerified": false,
+      "locationLabel": "Espoonlahti, Espoo · paikallinen yrittäjä",
+      "scopeCities": [
+        "Espoo"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://kotirinki.fi/siivous-espoo",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    },
+    "kotova": {
+      "placeId": "ChIJ08u5JZIJkkYRVRSYjt1yuhk",
+      "mappingVerified": false,
+      "locationLabel": "Hiomotie 19, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://kotova.fi/palvelut/siivous/",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    },
+    "lempi-kodinhoito": {
+      "placeId": "ChIJZ_kLa3wLkkYRcqJXSOUO19w",
+      "mappingVerified": false,
+      "locationLabel": "Itälahdenkatu 22 A, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://www.lempi.fi/uusimaa",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    },
+    "n-clean": {
+      "placeId": "ChIJLVoWd6cJkkYRdjMyQ5NC8AA",
+      "mappingVerified": false,
+      "locationLabel": "Elimäenkatu 17–19, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://nclean.fi/siivouspalvelu-helsinki/",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    },
+    "siskon-siivous": {
+      "placeId": "ChIJteTHaVsIkkYRe5oHR3CpSfQ",
+      "mappingVerified": false,
+      "locationLabel": "Ruosilantie 11, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "verificationMethod": "candidate_only",
+      "verificationSourceUrl": "https://siskonsiivous.fi/yhteystiedot/",
+      "verifiedAt": null,
+      "note": "Ehdokas aiemmasta lähdetutkimuksesta; yritys ja toimipiste on varmistettava ennen käyttöönottoa."
+    }
+  }
+}

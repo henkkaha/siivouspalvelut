@@ -165,5 +165,78 @@
     return { ratio: p.amount / b.median, deltaPercent: difference, kind: difference < -5 ? 'lower' : difference > 5 ? 'higher' : 'typical',
       label: difference === 0 ? 'Tuntihinta vertailun mediaanissa' : 'Tuntihinta ' + Math.abs(difference) + ' % ' + (difference < 0 ? 'alle' : 'yli') + ' mediaanin' };
   }
-  return { getOffer: getOffer, benchmark: benchmark, transparency: transparency, reputation: reputation, value: value, normalise: normalise, criteria: criteria, options: options };
+  function businessFacts(company, referenceDate) {
+    var asOf = isISODate(referenceDate) ? referenceDate : today();
+    var year = Number(asOf.slice(0, 4));
+    var input = company && company.financials || {};
+    var sources = (Array.isArray(input.sources) ? input.sources : []).map(function (source) {
+      return Object.assign({}, source, { url: safeURL(source.url), supports: Array.isArray(source.supports) ? source.supports : [] });
+    }).filter(function (source) { return source.url; });
+    function supports(key) { return sources.some(function (source) { return source.supports.includes(key); }); }
+    function finite(value) { return typeof value === 'number' && Number.isFinite(value); }
+    var checked = isISODate(input.checkedAt) && input.checkedAt <= asOf;
+    var identity = Boolean(input.legalName && /^\d{7}-\d$/.test(input.businessId || '') && supports('legalName') && supports('businessId'));
+    var appropriate = input.scope === 'legal_entity' && input.cardScopeAppropriate !== false;
+    var fiscalYear = Number.isInteger(input.fiscalYear) && input.fiscalYear >= 1900 && input.fiscalYear <= year ? input.fiscalYear : null;
+    var monthPrecision = /^\d{4}-(0[1-9]|1[0-2])$/.test(input.fiscalPeriodEnd || '');
+    var periodEnd = isISODate(input.fiscalPeriodEnd) || monthPrecision ? input.fiscalPeriodEnd : '';
+    var periodMonths = positive(input.fiscalPeriodMonths) ? input.fiscalPeriodMonths : null;
+    var futurePeriod = Boolean(periodEnd && periodEnd > (monthPrecision ? asOf.slice(0, 7) : asOf));
+    var monthAge = periodEnd ? (year - Number(periodEnd.slice(0, 4))) * 12 + Number(asOf.slice(5, 7)) - Number(periodEnd.slice(5, 7)) : null;
+    var stale = monthAge !== null ? monthAge > 24 : Boolean(fiscalYear && fiscalYear < year - 2);
+    var periodSupported = supports('fiscalPeriodEnd') || supports('fiscalYear');
+    var periodConsistent = !periodEnd || Number(periodEnd.slice(0, 4)) === fiscalYear;
+    var financialReady = Boolean(checked && identity && appropriate && fiscalYear && periodSupported && periodConsistent && !futurePeriod && !stale);
+    var revenue = finite(input.revenueEur) && input.revenueEur >= 0 && supports('revenueEur') ? input.revenueEur : null;
+    var operatingProfit = finite(input.operatingProfitEur) && supports('operatingProfitEur') ? input.operatingProfitEur : null;
+    var reportedMargin = finite(input.operatingMarginPercent) && supports('operatingMarginPercent') ? input.operatingMarginPercent : null;
+    var margin = reportedMargin;
+    var marginCalculated = false;
+    if (positive(revenue) && operatingProfit !== null) {
+      margin = round(operatingProfit / revenue * 100);
+      marginCalculated = true;
+    }
+    var founding = Number.isInteger(input.foundedYear) && input.foundedYear >= 1600 && input.foundedYear <= year && supports('foundedYear') ? input.foundedYear : null;
+    var registeredAt = isISODate(input.registeredAt) && input.registeredAt <= asOf && supports('registeredAt') ? input.registeredAt : null;
+    var foundingLabel = input.foundingLabel === 'Rekisteröity' || input.foundingBasis === 'trade_register' || input.foundingBasis === 'registration' ? 'Rekisteröity' : 'Perustettu';
+    if (founding === null && registeredAt) { founding = Number(registeredAt.slice(0, 4)); foundingLabel = 'Rekisteröity'; }
+    if (!checked || !identity || !appropriate) founding = null;
+    var size = { level: 0, label: '—', revenueEur: revenue, reason: '' };
+    var profitability = { level: 0, label: '—', marginPercent: financialReady && positive(revenue) ? margin : null, reason: '' };
+    if (financialReady && revenue !== null && periodMonths === 12) {
+      size.level = revenue < 1000000 ? 1 : revenue < 10000000 ? 2 : 3;
+      size.label = ['—', 'Pieni', 'Keskisuuri', 'Suuri'][size.level];
+    } else if (!appropriate) size.reason = 'Tiedot eivät kuvaa yksilöityä paikallista palveluyhtiötä.';
+    else if (stale) size.reason = 'Tilinpäätöstiedot ovat yli kaksi vuotta vanhoja.';
+    else if (periodMonths !== 12 && revenue !== null) size.reason = 'Kokoluokka vaatii vahvistetun 12 kuukauden tilikauden.';
+    else size.reason = 'Lähteistetty liikevaihto tai yhtiön kohdistus puuttuu.';
+    if (profitability.marginPercent !== null) {
+      var sign = margin === 0 && operatingProfit !== null ? Math.sign(operatingProfit) : Math.sign(margin);
+      profitability.level = sign < 0 ? 1 : margin > 10 ? 3 : 2;
+      profitability.label = sign < 0 ? 'Tappiollinen' : sign === 0 ? 'Nollatulos' : margin > 10 ? 'Vahva' : 'Kannattava';
+    } else profitability.reason = !appropriate ? 'Ketjun tai konsernin tulosta ei siirretä paikalliselle yritykselle.' : stale ? 'Tilinpäätöstiedot ovat yli kaksi vuotta vanhoja.' : 'Lähteistetty liiketulos tai vertailukelpoinen tilikausi puuttuu.';
+    var scopeLabel = { legal_entity: 'Yhtiön tiedot', group: 'Konsernin tiedot', network: 'Ketjun tiedot' }[input.scope] || 'Yhtiö varmistamatta';
+    if (input.cardScopeAppropriate === false) scopeLabel = 'Paikallinen yhtiö varmistettava';
+    var periodLabel = periodEnd ? periodEnd.slice(5, 7) + '/' + periodEnd.slice(0, 4) : fiscalYear ? String(fiscalYear) : 'Tilikausi varmistamatta';
+    if (periodMonths && periodMonths !== 12) periodLabel += ' · ' + periodMonths + ' kk';
+    var notes = [];
+    if (!size.level && size.reason) notes.push(size.reason);
+    if (!profitability.level && profitability.reason && !notes.includes(profitability.reason)) notes.push(profitability.reason);
+    if (input.periodLengthBasis === 'consecutive_reported_period_ends') notes.push('Tilikauden pituus on päätelty lähteen peräkkäisistä tilikausien päättymisajankohdista. Liikevaihtoa ei ole muunnettu vuositasolle.');
+    if (marginCalculated) notes.push('Liikevoittomarginaali on laskettu julkaistuista liikevoitto- ja liikevaihtoluvuista.');
+    if (input.amountPrecision === 'nearest_1000_eur') notes.push('Euromäärät ovat lähteen tuhansiin euroihin pyöristämiä.');
+    return {
+      size: size, profitability: profitability, foundedYear: founding,
+      foundingLabel: foundingLabel, ageYears: founding === null ? null : year - founding,
+      scopeLabel: scopeLabel, periodLabel: periodLabel, stale: stale, notes: notes,
+      financials: Object.assign({}, input, { sources: sources, fiscalYear: fiscalYear, fiscalPeriodEnd: periodEnd || null,
+        fiscalPeriodMonths: periodMonths, revenueEur: revenue, operatingProfitEur: operatingProfit,
+        operatingMarginPercent: margin, reportedOperatingMarginPercent: reportedMargin, marginCalculated: marginCalculated, registeredAt: registeredAt }),
+      methodology: {
+        size: 'Palvelun oma liikevaihtoluokitus 12 kuukauden tilikaudesta: pieni alle 1 M€, keskisuuri 1–alle 10 M€, suuri vähintään 10 M€. Tämä ei ole virallinen pk-yritysluokitus.',
+        profitability: 'Liiketulos suhteessa liikevaihtoon: tappiollinen alle 0 %, kannattava yli 0–10 %, vahva yli 10 %. Tarkka nollatulos merkitään erikseen. Luokat eivät ole toimialan keskiarvoja. Liiketulos on ennen rahoituseriä ja veroja; se ei yksin kuvaa maksukykyä tai siivoustyön laatua.'
+      }
+    };
+  }
+  return { getOffer: getOffer, benchmark: benchmark, transparency: transparency, reputation: reputation, value: value, businessFacts: businessFacts, normalise: normalise, criteria: criteria, options: options };
 }));

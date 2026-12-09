@@ -1,0 +1,4 @@
+/* Only documented host properties; Google attribution remains visible. */
+.google-live-ratings{min-width:180px;max-width:100%;margin:16px 0}
+.google-live-ratings gmp-place-details-compact{display:block;width:100%;min-width:180px;border:1px solid #e6e1e4;border-radius:12px;color-scheme:light;--gmp-mat-color-surface:#fff;--gmp-mat-color-on-surface:#262626;--gmp-mat-color-on-surface-variant:#5e5e5e;--gmp-mat-color-primary:#262626;--gmp-mat-font-family:Arial,sans-serif}
+.google-live-message,.google-live-location{font-size:13px;line-height:1.5;color:#5e5e5e;margin:8px 0}
