@@ -1,56 +1,58 @@
 # SIIVOUSPALVELUT.FI
 
-Siivousyritysten haku- ja vertailupalvelun ensimmäinen julkinen versio. Vaalea pinkki, valkoinen ja hiilenharmaa, vahva suuraakkoslogo sekä yhtenäiset kuvitteelliset brändikasvot.
+Siivousyritysten haku ja vertailu. Julkaistu sivusto: https://henkkaha.github.io/siivouspalvelut/
 
-## Julkaisu
+GitHub: https://github.com/henkkaha/siivouspalvelut
 
-- GitHub: https://github.com/henkkaha/siivouspalvelut
-- GitHub Pages: https://henkkaha.github.io/siivouspalvelut/
-- Julkaisulähde: `main`, repositorion juuri (`/`).
-- `.nojekyll` pitää sivuston tavallisena staattisena HTML/CSS/JavaScript-sivustona.
-- Oma `siivouspalvelut.fi`-verkkotunnus ei ole tässä julkaisussa kytketty. `CNAME`-tiedostoa ei ole lisätty.
+## Toteutettu
 
-## Mitä ensimmäisessä versiossa toimii
+- Vaalea pinkki, valkoinen ja hiilenharmaa; responsiivinen käyttöliittymä ja kuvitteelliset AI-brändikasvot.
+- Palvelu-, kaupunki- ja nimihaku sekä näppäimistöllä toimiva kaupunkien ehdotusvalikko.
+- Säännöllisen ja kertasiivouksen erottelu; säännöllisen siivouksen tiheys vaikuttaa hintaan.
+- Yhdeksän yritystä, 47 kaupunkia, 43 palvelu-/alue-/tiheyskohtaista hintariviä ja 63 lähteistettyä tietohavaintoa.
+- Hintapuntari: saman kaupungin, palvelun ja tiheyden julkisten verollisten tuntihintojen mediaani ja vaihteluväli, vähintään kolme yritystä. Jokainen havainto ja laskentaperuste on avattavissa.
+- Erilliset tiedot tuntihinnasta, käynti- ja matkakuluista, minimiveloituksesta sekä välineistä. Alkaen-hinnat merkitään.
+- Seitsemään tarkistettavaan kohtaan perustuva tietojen avoimuuspisteytys. Se ei ole siivoustyön laatuarvosana.
+- Google-arvioiden lähdelinkit. Numeerinen arvosana näytetään vain todennetulla alkuperällä; yrityksen itse ilmoittama tieto merkitään erikseen eikä vaikuta järjestykseen.
+- Enintään kolmen yrityksen rinnakkaisvertailu; suora puhelin-/verkkosivuyhteys sekä tarjouspyynnön valmistelu omaan sähköpostiohjelmaan.
 
-- Responsiivinen etusivu, palvelu- ja aluehaku sekä yrityskohtaiset tiedot.
-- Julkisista ensisijaisista lähteistä koottu 9 yrityksen aloitusaineisto.
-- Yritysten rinnakkaisvertailu ja suorat puhelin-, sähköposti- ja verkkosivulinkit.
-- Tarjouspyynnön valmistelu asiakkaan omaan sähköpostiohjelmaan, kun yrityksen julkinen sähköpostiosoite on varmennettu.
-- Arvioinnin periaatteet, yrityksille suunnattu 50 €/vuosi -mallin esittely ja usein kysytyt kysymykset.
+## Arvioiden tämänhetkinen tila
 
-## Julkaisun rajat
+Google Maps esti suoran automaattisen tarkistuksen. Tuntemattoman lähteen paikkahaun arvosanoja ei julkaista Google-arvioina. Ametron oma etusivu näytti tarkistettaessa Google-widgetissä 4,7/5 ja 287 arviota: tämä on merkitty yrityksen ilmoittamaksi, ei riippumattomasti varmennetuksi. Muille on lähdelinkki, ei keksittyjä lukuja. Google-arvioiden tekstejä tai arvioijien henkilötietoja ei kopioida.
 
-Tämä on staattinen ensimmäinen julkaisu. Sivusto ei vielä vastaanota asiakasarvioita, varmista palvelutapahtumia, avaa yritystunnuksia, peri vuosimaksuja eikä lähetä tarjouspyyntöjä palvelimelta. Sähköpostitoiminto avaa asiakkaan sähköpostiohjelman; asiakas lähettää viestin itse. Yritysten hinnastoja, saatavuutta tai asiakkaiden arvioita ei ole keksitty.
+Palvelu ei vielä vastaanota omia asiakasarvioita. Jatkossa ne pidetään erillään ulkoisista arvioista ja niiden varmennustaso kerrotaan. Katso ROADMAP.md.
 
-50 €/vuosi on konseptin suunniteltu vuosihinta. Lopulliset myyntiehdot ja arvonlisäveron käsittely vahvistetaan ennen maksamisen avaamista. Ensimmäinen versio ei tarjoa tilausta tai kassaa.
+## Hintojen tulkinta
 
-## Aineisto ja lähteet
+Tiedot tarkistettu 9.12.2026. Hinnat esitetään ennen kotitalousvähennystä. Hintapuntari kuvaa vain tässä palvelussa olevia lähteistettyjä hinnastoja, ei koko alueen markkinaa tai toteutuneita kauppahintoja. Käynti-, matka- ja välinelisät eivät sisälly tuntihintamediaaniin. Hinta on aina vahvistettava yritykseltä.
 
-Yritystiedot ovat tiedostossa `data/companies.json`. Tietokohtaiset lähteet ja rajaukset ovat tiedostossa `data/sources.md`. Aineisto on tarkistettu 9.12.2026. Julkinen yritysprofiili ei tarkoita yhteistyösopimusta yrityksen kanssa. Toiminta-alue ei takaa palvelun saatavuutta jokaiseen osoitteeseen.
+Esimerkki Espoosta, kotisiivous joka toinen viikko: Ametro50,50; Helgi55; Lempi56; Freska alk.56,90 €/h. Tämän neljän hinnaston mediaani55,50 €/h. Kuukausipakettia, eri siivoustiheyttä, verotonta B2B-hintaa tai epäselvää hinnastoa ei muunneta vertailukelpoiseksi luvuksi. Yli120päivää sitten tarkistettu hinnasto poistuu hintapuntarin aineistosta, kunnes se tarkistetaan uudelleen.
 
-`verifiedReviews: 0` tarkoittaa tämän palvelun omien varmennettujen arvioiden määrää. Se ei ole arvio yrityksen maineesta muissa palveluissa. `price: null` tarkoittaa, ettei tähän julkaisuun ole varmennettu vertailukelpoista hintaa.
+## Tekninen rakenne
 
-## Yksityisyys
+- index.html / styles.css / app.js: käyttöliittymä.
+- compare-engine.js: puhdas hinnanvalinta-, mediaani-, tietojen avoimuus- ja lähdealkuperälogiikka. Sama moduuli toimii selaimessa ja Node-testissä.
+- data/companies.json: julkaistavat tiedot lähteineen.
+- data/sources.md / METHODOLOGY.md: tietolähteet ja laskennan rajaukset.
+- tests/compare-engine.test.js: olennaiset laskenta- ja alkuperärajaukset.
 
-Sivusto ei käytä analytiikkaseurantaa tai markkinointievästeitä eikä tallenna asiakkaan tarjouspyynnön henkilötietoja palvelimelle. Ulkoiset yrityslinkit johtavat kyseisten yritysten omiin palveluihin. GitHub Pagesin normaali palvelinlokitus on GitHubin käsittelemää. Julkiseen GitHub-palautteeseen ei pidä kirjoittaa henkilötietoja tai asiakkaiden osoitteita.
-
-## Paikallinen käyttö
+## Kehitys
 
 ```bash
 python -m http.server 8080
+node --test tests/compare-engine.test.js
 ```
 
-Avaa `http://localhost:8080`. HTTP-palvelin tarvitaan JSON-aineiston lataamiseen; pelkkä `file://` ei vastaa julkaisuympäristöä.
+Avaa http://localhost:8080. JSON haetaan HTTP:n kautta. Ei asennettavia runtime-riippuvuuksia eikä selaimessa olevia salaisia avaimia.
 
-## Rakenne
+## Julkaisu
 
-- `index.html`: käyttöliittymä ja semanttinen rakenne
-- `styles.css`: responsiivinen brändi ja ulkoasu
-- `app.js`: haku, vertailu, profiilit ja yhteydenotot
-- `assets/brand-cleaners.webp`: tekoälyllä luotu kuva kuvitteellisista brändihahmoista
-- `data/companies.json`: julkiset yritystiedot
-- `data/sources.md`: aineiston alkuperä ja rajaukset
+GitHub Pages julkaisee main-haaran juuren automaattisesti. .nojekyll ohittaa Jekyllin. Muutettujen CSS- ja JavaScript-tiedostojen URL-kyselyversion tiiviste päivitetään index.html:ään, jotta selain ei yhdistä eri versioita.
 
-## Seuraava toteutusvaihe
+Omaa siivouspalvelut.fi-verkkotunnusta ei ole vielä liitetty. CNAME-tiedostoa ei ole.
 
-Katso `ROADMAP.md`. Maksaminen, muokkausoikeuksien varmennus, asiakasarviot ja automaattiset sähköpostit toteutetaan todennetun taustapalvelun kautta. Palvelinavaimia tai salaisuuksia ei koskaan lisätä julkiseen repositorioon tai selainkoodiin.
+## Palvelut ja yksityisyys
+
+Tarjouspyyntö avaa asiakkaan sähköpostiohjelman; asiakas lähettää itse. Palvelinlähetys, yritystunnukset, 50€/vuosi-maksaminen ja omien arvioiden keräys eivät ole vielä käytössä. Puuttuvaa lähetys- tai maksutoimintoa ei esitetä onnistuneena.
+
+Ei analytiikkaseurantaa, markkinointievästeitä tai tarjouspyyntöjen tallennusta. Hakukriteereissä ei käytetä yhteystietoja. Ulkoisilla yritys- ja Google-sivuilla on omat käytäntönsä. GitHub-palautteet ovat julkisia; sinne ei pidä kirjoittaa asiakastietoja.

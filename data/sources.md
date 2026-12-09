@@ -6,7 +6,7 @@ Ensimmäisen julkaisun rajattu hakemisto sisältää yhdeksän todellista toimij
 
 Hakemiston palvelu- ja kuntalistat kuvaavat yrityksen ilmoitettua tarjontaa yleisellä tasolla. Palvelukohtainen saatavuus, tarkka postinumeroalue ja ajankohta on varmistettava yritykseltä. Listaa ei saa tulkita reaaliaikaiseksi saatavuudeksi. Suurten toimijoiden koko palvelualuetta ei ole välttämättä luetteloitu.
 
-`price` on kaikkien osalta `null`: julkaisu ei sisällä keskenään vertailukelpoisiksi varmennettuja hintatietoja. `verifiedReviews: 0` tarkoittaa tämän alustan omien varmennettujen arvioiden määrää, ei yrityksen mainetta tai muissa palveluissa olevien arvioiden määrää. Ulkopuolisia arvosteluja, valokuvia tai logoja ei ole kopioitu.
+`prices` sisältää palvelu-, alue- ja siivoustiheyskohtaiset hintatiedot. Vanha `price`-kenttä jätetään null-arvoksi: yhtä yleishintaa ei sovelleta kaikkiin palveluihin ja kaupunkeihin. `verifiedReviews: 0` tarkoittaa tämän alustan omien varmennettujen arvioiden määrää. Ulkopuolisten arvioiden tekstejä, arvioijien henkilötietoja, valokuvia tai yrityslogoja ei kopioida.
 
 ## Ametro
 
@@ -60,3 +60,78 @@ Hakemiston palvelu- ja kuntalistat kuvaavat yrityksen ilmoitettua tarjontaa ylei
 - [Virallinen yhteystietosivu](https://siskonsiivous.fi/yhteystiedot/): yleinen puhelin 029 3400 900, asiakaspalvelu@siskonsiivous.fi, Helsingin, Tampereen, Turun, Oulun ja Jyväskylän toimistot sekä palveluvalikko (toimisto- ja porrassiivous, ikkunoiden pesu).
 - Hakemisto käyttää varovaisesti nimettyjä toimintakaupunkeja, vaikka yritys ilmoittaa palvelevansa myös laajempia alueita.
 - Hakemiston kuvaus kertoo yritys- ja yhteisöpalveluista. Yritystä ei ole merkitty kotisiivouksen tarjoajaksi.
+
+## Hintatiedot ja ehtojen rikastus 9.12.2026
+
+### Ametro
+
+- [Hinnaston lähde](https://www.ametro.fi/siivous-hinnasto/)
+- Säännöllinen 50,50 €/h + 8,80 €/käynti.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### Freska
+
+- [Hinnaston lähde](https://www.freska.fi/hinnasto)
+- Säännöllinen alk. 51,90–59,90 €/h siivousvälin mukaan.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### Helgi Palvelut
+
+- [Hinnaston lähde](https://helgipalvelut.fi/hinnasto/)
+- Ylläpitosiivous 55 €/h + 0,5 h matkaveloitus.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### Koti Puhtaaksi
+
+- [Hinnaston lähde](https://www.kotipuhtaaksi.fi/hinnasto/)
+- Uusimaa 69,80 €/h + käyntimaksu; vähintään 3 h.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### Kotirinki
+
+- [Hinnaston lähde](https://kotirinki.fi/hinnasto)
+- Säännöllinen kuukausipaketti; kertasiivous 59,90 €/h + 20 €.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### Kotova
+
+- [Hinnaston lähde](https://kotova.fi/palvelut/muuttosiivous/)
+- [Hinnaston lähde](https://kotova.fi/tietoa/hinnasto/)
+- Hinnastossa säännöllinen 68 €/h + 12,90 €; varmista tarjous.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### Lempi Kodinhoito
+
+- [Hinnaston lähde](https://www.lempi.fi/hinnasto)
+- Uusimaa 56 €/h säännöllisesti; vähintään 2,5 h.
+- Lisätyt toiminta-alueet: Turku, Tampere, Oulu, Kuopio, Lahti, Hämeenlinna, Forssa, Somero. Aluekohtainen lähde ja päivä ovat companies.json-tiedostossa.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### N-Clean
+
+- [Hinnaston lähde](https://nclean.fi/)
+- Kohdekohtainen tarjous.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+### Siskon Siivous
+
+- [Hinnaston lähde](https://siskonsiivous.fi/mita-toimistosiivous-maksaa/)
+- Kohdekohtainen tarjous.
+- Lisätyt toiminta-alueet: Espoo. Aluekohtainen lähde ja päivä ovat companies.json-tiedostossa.
+- Avoimuuden seitsemän havaintoa, niiden perustelut ja lähteet ovat yrityksen evidence-kentässä.
+
+## Hintojen vertailukelpoisuuden rajaukset
+
+- Freskan säännölliset hinnat ovat julkaistuja alkaen-hintoja; tarkka tuntihinta ja mahdolliset lisäkulut varmistetaan tarjouksessa.
+- Koti Puhtaaksin julkaistu säännöllisen hinnan esimerkki koskee neljän viikon väliä. Sitä ei käytetä kahden viikon vertailussa.
+- Kotiringin kuukausipakettia tai ensisiivousta ei muunnettu jatkuvan palvelun tuntihinnaksi.
+- Kotovan hinnastosivun eri tuntihinnat ja epäselvä kuluttajahintojen ALV-merkintä merkitään tarkistettaviksi; yritys ei ole hintapuntarin perusjoukossa. Muuttosiivouksen palvelusivu ja yleishinnasto ilmoittavat eri käyntimaksut.
+- Lempin asiakkaan omat välineet ja yrityksen välinelisä erotetaan; kaukoalueen matkalisää ei oleteta nollaksi.
+- Helgin puolen tunnin matkaveloitus on erillinen henkilötyötuntihinnasta. Verotonta toimistohintaa ei yhdistetä kuluttajavertailuun.
+- Joulusesongin muutokset on rajattu ilmoitettuihin päiviin ja varmistettuihin kaupunkeihin.
+
+## Google-lukujen alkuperä
+
+Ametron omalla etusivulla havaittu Google-widget: 4,7/5 ja 287 arviota, tarkistettu 9.12.2026. Julkaisussa se on yrityksen ilmoittama tieto, ei riippumattomasti varmennettu Google-luku. Lähde: https://www.ametro.fi/ . Widgetin Google-linkki: https://search.google.com/local/reviews?placeid=ChIJByrkFEb2jUYR8l5J7G6CdEM . Luku ei vaikuta hakujärjestykseen.
+
+Muiden yritysten Google-numeroita ei julkaista, koska suora tarkistus estyi. Lähdelinkit ovat yritys- ja toimipistetunnistukseen perustuvia ehdokkaita. Kotiringin linkki koskee Espoonlahden paikallista yrittäjää, ei koko ketjua. Ulkoiset arviot pidetään erillään palvelun tulevista omista asiakasarvioista.

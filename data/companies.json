@@ -3,144 +3,2660 @@
     "id": "ametro",
     "name": "Ametro",
     "description": "Kotisiivousta, muuttosiivousta ja ikkunanpesua pääkaupunkiseudulla sekä lähikunnissa.",
-    "services": ["kotisiivous", "muuttosiivous", "ikkunanpesu"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Kauniainen", "Kerava", "Kirkkonummi", "Siuntio", "Tuusula", "Jämsä"],
+    "services": [
+      "kotisiivous",
+      "muuttosiivous",
+      "ikkunanpesu"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Kauniainen",
+      "Kerava",
+      "Kirkkonummi",
+      "Siuntio",
+      "Tuusula",
+      "Jämsä"
+    ],
     "website": "https://www.ametro.fi/",
     "email": "asiakaspalvelu@ametro.fi",
     "phone": "075 326 4683",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://www.ametro.fi/yhteystiedot/",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "A"
+    "logoInitials": "A",
+    "prices": [
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 50.5,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kerava",
+          "Kirkkonummi",
+          "Siuntio",
+          "Tuusula",
+          "Jämsä"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 8.8,
+        "feeNote": "Perusmaksu 8,80 €/käynti. Yrityksen imuri lisäksi 8,80 €; omaa imuria voi käyttää.",
+        "includesSupplies": true,
+        "conditions": "Normaalihinnasto; kokeilualennusta ei huomioitu.",
+        "sourceUrl": "https://www.ametro.fi/siivous-hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 8.8,
+        "equipmentFeeAppliesTo": "vacuum-only"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 55.5,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kerava",
+          "Kirkkonummi",
+          "Siuntio",
+          "Tuusula",
+          "Jämsä"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 8.8,
+        "feeNote": "Perusmaksu 8,80 €/käynti. Yrityksen imuri lisäksi 8,80 €; omaa imuria voi käyttää.",
+        "includesSupplies": true,
+        "conditions": "Normaalihinnasto; kokeilualennusta ei huomioitu.",
+        "sourceUrl": "https://www.ametro.fi/siivous-hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 8.8,
+        "equipmentFeeAppliesTo": "vacuum-only"
+      },
+      {
+        "service": "muuttosiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 55.5,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kerava",
+          "Kirkkonummi",
+          "Siuntio",
+          "Tuusula",
+          "Jämsä"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 8.8,
+        "feeNote": "Perusmaksu 8,80 €/käynti. Yrityksen imuri lisäksi 8,80 €; omaa imuria voi käyttää.",
+        "includesSupplies": true,
+        "conditions": "Normaalihinnasto; kokeilualennusta ei huomioitu.",
+        "sourceUrl": "https://www.ametro.fi/siivous-hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 8.8,
+        "equipmentFeeAppliesTo": "vacuum-only"
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 55.5,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kerava",
+          "Kirkkonummi",
+          "Siuntio",
+          "Tuusula",
+          "Jämsä"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 8.8,
+        "feeNote": "Perusmaksu 8,80 €/käynti. Yrityksen imuri lisäksi 8,80 €; omaa imuria voi käyttää.",
+        "includesSupplies": true,
+        "conditions": "Normaalihinnasto; kokeilualennusta ei huomioitu.",
+        "sourceUrl": "https://www.ametro.fi/siivous-hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 8.8,
+        "equipmentFeeAppliesTo": "vacuum-only"
+      }
+    ],
+    "priceSummary": "Säännöllinen 50,50 €/h + 8,80 €/käynti.",
+    "priceFacts": [
+      {
+        "key": "minimumHours",
+        "value": "Kotisiivouksen vähimmäiskesto 3 tuntia.",
+        "sourceUrl": "https://www.ametro.fi/kotisiivous/"
+      },
+      {
+        "key": "supplies",
+        "value": "Yritys tuo aineet ja välineet; yrityksen imuri valinnainen lisämaksu.",
+        "sourceUrl": "https://www.ametro.fi/kotisiivous/"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "yes",
+        "note": "Palvelukohtaiset tuntihinnat, arvonlisävero ja hinnaston voimassaolon alku on julkaistu.",
+        "sourceUrl": "https://www.ametro.fi/siivous-hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "Kotisiivouksen sisältö ja vähimmäiskesto on kuvattu. Yritys kertoo tuovansa puhdistusaineet ja välineet.",
+        "sourceUrl": "https://www.ametro.fi/kotisiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "yes",
+        "note": "Käyntikohtainen perusmaksu ja yrityksen imurin erillinen lisähinta on eriteltu hinnastossa.",
+        "sourceUrl": "https://www.ametro.fi/siivous-hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "yes",
+        "note": "Kotisiivouksen sivulla kerrotaan peruutusajasta, myöhäisen peruutuksen maksusta ja jatkuvan sopimuksen irtisanomisesta.",
+        "sourceUrl": "https://www.ametro.fi/kotisiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Ametro Oy:n nimi, Y-tunnus 2499036-0 ja Espoon osoite on julkaistu.",
+        "sourceUrl": "https://www.ametro.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Asiakaspalvelun sähköposti ja puhelin ovat julkisia.",
+        "sourceUrl": "https://www.ametro.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "yes",
+        "note": "Yritys lupaa korjata laatuvirheet veloituksetta ja pyytää ottamaan yhteyttä viipymättä.",
+        "sourceUrl": "https://www.ametro.fi/kotisiivous/",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Yritys lupaa saman tutun siivoojaparin.",
+        "sourceUrl": "https://www.ametro.fi/kotisiivous/"
+      },
+      {
+        "label": "Aineet ja välineet yritykseltä; imurista erillinen maksu.",
+        "sourceUrl": "https://www.ametro.fi/siivous-hinnasto/"
+      },
+      {
+        "label": "Laatupuutteille julkaistu korjauslupaus.",
+        "sourceUrl": "https://www.ametro.fi/kotisiivous/"
+      }
+    ],
+    "google": {
+      "rating": 4.7,
+      "reviewCount": 287,
+      "locationLabel": "Ametro Oy · Espoo (yrityksen julkaisema widget)",
+      "scopeCities": [
+        "Espoo"
+      ],
+      "sourceUrl": "https://www.ametro.fi/",
+      "checkedAt": "2026-12-09",
+      "provenance": "company_reported",
+      "reportedBy": "Ametro Oy",
+      "retrievedVia": "official_company_website_visible_ui",
+      "placeId": "ChIJByrkFEb2jUYR8l5J7G6CdEM",
+      "googleReviewsUrl": "https://search.google.com/local/reviews?placeid=ChIJByrkFEb2jUYR8l5J7G6CdEM",
+      "independentlyVerified": false,
+      "useForRanking": false,
+      "note": "Yrityksen etusivun Google-widget näyttää 4,7/5 ja linkin 287 arvosteluun. Suoraa Google-sivua ei voitu tarkistaa. Luku ei ole Siivouspalvelut.fi:n keräämien tai varmentamien asiakaskokemusten keskiarvo.",
+      "googleMapsUrl": "https://search.google.com/local/reviews?placeid=ChIJByrkFEb2jUYR8l5J7G6CdEM"
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": []
   },
   {
     "id": "freska",
     "name": "Freska",
     "description": "Kotien siivousta, muuttosiivousta ja ikkunanpesua. Yritys tarjoaa myös toimistosiivousta.",
-    "services": ["kotisiivous", "muuttosiivous", "ikkunanpesu", "toimistosiivous"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Kauniainen", "Kirkkonummi", "Kerava", "Turku", "Lieto", "Naantali", "Raisio", "Tampere", "Kangasala", "Lempäälä", "Nokia", "Pirkkala", "Valkeakoski", "Ylöjärvi"],
+    "services": [
+      "kotisiivous",
+      "muuttosiivous",
+      "ikkunanpesu",
+      "toimistosiivous"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Kauniainen",
+      "Kirkkonummi",
+      "Kerava",
+      "Turku",
+      "Lieto",
+      "Naantali",
+      "Raisio",
+      "Tampere",
+      "Kangasala",
+      "Lempäälä",
+      "Nokia",
+      "Pirkkala",
+      "Valkeakoski",
+      "Ylöjärvi"
+    ],
     "website": "https://www.freska.fi/",
     "email": "info@freska.fi",
     "phone": "09 7479 1074",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://www.freska.fi/",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "F"
+    "logoInitials": "F",
+    "prices": [
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "weekly",
+        "amount": 51.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Turku",
+          "Lieto",
+          "Naantali",
+          "Raisio",
+          "Tampere",
+          "Kangasala",
+          "Lempäälä",
+          "Nokia",
+          "Pirkkala",
+          "Valkeakoski",
+          "Ylöjärvi"
+        ],
+        "isFrom": true,
+        "minimumHours": null,
+        "visitFee": null,
+        "feeNote": "Säännöllisen palvelun mahdollista lisämaksua ei vahvistettu hinnastosivulta. Välineet sovittava.",
+        "includesSupplies": null,
+        "conditions": "Alkaen-hinta viikoittain; käynnin pituus vaikuttaa.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "biweekly",
+        "amount": 56.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Turku",
+          "Lieto",
+          "Naantali",
+          "Raisio",
+          "Tampere",
+          "Kangasala",
+          "Lempäälä",
+          "Nokia",
+          "Pirkkala",
+          "Valkeakoski",
+          "Ylöjärvi"
+        ],
+        "isFrom": true,
+        "minimumHours": null,
+        "visitFee": null,
+        "feeNote": "Säännöllisen palvelun mahdollista lisämaksua ei vahvistettu hinnastosivulta. Välineet sovittava.",
+        "includesSupplies": null,
+        "conditions": "Alkaen-hinta kahden viikon välein; käynnin pituus vaikuttaa.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "monthly",
+        "amount": 59.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Turku",
+          "Lieto",
+          "Naantali",
+          "Raisio",
+          "Tampere",
+          "Kangasala",
+          "Lempäälä",
+          "Nokia",
+          "Pirkkala",
+          "Valkeakoski",
+          "Ylöjärvi"
+        ],
+        "isFrom": true,
+        "minimumHours": null,
+        "visitFee": null,
+        "feeNote": "Säännöllisen palvelun mahdollista lisämaksua ei vahvistettu hinnastosivulta. Välineet sovittava.",
+        "includesSupplies": null,
+        "conditions": "Alkaen-hinta neljän viikon välein; käynnin pituus vaikuttaa.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 69.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Turku",
+          "Lieto",
+          "Naantali",
+          "Raisio",
+          "Tampere",
+          "Kangasala",
+          "Lempäälä",
+          "Nokia",
+          "Pirkkala",
+          "Valkeakoski",
+          "Ylöjärvi"
+        ],
+        "isFrom": true,
+        "minimumHours": null,
+        "visitFee": 14,
+        "feeNote": "Kertasiivouksen palvelumaksu 14 €. Muiden kertapalveluiden lisämaksut varmistettava.",
+        "includesSupplies": null,
+        "conditions": "Normaalihinta. 7.–27.12.2026 kertapalveluissa +5 €/h, kun varaus tehty 28.9.2026 alkaen.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "seasonalAdjustment": {
+          "hourlySurcharge": 5,
+          "startsOn": "2026-12-07",
+          "endsOn": "2026-12-27",
+          "bookingFrom": "2026-09-28",
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-27"
+        }
+      },
+      {
+        "service": "muuttosiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 76.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Turku",
+          "Lieto",
+          "Naantali",
+          "Raisio",
+          "Tampere",
+          "Kangasala",
+          "Lempäälä",
+          "Nokia",
+          "Pirkkala",
+          "Valkeakoski",
+          "Ylöjärvi"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": null,
+        "feeNote": "Kertasiivouksen palvelumaksu 14 €. Muiden kertapalveluiden lisämaksut varmistettava.",
+        "includesSupplies": null,
+        "conditions": "Normaalihinta. 7.–27.12.2026 kertapalveluissa +5 €/h, kun varaus tehty 28.9.2026 alkaen.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "seasonalAdjustment": {
+          "hourlySurcharge": 5,
+          "startsOn": "2026-12-07",
+          "endsOn": "2026-12-27",
+          "bookingFrom": "2026-09-28",
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-27"
+        }
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 76.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Turku",
+          "Lieto",
+          "Naantali",
+          "Raisio",
+          "Tampere",
+          "Kangasala",
+          "Lempäälä",
+          "Nokia",
+          "Pirkkala",
+          "Valkeakoski",
+          "Ylöjärvi"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": null,
+        "feeNote": "Kertasiivouksen palvelumaksu 14 €. Muiden kertapalveluiden lisämaksut varmistettava.",
+        "includesSupplies": null,
+        "conditions": "Normaalihinta. 7.–27.12.2026 kertapalveluissa +5 €/h, kun varaus tehty 28.9.2026 alkaen.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "seasonalAdjustment": {
+          "hourlySurcharge": 5,
+          "startsOn": "2026-12-07",
+          "endsOn": "2026-12-27",
+          "bookingFrom": "2026-09-28",
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-27"
+        }
+      }
+    ],
+    "priceSummary": "Säännöllinen alk. 51,90–59,90 €/h siivousvälin mukaan.",
+    "priceFacts": [
+      {
+        "key": "vat",
+        "value": "Kuluttajahinnat sisältävät voimassa olevan arvonlisäveron.",
+        "sourceUrl": "https://www.freska.fi/yleiset-tilausehdot-2024"
+      },
+      {
+        "key": "priceBasis",
+        "value": "Alkaen-hinnat riippuvat siivoustahdista ja käynnin pituudesta.",
+        "sourceUrl": "https://www.freska.fi/hinnasto"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "yes",
+        "note": "Palvelu- ja siivoustahtikohtaiset hinnat on julkaistu; säännölliset hinnat ovat alkaen-hintoja.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "FAQ erittelee huonekohtaisen sisällön, lisäpalvelut ja työn ulkopuolelle jääviä tehtäviä.",
+        "sourceUrl": "https://www.freska.fi/faq",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "partial",
+        "note": "Kertasiivouksen palvelumaksu ja sesonkikorotus on julkaistu. Kaikkia säännöllisen palvelun mahdollisia lisämaksuja ja minimikestoa ei vahvistettu julkisesta hinnastosta.",
+        "sourceUrl": "https://www.freska.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "yes",
+        "note": "Tilaus- ja sopimusehtosivuilla erotellaan ehtoversiot ja sopimustyypit.",
+        "sourceUrl": "https://www.freska.fi/tilausehdot",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Sivun alatunnisteessa julkaistaan Freska Finland Oy ja Y-tunnus 3246808-9.",
+        "sourceUrl": "https://www.freska.fi/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Asiakaspalvelun puhelin ja sähköposti ovat julkisia.",
+        "sourceUrl": "https://www.freska.fi/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "yes",
+        "note": "Yritys julkaisee 100 prosentin tyytyväisyystakuun; kyse on yrityksen palvelulupauksesta.",
+        "sourceUrl": "https://www.freska.fi/",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Huonekohtainen sisältö ja lisäpalvelut kuvattu.",
+        "sourceUrl": "https://www.freska.fi/faq"
+      },
+      {
+        "label": "Lattiakaivon puhdistus ei kuulu tarjottaviin tehtäviin.",
+        "sourceUrl": "https://www.freska.fi/faq"
+      },
+      {
+        "label": "Julkaistu tyytyväisyystakuu.",
+        "sourceUrl": "https://www.freska.fi/"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Annankatu 27 A, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "placeId": "ChIJKVjmwFkKkkYRMuRi85M4Sts",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Freska+Finland+Oy&query_place_id=ChIJKVjmwFkKkkYRMuRi85M4Sts",
+      "sourceUrl": "https://www.freska.fi/",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": []
   },
   {
     "id": "helgi-palvelut",
     "name": "Helgi Palvelut",
     "description": "Siivouspalveluja kodeille, toimistoille ja taloyhtiöille Helsingissä, Espoossa, Vantaalla ja lähialueilla.",
-    "services": ["kotisiivous", "muuttosiivous", "ikkunanpesu", "toimistosiivous", "taloyhtiosiivous"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Kerava", "Tuusula"],
+    "services": [
+      "kotisiivous",
+      "muuttosiivous",
+      "ikkunanpesu",
+      "toimistosiivous",
+      "taloyhtiosiivous"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Kerava",
+      "Tuusula"
+    ],
     "website": "https://helgipalvelut.fi/",
     "email": "info@helgipalvelut.fi",
     "phone": "040 035 4337",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://helgipalvelut.fi/yhteystiedot/",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "H"
+    "logoInitials": "H",
+    "prices": [
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 55,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kerava",
+          "Tuusula"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 27.5,
+        "feeNote": "Jokaiseen käyntiin lisätään 0,5 tunnin matkaveloitus.",
+        "includesSupplies": true,
+        "conditions": "Veloitus henkilötyötunteina; kaksi siivoojaa lyhentää paikallaoloa.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "travelHours": 0.5
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 59,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kerava",
+          "Tuusula"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 29.5,
+        "feeNote": "Jokaiseen käyntiin lisätään 0,5 tunnin matkaveloitus.",
+        "includesSupplies": true,
+        "conditions": "Veloitus henkilötyötunteina; kaksi siivoojaa lyhentää paikallaoloa.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "travelHours": 0.5
+      },
+      {
+        "service": "muuttosiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 59,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kerava",
+          "Tuusula"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 29.5,
+        "feeNote": "Jokaiseen käyntiin lisätään 0,5 tunnin matkaveloitus.",
+        "includesSupplies": true,
+        "conditions": "Veloitus henkilötyötunteina; kaksi siivoojaa lyhentää paikallaoloa.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "travelHours": 0.5
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 55,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kerava",
+          "Tuusula"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 27.5,
+        "feeNote": "Jokaiseen käyntiin lisätään 0,5 tunnin matkaveloitus.",
+        "includesSupplies": true,
+        "conditions": "Veloitus henkilötyötunteina; kaksi siivoojaa lyhentää paikallaoloa.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "travelHours": 0.5
+      },
+      {
+        "service": "toimistosiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 45,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": false,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kerava",
+          "Tuusula"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 22.5,
+        "feeNote": "Jokaiseen käyntiin lisätään 0,5 tunnin matkaveloitus.",
+        "includesSupplies": true,
+        "conditions": "Veloitus henkilötyötunteina; kaksi siivoojaa lyhentää paikallaoloa.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "travelHours": 0.5
+      }
+    ],
+    "priceSummary": "Ylläpitosiivous 55 €/h + 0,5 h matkaveloitus.",
+    "priceFacts": [
+      {
+        "key": "supplies",
+        "value": "Aineet ja välineet yritykseltä.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/"
+      },
+      {
+        "key": "staffing",
+        "value": "Yleensä työpari; laskutettavat tunnit ovat henkilötyötunteja.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "yes",
+        "note": "Jatkuvalle kotisiivoukselle, kertasiivoukselle, muuttosiivoukselle ja ikkunanpesulle on julkaistu hinnat.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "Kotisiivouksen sisältö kuvataan palvelusivulla ja sovitaan tutustumiskäynnillä asiakkaan kanssa.",
+        "sourceUrl": "https://helgipalvelut.fi/kotisiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "yes",
+        "note": "Hinnasto kertoo jokaiseen käyntiin lisättävästä puolen tunnin matkaveloituksesta sekä välineiden ja aineiden sisältymisestä.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "not_found",
+        "note": "Tarkistetuista palvelu-, hinnasto- ja yhteystietosivuista ei löydetty eriteltyjä yleisiä peruutus- ja irtisanomisehtoja.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Helgi Palvelut Oy, Y-tunnus 2930334-7 ja Vantaan osoite julkaistaan sivustolla.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Puhelin ja asiakaspalvelun sähköpostiosoite ovat julkisia.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "not_found",
+        "note": "Tarkistetuista sivuista ei löydetty yksilöityä hyvitys- tai korjaustakuuta.",
+        "sourceUrl": "https://helgipalvelut.fi/",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Säännölliseen siivoukseen maksuton tutustumiskäynti.",
+        "sourceUrl": "https://helgipalvelut.fi/"
+      },
+      {
+        "label": "Yritys tuo siivousaineet ja välineet.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/"
+      },
+      {
+        "label": "Matkaveloituksen peruste kerrotaan hinnastossa.",
+        "sourceUrl": "https://helgipalvelut.fi/hinnasto/"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Palvelualuelistaus · Vantaa",
+      "scopeCities": [
+        "Vantaa"
+      ],
+      "placeId": "ChIJiaFYJZt4j2UYRQMu_hx0di5E",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Helgi+Palvelut&query_place_id=ChIJiaFYJZt4j2UYRQMu_hx0di5E",
+      "sourceUrl": "https://helgipalvelut.fi/yhteystiedot/",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": []
   },
   {
     "id": "koti-puhtaaksi",
     "name": "Koti Puhtaaksi",
     "description": "Kotisiivousta, muuttosiivousta, ikkunanpesua ja toimistosiivousta useilla paikkakunnilla Suomessa.",
-    "services": ["kotisiivous", "muuttosiivous", "ikkunanpesu", "toimistosiivous"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Kauniainen", "Kirkkonummi", "Kerava", "Tuusula", "Järvenpää", "Hyvinkää", "Nurmijärvi", "Sipoo", "Tampere", "Pirkkala", "Lempäälä", "Ylöjärvi", "Kangasala", "Nokia", "Hämeenkyrö", "Turku", "Kaarina", "Naantali", "Raisio", "Masku", "Rusko", "Lieto", "Paimio", "Oulu", "Kempele", "Liminka", "Jyväskylä", "Muurame", "Laukaa"],
+    "services": [
+      "kotisiivous",
+      "muuttosiivous",
+      "ikkunanpesu",
+      "toimistosiivous"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Kauniainen",
+      "Kirkkonummi",
+      "Kerava",
+      "Tuusula",
+      "Järvenpää",
+      "Hyvinkää",
+      "Nurmijärvi",
+      "Sipoo",
+      "Tampere",
+      "Pirkkala",
+      "Lempäälä",
+      "Ylöjärvi",
+      "Kangasala",
+      "Nokia",
+      "Hämeenkyrö",
+      "Turku",
+      "Kaarina",
+      "Naantali",
+      "Raisio",
+      "Masku",
+      "Rusko",
+      "Lieto",
+      "Paimio",
+      "Oulu",
+      "Kempele",
+      "Liminka",
+      "Jyväskylä",
+      "Muurame",
+      "Laukaa"
+    ],
     "website": "https://www.kotipuhtaaksi.fi/",
     "email": null,
     "phone": "050 1209",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://www.kotipuhtaaksi.fi/yhteystiedot/",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "KP"
+    "logoInitials": "KP",
+    "prices": [
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "monthly",
+        "amount": 69.8,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Tuusula",
+          "Järvenpää",
+          "Hyvinkää",
+          "Nurmijärvi",
+          "Sipoo"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 20,
+        "feeNote": "Peruspaketti 20 €/käynti neljän viikon välein. Imurin sisältävä Puhdaspaketti 30 €/käynti. Sovellusmaksu ilman laskutuslisää.",
+        "includesSupplies": true,
+        "conditions": "Hinnaston esimerkki: siivous neljän viikon välein, Peruspaketti.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 74,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kirkkonummi",
+          "Kerava",
+          "Tuusula",
+          "Järvenpää",
+          "Hyvinkää",
+          "Nurmijärvi",
+          "Sipoo"
+        ],
+        "isFrom": false,
+        "minimumHours": 4,
+        "visitFee": 9,
+        "feeNote": "Käyntimaksu 9 €. Perinteiseen laskuun 5 € laskutuslisä.",
+        "includesSupplies": true,
+        "conditions": "Normaalihinta. Kertapalveluissa erillinen joulusesongin hinnasto 7.–27.12.2026.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "seasonalAdjustment": {
+          "hourlySurcharge": 5,
+          "startsOn": "2026-12-07",
+          "endsOn": "2026-12-27",
+          "bookingFrom": "2026-09-28",
+          "areaLabel": "Helsinki",
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-27",
+          "confirmedCities": [
+            "Helsinki"
+          ]
+        }
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "monthly",
+        "amount": 64.8,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Tampere",
+          "Pirkkala",
+          "Lempäälä",
+          "Ylöjärvi",
+          "Kangasala",
+          "Nokia",
+          "Hämeenkyrö",
+          "Turku",
+          "Kaarina",
+          "Naantali",
+          "Raisio",
+          "Masku",
+          "Rusko",
+          "Lieto",
+          "Paimio"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 20,
+        "feeNote": "Peruspaketti 20 €/käynti neljän viikon välein. Imurin sisältävä Puhdaspaketti 30 €/käynti. Sovellusmaksu ilman laskutuslisää.",
+        "includesSupplies": true,
+        "conditions": "Hinnaston esimerkki: siivous neljän viikon välein, Peruspaketti.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 70,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Tampere",
+          "Pirkkala",
+          "Lempäälä",
+          "Ylöjärvi",
+          "Kangasala",
+          "Nokia",
+          "Hämeenkyrö",
+          "Turku",
+          "Kaarina",
+          "Naantali",
+          "Raisio",
+          "Masku",
+          "Rusko",
+          "Lieto",
+          "Paimio"
+        ],
+        "isFrom": false,
+        "minimumHours": 4,
+        "visitFee": 9,
+        "feeNote": "Käyntimaksu 9 €. Perinteiseen laskuun 5 € laskutuslisä.",
+        "includesSupplies": true,
+        "conditions": "Normaalihinta. Kertapalveluissa erillinen joulusesongin hinnasto 7.–27.12.2026.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "seasonalAdjustment": {
+          "hourlySurcharge": 5,
+          "startsOn": "2026-12-07",
+          "endsOn": "2026-12-27",
+          "bookingFrom": "2026-09-28",
+          "areaLabel": "Turku ja Tampere",
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-27",
+          "confirmedCities": [
+            "Turku",
+            "Tampere"
+          ]
+        }
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "monthly",
+        "amount": 60.8,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Oulu",
+          "Kempele",
+          "Liminka",
+          "Jyväskylä",
+          "Muurame",
+          "Laukaa"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 20,
+        "feeNote": "Peruspaketti 20 €/käynti neljän viikon välein. Imurin sisältävä Puhdaspaketti 30 €/käynti. Sovellusmaksu ilman laskutuslisää.",
+        "includesSupplies": true,
+        "conditions": "Hinnaston esimerkki: siivous neljän viikon välein, Peruspaketti.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 66,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Oulu",
+          "Kempele",
+          "Liminka",
+          "Jyväskylä",
+          "Muurame",
+          "Laukaa"
+        ],
+        "isFrom": false,
+        "minimumHours": 4,
+        "visitFee": 9,
+        "feeNote": "Käyntimaksu 9 €. Perinteiseen laskuun 5 € laskutuslisä.",
+        "includesSupplies": true,
+        "conditions": "Normaalihinta. Kertapalveluissa erillinen joulusesongin hinnasto 7.–27.12.2026.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "seasonalAdjustment": {
+          "hourlySurcharge": 5,
+          "startsOn": "2026-12-07",
+          "endsOn": "2026-12-27",
+          "bookingFrom": "2026-09-28",
+          "areaLabel": "Oulu ja Jyväskylä",
+          "validFrom": "2026-12-07",
+          "validUntil": "2026-12-27",
+          "confirmedCities": [
+            "Oulu",
+            "Jyväskylä"
+          ]
+        }
+      }
+    ],
+    "priceSummary": "Uusimaa 69,80 €/h + käyntimaksu; vähintään 3 h.",
+    "priceFacts": [
+      {
+        "key": "visitFees",
+        "value": "Peruspaketti: viikoittain 12 €, kahden viikon välein 15 €, neljän viikon välein 20 €.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/"
+      },
+      {
+        "key": "vacuumPackage",
+        "value": "Imurin sisältävä Puhdaspaketti: 15 / 20 / 30 € siivousvälin mukaan.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/"
+      },
+      {
+        "key": "billingFee",
+        "value": "Perinteinen lasku +5 €; sovelluksen maksutavat ilman laskutuslisää.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "yes",
+        "note": "Alue- ja palvelukohtaiset hinnat on julkaistu hinnastosivulla.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "FAQ kuvaa käynnin vähimmäiskeston sekä aineiden, välineiden ja imurin järjestämisen.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/usein-kysyttya/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "yes",
+        "note": "Hinnasto ja FAQ kertovat tuntiveloituksen lisäksi käynti- ja välinemaksun.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "yes",
+        "note": "FAQ:ssa julkaistaan peruutuksen ja siirron aikarajat sekä myöhäisten muutosten veloitusperiaatteet.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/usein-kysyttya/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Yrityksen nimi ja toimipaikkojen yhteystiedot ovat julkisia.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Puhelin sekä yhteydenottokanavat ovat julkisia.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "yes",
+        "note": "FAQ kertoo reklamaation määräajasta ja ensisijaisena ratkaisuna korjaussiivouksesta.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/usein-kysyttya/",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Säännöllisen siivouksen aineet ja välineet jätetään kotiin.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/usein-kysyttya/"
+      },
+      {
+        "label": "Peruutus- ja siirtoperusteet kerrotaan etukäteen.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/usein-kysyttya/"
+      },
+      {
+        "label": "Julkaistu korjaussiivouksen menettely.",
+        "sourceUrl": "https://www.kotipuhtaaksi.fi/yritys/usein-kysyttya/"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Annankatu 27 A, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "placeId": "ChIJ43vAcmQJkkYRFgTeLL4NGAM",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Koti+Puhtaaksi+Oy&query_place_id=ChIJ43vAcmQJkkYRFgTeLL4NGAM",
+      "sourceUrl": "https://www.kotipuhtaaksi.fi/yhteystiedot/",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": []
   },
   {
     "id": "kotirinki",
     "name": "Kotirinki",
     "description": "Paikallisten yrittäjien toteuttamaa kotisiivousta, muuttosiivousta ja ikkunanpesua eri puolilla Suomea.",
-    "services": ["kotisiivous", "muuttosiivous", "ikkunanpesu"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Tampere", "Turku", "Lahti", "Jyväskylä", "Oulu", "Hämeenlinna"],
+    "services": [
+      "kotisiivous",
+      "muuttosiivous",
+      "ikkunanpesu"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Tampere",
+      "Turku",
+      "Lahti",
+      "Jyväskylä",
+      "Oulu",
+      "Hämeenlinna"
+    ],
     "website": "https://kotirinki.fi/",
     "email": "myynti@kotirinki.fi",
     "phone": "03 339 99 905",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://kotirinki.fi/siivous-espoo",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "K"
+    "logoInitials": "K",
+    "prices": [
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": null,
+        "maxAmount": null,
+        "unit": "quote",
+        "vatIncluded": null,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Tampere",
+          "Turku",
+          "Lahti",
+          "Jyväskylä",
+          "Oulu",
+          "Hämeenlinna"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 10,
+        "feeNote": "Järjestelykulu 10 €/käynti. Ensisiivous erikseen tuntihinnalla.",
+        "includesSupplies": true,
+        "conditions": "Asunnon koon ja siivousohjelman mukaan laskettava kuukausipaketti.",
+        "sourceUrl": "https://kotirinki.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "benchmarkExcludedReason": "Kiinteää kuukausihintaa ei voi muuntaa tuntihinnaksi ilman käyntikestoa."
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 59.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Tampere",
+          "Turku",
+          "Lahti",
+          "Jyväskylä",
+          "Oulu",
+          "Hämeenlinna"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 20,
+        "feeNote": "Järjestelykulu 20 €/käynti; yrityksen imuri tarvittaessa 25 €/käynti.",
+        "includesSupplies": true,
+        "conditions": "Veloitus alkavalta puolelta tunnilta, vähintään 3 h.",
+        "sourceUrl": "https://kotirinki.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 25,
+        "equipmentFeeAppliesTo": "vacuum-only"
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 59.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Tampere",
+          "Turku",
+          "Lahti",
+          "Jyväskylä",
+          "Oulu",
+          "Hämeenlinna"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 20,
+        "feeNote": "Järjestelykulu 20 €/käynti; yrityksen imuri tarvittaessa 25 €/käynti.",
+        "includesSupplies": true,
+        "conditions": "Veloitus alkavalta puolelta tunnilta, vähintään 3 h.",
+        "sourceUrl": "https://kotirinki.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 25,
+        "equipmentFeeAppliesTo": "vacuum-only"
+      },
+      {
+        "service": "muuttosiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 65.9,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Tampere",
+          "Turku",
+          "Lahti",
+          "Jyväskylä",
+          "Oulu",
+          "Hämeenlinna"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 20,
+        "feeNote": "Järjestelykulu 20 €/käynti; yrityksen imuri tarvittaessa 25 €/käynti.",
+        "includesSupplies": true,
+        "conditions": "Veloitus alkavalta puolelta tunnilta, vähintään 3 h.",
+        "sourceUrl": "https://kotirinki.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 25,
+        "equipmentFeeAppliesTo": "vacuum-only"
+      }
+    ],
+    "priceSummary": "Säännöllinen kuukausipaketti; kertasiivous 59,90 €/h + 20 €.",
+    "priceFacts": [
+      {
+        "key": "monthlyFrom",
+        "value": "Espoon säännöllinen palvelu alkaen 168 €/kk +10 €/käynti; asunnon koko ja ohjelma vaikuttavat.",
+        "sourceUrl": "https://kotirinki.fi/kotisiivous-espoo/siivous-hinta-espoo"
+      },
+      {
+        "key": "initialClean",
+        "value": "Säännöllisen palvelun ensisiivous 59,90 €/h +10 €/käynti; vähintään 3 h.",
+        "sourceUrl": "https://kotirinki.fi/hinnasto"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "partial",
+        "note": "Kuukausihinnan laskenta ja alkaen-hinta on julkaistu; lopullinen hinta määräytyy kohteen ja palvelutahdin mukaan.",
+        "sourceUrl": "https://kotirinki.fi/kotisiivous-espoo/siivous-hinta-espoo",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "Säännöllisen siivouksen sisältö kuvataan huonekohtaisesti.",
+        "sourceUrl": "https://kotirinki.fi/kotisiivous-espoo/saannollinen-siivous",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "partial",
+        "note": "Sopimusehdoissa kuvataan järjestelykulut, asiakkaan järjestettävät välineet sekä tuntityön vähimmäislaskutus. Kaikkia kohdekohtaisia euromääriä ei vahvistettu.",
+        "sourceUrl": "https://kotirinki.fi/media/z0shx25m/2026-1-kotiringin-asiakkaan-sopimusehdot.pdf",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "yes",
+        "note": "Vuoden 2026 asiakassopimusehdot sisältävät peruutuksen, reklamaation, laskutuksen ja irtisanomisen perusteet.",
+        "sourceUrl": "https://kotirinki.fi/media/z0shx25m/2026-1-kotiringin-asiakkaan-sopimusehdot.pdf",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Ehdoissa julkaistaan Kotirinki Oy, Y-tunnus 1784293-3 ja toimipaikan osoite; paikallisyrittäjät esitellään alueittain.",
+        "sourceUrl": "https://kotirinki.fi/media/z0shx25m/2026-1-kotiringin-asiakkaan-sopimusehdot.pdf",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Espoon sivulla esitellään paikalliset yrittäjät ja yhteydenottokanavat.",
+        "sourceUrl": "https://kotirinki.fi/kotisiivous-espoo",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "yes",
+        "note": "Sopimusehdoissa luvataan korjata reklamoitu puute veloituksetta ehtojen mukaisesti.",
+        "sourceUrl": "https://kotirinki.fi/media/z0shx25m/2026-1-kotiringin-asiakkaan-sopimusehdot.pdf",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Paikalliset yrittäjät esitellään alueittain.",
+        "sourceUrl": "https://kotirinki.fi/kotisiivous-espoo"
+      },
+      {
+        "label": "Säännöllisen siivouksen huonekohtainen sisältö.",
+        "sourceUrl": "https://kotirinki.fi/kotisiivous-espoo/saannollinen-siivous"
+      },
+      {
+        "label": "Julkaistut vuoden 2026 sopimusehdot.",
+        "sourceUrl": "https://kotirinki.fi/media/z0shx25m/2026-1-kotiringin-asiakkaan-sopimusehdot.pdf"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Espoonlahti, Espoo · paikallinen yrittäjä",
+      "scopeCities": [
+        "Espoo"
+      ],
+      "placeId": "ChIJPXDNp670jUYR6ywbAUreFPw",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kotirinki+Espoo+Espoonlahti&query_place_id=ChIJPXDNp670jUYR6ywbAUreFPw",
+      "sourceUrl": "https://kotirinki.fi/siivous-espoo",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": []
   },
   {
     "id": "kotova",
     "name": "Kotova",
     "description": "Kodin ja toimiston siivousta sekä muuttosiivousta ja ikkunanpesua pääkaupunkiseudulla ja lähikunnissa.",
-    "services": ["kotisiivous", "muuttosiivous", "ikkunanpesu", "toimistosiivous"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Kauniainen", "Nurmijärvi", "Kerava", "Tuusula", "Järvenpää"],
+    "services": [
+      "kotisiivous",
+      "muuttosiivous",
+      "ikkunanpesu",
+      "toimistosiivous"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Kauniainen",
+      "Nurmijärvi",
+      "Kerava",
+      "Tuusula",
+      "Järvenpää"
+    ],
     "website": "https://kotova.fi/",
     "email": null,
     "phone": "020 730 5750",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://kotova.fi/palvelut/siivous/",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "KO"
+    "logoInitials": "KO",
+    "prices": [
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 68,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": null,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Nurmijärvi",
+          "Kerava",
+          "Tuusula",
+          "Järvenpää"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 12.9,
+        "feeNote": "Hinnaston tuntipalveluihin +12,90 €/käynti. Imuri säännölliselle 9,95 €, kertakäynnille 19,95 €.",
+        "includesSupplies": null,
+        "conditions": "Hinnaston pääotsikon tuntihinta; tarkka verollisuus ja palvelumalli varmistettava.",
+        "sourceUrl": "https://kotova.fi/tietoa/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "benchmarkExcludedReason": "Hinnastossa ristiriitainen toinen tuntihinta; kuluttajahintojen ALV-merkintää ei saatu yksiselitteisesti vahvistettua."
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 72,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": null,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Nurmijärvi",
+          "Kerava",
+          "Tuusula",
+          "Järvenpää"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 12.9,
+        "feeNote": "Hinnaston tuntipalveluihin +12,90 €/käynti. Imuri säännölliselle 9,95 €, kertakäynnille 19,95 €.",
+        "includesSupplies": null,
+        "conditions": "Hinnaston pääotsikon tuntihinta; tarkka verollisuus ja palvelumalli varmistettava.",
+        "sourceUrl": "https://kotova.fi/tietoa/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "benchmarkExcludedReason": "Hinnastossa ristiriitainen toinen tuntihinta; kuluttajahintojen ALV-merkintää ei saatu yksiselitteisesti vahvistettua."
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 72,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": null,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Nurmijärvi",
+          "Kerava",
+          "Tuusula",
+          "Järvenpää"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 12.9,
+        "feeNote": "Hinnaston tuntipalveluihin +12,90 €/käynti. Imuri säännölliselle 9,95 €, kertakäynnille 19,95 €.",
+        "includesSupplies": null,
+        "conditions": "Hinnaston pääotsikon tuntihinta; tarkka verollisuus ja palvelumalli varmistettava.",
+        "sourceUrl": "https://kotova.fi/tietoa/hinnasto/",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "benchmarkExcludedReason": "Hinnastossa ristiriitainen toinen tuntihinta; kuluttajahintojen ALV-merkintää ei saatu yksiselitteisesti vahvistettua."
+      },
+      {
+        "service": "muuttosiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 72,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": null,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Nurmijärvi",
+          "Kerava",
+          "Tuusula",
+          "Järvenpää"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": 29.9,
+        "feeNote": "Muuttosiivouksen palvelusivu:29,90 €/käynti; yleishinnasto:12,90 €. Varmista tarjouksesta.",
+        "includesSupplies": true,
+        "conditions": "Palvelusivun72€/h; käyntimaksussa ristiriita yleishinnastoon.",
+        "sourceUrl": "https://kotova.fi/palvelut/muuttosiivous/",
+        "checkedAt": "2026-12-09",
+        "confidence": "conditional",
+        "benchmarkExcludedReason": "Palvelukohtaisen ja yleisen hinnaston käyntimaksut eroavat; kuluttajahinnan ALV-merkintä vahvistamatta."
+      }
+    ],
+    "priceSummary": "Hinnastossa säännöllinen 68 €/h + 12,90 €; varmista tarjous.",
+    "priceFacts": [
+      {
+        "key": "fixedMonthly",
+        "value": "Säännöllistä siivousta saa myös asuntokohtaisella kuukausihinnalla.",
+        "sourceUrl": "https://kotova.fi/tietoa/hinnasto/"
+      },
+      {
+        "key": "initialVisit",
+        "value": "Ensimmäinen käynti arvioidaan pidemmäksi ja laskutetaan erikseen tuntityönä.",
+        "sourceUrl": "https://kotova.fi/tietoa/hinnasto/"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "partial",
+        "note": "Hinnasto on julkinen, mutta samalla sivulla on eri tuntihintoja ja ALV-tieto on varmistamatta.",
+        "sourceUrl": "https://kotova.fi/tietoa/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "Palvelusivu erittelee huonekohtaisen sisällön sekä tehtäviä, joita yritys ei tee.",
+        "sourceUrl": "https://kotova.fi/kotisiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "partial",
+        "note": "Käynti- ja välinemaksu sekä valinnaiset lisäpalvelut on julkaistu, mutta vanhoissa palveluteksteissä on ristiriitaisia lisäpalveluhintoja.",
+        "sourceUrl": "https://kotova.fi/tietoa/hinnasto/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "yes",
+        "note": "Yleiset sopimusehdot ovat julkisesti saatavilla.",
+        "sourceUrl": "https://kotova.fi/yleiset-sopimusehdot-4/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Yleiset sopimusehdot nimeävät palvelun sopimusosapuoleksi Kotova Oy:n.",
+        "sourceUrl": "https://kotova.fi/yleiset-sopimusehdot-4/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Asiakaspalvelupuhelin, sähköpostiyhteys, takaisinsoitto ja WhatsApp-kanava on julkaistu.",
+        "sourceUrl": "https://kotova.fi/tietoa/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "yes",
+        "note": "Palvelusivu ja sopimusehdot kuvaavat puutteen korjaamisen ja reklamaation käsittelyn.",
+        "sourceUrl": "https://kotova.fi/yleiset-sopimusehdot-4/",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Huonekohtainen sisältö ja rajaukset kerrotaan.",
+        "sourceUrl": "https://kotova.fi/kotisiivous/"
+      },
+      {
+        "label": "Lattiakaivon puhdistusta ei tarjota.",
+        "sourceUrl": "https://kotova.fi/kotisiivous/"
+      },
+      {
+        "label": "Yritys lupaa tutun siivoojan tai siivoojaparin.",
+        "sourceUrl": "https://kotova.fi/kotisiivous/"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Hiomotie 19, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "placeId": "ChIJ08u5JZIJkkYRVRSYjt1yuhk",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kotova+Oy&query_place_id=ChIJ08u5JZIJkkYRVRSYjt1yuhk",
+      "sourceUrl": "https://kotova.fi/palvelut/siivous/",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": []
   },
   {
     "id": "lempi-kodinhoito",
     "name": "Lempi Kodinhoito",
-    "description": "Kotien, toimistojen ja taloyhtiöiden siivouspalveluja Uudellamaalla. Palveluihin kuuluvat myös muuttosiivous ja ikkunanpesu.",
-    "services": ["kotisiivous", "muuttosiivous", "ikkunanpesu", "toimistosiivous", "taloyhtiosiivous"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Kirkkonummi", "Kerava", "Sipoo", "Tuusula", "Lohja", "Porvoo"],
+    "description": "Kotien ja yritysten siivouspalveluja useilla paikkakunnilla Suomessa. Hinta ja mahdollinen matkalisä määräytyvät alueen mukaan.",
+    "services": [
+      "kotisiivous",
+      "muuttosiivous",
+      "ikkunanpesu",
+      "toimistosiivous",
+      "taloyhtiosiivous"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Kirkkonummi",
+      "Kerava",
+      "Sipoo",
+      "Tuusula",
+      "Lohja",
+      "Porvoo",
+      "Turku",
+      "Tampere",
+      "Oulu",
+      "Kuopio",
+      "Lahti",
+      "Hämeenlinna",
+      "Forssa",
+      "Somero"
+    ],
     "website": "https://www.lempi.fi/",
     "email": "info@lempi.fi",
     "phone": "010 2488 800",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://www.lempi.fi/uusimaa",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "L"
+    "logoInitials": "L",
+    "prices": [
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 56,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa"
+        ],
+        "isFrom": false,
+        "minimumHours": 2.5,
+        "visitFee": 0,
+        "feeNote": "Yrityksen välineet ja aineet +14,90 €/käynti. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": false,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 14.9,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 65,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 0,
+        "feeNote": "Yrityksen välineet ja aineet +20 €/käynti. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": false,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 20,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 65,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": 0,
+        "feeNote": "Korkeiden ikkunoiden erikoisvälineet tarvittaessa +20 €. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": true,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": null,
+        "equipmentFeeAppliesTo": "special-window-tools"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 54,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Turku",
+          "Tampere"
+        ],
+        "isFrom": false,
+        "minimumHours": 2.5,
+        "visitFee": null,
+        "feeNote": "Yrityksen välineet ja aineet +14,90 €/käynti. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": false,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 14.9,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 60,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Turku",
+          "Tampere"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": null,
+        "feeNote": "Yrityksen välineet ja aineet +20 €/käynti. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": false,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 20,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 60,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Turku",
+          "Tampere"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": null,
+        "feeNote": "Korkeiden ikkunoiden erikoisvälineet tarvittaessa +20 €. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": true,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": null,
+        "equipmentFeeAppliesTo": "special-window-tools"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 51,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Oulu",
+          "Kuopio",
+          "Lahti",
+          "Hämeenlinna",
+          "Forssa",
+          "Somero"
+        ],
+        "isFrom": false,
+        "minimumHours": 2.5,
+        "visitFee": null,
+        "feeNote": "Yrityksen välineet ja aineet +14,90 €/käynti. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": false,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 14.9,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 59,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Oulu",
+          "Kuopio",
+          "Lahti",
+          "Hämeenlinna",
+          "Forssa",
+          "Somero"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": null,
+        "feeNote": "Yrityksen välineet ja aineet +20 €/käynti. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": false,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 20,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 59,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Oulu",
+          "Kuopio",
+          "Lahti",
+          "Hämeenlinna",
+          "Forssa",
+          "Somero"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": null,
+        "feeNote": "Korkeiden ikkunoiden erikoisvälineet tarvittaessa +20 €. Kaukoalueilla mahdollinen matka-aikalisä; tarkistetaan tarjouksessa.",
+        "includesSupplies": true,
+        "conditions": "Asiakkaan aineilla ja välineillä; ikkunanpesuvälineet sisältyvät.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": null,
+        "equipmentFeeAppliesTo": "special-window-tools"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": 56,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Kirkkonummi",
+          "Kerava",
+          "Sipoo",
+          "Tuusula",
+          "Lohja",
+          "Porvoo"
+        ],
+        "isFrom": false,
+        "minimumHours": 2.5,
+        "visitFee": null,
+        "feeNote": "Kaukoalueilla +30 min, paikkakuntakohtainen vahvistus. Yrityksen aineet/välineet kotisiivoukseen 14,90 € jatkuva /20 € kerta.",
+        "includesSupplies": false,
+        "conditions": "Uudenmaan tuntihinta; mahdollinen matkalisä varmistettava.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 14.9,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "kotisiivous",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 65,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Kirkkonummi",
+          "Kerava",
+          "Sipoo",
+          "Tuusula",
+          "Lohja",
+          "Porvoo"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": null,
+        "feeNote": "Kaukoalueilla +30 min, paikkakuntakohtainen vahvistus. Yrityksen aineet/välineet kotisiivoukseen 14,90 € jatkuva /20 € kerta.",
+        "includesSupplies": false,
+        "conditions": "Uudenmaan tuntihinta; mahdollinen matkalisä varmistettava.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": 20,
+        "equipmentFeeAppliesTo": "all-supplies"
+      },
+      {
+        "service": "ikkunanpesu",
+        "kind": "oneoff",
+        "frequency": "once",
+        "amount": 65,
+        "maxAmount": null,
+        "unit": "hour",
+        "vatIncluded": true,
+        "vatRate": 25.5,
+        "areaScope": [
+          "Kirkkonummi",
+          "Kerava",
+          "Sipoo",
+          "Tuusula",
+          "Lohja",
+          "Porvoo"
+        ],
+        "isFrom": false,
+        "minimumHours": 3,
+        "visitFee": null,
+        "feeNote": "Kaukoalueilla +30 min, paikkakuntakohtainen vahvistus. Yrityksen aineet/välineet kotisiivoukseen 14,90 € jatkuva /20 € kerta.",
+        "includesSupplies": true,
+        "conditions": "Uudenmaan tuntihinta; mahdollinen matkalisä varmistettava.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed",
+        "equipmentFee": null,
+        "equipmentFeeAppliesTo": "special-window-tools"
+      }
+    ],
+    "priceSummary": "Uusimaa 56 €/h säännöllisesti; vähintään 2,5 h.",
+    "priceFacts": [
+      {
+        "key": "equipmentChoice",
+        "value": "Omilla välineillä tai yrityksen aineilla/välineillä: jatkuva +14,90 €, kerta +20 €.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto"
+      },
+      {
+        "key": "remoteAreas",
+        "value": "Uudenmaan kaukoalueilla, esim. Nummela ja Järvenpää, +0,5 h matka-aikaa.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto"
+      },
+      {
+        "key": "additionalAreas",
+        "value": "Hinnasto julkaisee myös Turun, Pirkanmaan, Oulun, Kuopion, Lahden, Hämeenlinnan, Forssan ja Someron hinnat.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "yes",
+        "note": "Alue- ja palvelukohtainen hinnasto kertoo tuntihinnat ja siivouksen vähimmäiskeston.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "Kotisiivouksen huonekohtainen sisältö ja asiakkaan aineiden sekä välineiden käyttö on kuvattu.",
+        "sourceUrl": "https://www.lempi.fi/kotisiivous",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "yes",
+        "note": "Yrityksen aineiden ja välineiden valinnainen lisämaksu sekä kaukoalueiden matka-aikalisä on kerrottu.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "yes",
+        "note": "Palveluehdoissa julkaistaan vähimmäiskesto, peruutus, jatkuvan sopimuksen irtisanominen ja laskutusperiaatteet.",
+        "sourceUrl": "https://www.lempi.fi/palveluehdot",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Yhteystietosivu nimeää Lempi Kodinhoito Oy:n ja julkaisee toimipaikan osoitteen sekä laskutustiedot.",
+        "sourceUrl": "https://www.lempi.fi/yhteystiedot",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Asiakaspalvelun puhelin ja sähköposti ovat julkisia.",
+        "sourceUrl": "https://www.lempi.fi/yhteystiedot",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "yes",
+        "note": "Palveluehdot lupaavat korjata reklamoidun puutteen; asiakkaan yhteydenoton määräaika on kerrottu.",
+        "sourceUrl": "https://www.lempi.fi/palveluehdot",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Lattiakaivon puhdistus mainitaan kotisiivouksen sisällössä.",
+        "sourceUrl": "https://www.lempi.fi/kotisiivous"
+      },
+      {
+        "label": "Omat välineet tai yrityksen välineet lisämaksusta.",
+        "sourceUrl": "https://www.lempi.fi/hinnasto"
+      },
+      {
+        "label": "Peruutusehdot ja korjauslupaus julkaistu.",
+        "sourceUrl": "https://www.lempi.fi/palveluehdot"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Itälahdenkatu 22 A, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "placeId": "ChIJZ_kLa3wLkkYRcqJXSOUO19w",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Lempi+kodinhoito+Oy+Helsinki&query_place_id=ChIJZ_kLa3wLkkYRcqJXSOUO19w",
+      "sourceUrl": "https://www.lempi.fi/uusimaa",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": [
+      {
+        "city": "Turku",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "city": "Tampere",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "city": "Oulu",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "city": "Kuopio",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "city": "Lahti",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "city": "Hämeenlinna",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "city": "Forssa",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "city": "Somero",
+        "sourceUrl": "https://www.lempi.fi/hinnasto",
+        "checkedAt": "2026-12-09"
+      }
+    ]
   },
   {
     "id": "n-clean",
     "name": "N-Clean",
     "description": "Yritysten ja kiinteistöjen siivouspalveluja. Tarjontaan kuuluvat toimisto- ja porrassiivous sekä ikkunanpesu.",
-    "services": ["toimistosiivous", "taloyhtiosiivous", "ikkunanpesu"],
-    "areas": ["Helsinki", "Espoo", "Vantaa", "Kauniainen", "Kerava", "Järvenpää", "Tampere", "Pirkkala", "Nokia", "Ylöjärvi", "Kangasala", "Lempäälä", "Turku", "Jyväskylä", "Oulu", "Pori", "Kokkola", "Rovaniemi", "Vaasa", "Joensuu"],
+    "services": [
+      "toimistosiivous",
+      "taloyhtiosiivous",
+      "ikkunanpesu"
+    ],
+    "areas": [
+      "Helsinki",
+      "Espoo",
+      "Vantaa",
+      "Kauniainen",
+      "Kerava",
+      "Järvenpää",
+      "Tampere",
+      "Pirkkala",
+      "Nokia",
+      "Ylöjärvi",
+      "Kangasala",
+      "Lempäälä",
+      "Turku",
+      "Jyväskylä",
+      "Oulu",
+      "Pori",
+      "Kokkola",
+      "Rovaniemi",
+      "Vaasa",
+      "Joensuu"
+    ],
     "website": "https://nclean.fi/",
     "email": "nclean@nclean.fi",
     "phone": "020 743 2450",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://nclean.fi/siivouspalvelu-helsinki/",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "NC"
+    "logoInitials": "NC",
+    "prices": [
+      {
+        "service": "toimistosiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": null,
+        "maxAmount": null,
+        "unit": "quote",
+        "vatIncluded": null,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Espoo",
+          "Vantaa",
+          "Kauniainen",
+          "Kerava",
+          "Järvenpää",
+          "Tampere",
+          "Pirkkala",
+          "Nokia",
+          "Ylöjärvi",
+          "Kangasala",
+          "Lempäälä",
+          "Turku",
+          "Jyväskylä",
+          "Oulu",
+          "Pori",
+          "Kokkola",
+          "Rovaniemi",
+          "Vaasa",
+          "Joensuu"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": null,
+        "feeNote": "",
+        "includesSupplies": true,
+        "conditions": "Kohdekohtainen tarjous; koko, siivoustaajuus ja sisältö vaikuttavat.",
+        "sourceUrl": "https://nclean.fi/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      }
+    ],
+    "priceSummary": "Kohdekohtainen tarjous.",
+    "priceFacts": [
+      {
+        "key": "priceBasis",
+        "value": "Yritys kertoo räätälöidystä hinnoittelusta; aineet ja välineet kuuluvat sovittuun kokonaisuuteen.",
+        "sourceUrl": "https://nclean.fi/"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "not_applicable",
+        "note": "Yrityssiivous hinnoitellaan kohdekohtaisesti tilan, tiheyden ja sisällön perusteella. Julkisen kuluttajatuntihinnan puuttuminen ei ole laatumiinus.",
+        "sourceUrl": "https://nclean.fi/toimistosiivous-espoo/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "Toimisto- ja kiinteistösiivouksen sisältö sekä kohdekohtainen suunnittelu kuvataan.",
+        "sourceUrl": "https://nclean.fi/toimisto-ja-kiinteistosiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "partial",
+        "note": "Palvelun laajuus sovitaan kohteelle; erillistä kaikille sopimuksille pätevää lisämaksutaulukkoa ei vahvistettu.",
+        "sourceUrl": "https://nclean.fi/toimisto-ja-kiinteistosiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "not_found",
+        "note": "Tutkituista yrityssiivouksen sivuista ei löytynyt yleisiä sovellettavia asiakasehtoja. Vierumäen verkkokaupan ehtoja ei yleistetä yrityssiivoukseen.",
+        "sourceUrl": "https://nclean.fi/toimisto-ja-kiinteistosiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "N-Clean Oy, Y-tunnus 1009938-2 sekä eri toimistojen osoitteet ovat julkisia.",
+        "sourceUrl": "https://nclean.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Yleinen asiakaspalvelusähköposti, puhelin ja toimipaikkakohtaiset yhteystiedot ovat julkisia.",
+        "sourceUrl": "https://nclean.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "partial",
+        "note": "Yritys kertoo palautteen kirjaamisesta, laaduntarkastuksista ja puutteiden korjaamisesta. Yksilöityä määräaikaista hyvitystakuuta ei vahvistettu.",
+        "sourceUrl": "https://nclean.fi/toimisto-ja-kiinteistosiivous/",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Kohdekohtainen siivoussuunnitelma.",
+        "sourceUrl": "https://nclean.fi/toimisto-ja-kiinteistosiivous/"
+      },
+      {
+        "label": "Nimetty yhteyshenkilö ja laadunseuranta.",
+        "sourceUrl": "https://nclean.fi/toimisto-ja-kiinteistosiivous/"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Elimäenkatu 17–19, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "placeId": "ChIJLVoWd6cJkkYRdjMyQ5NC8AA",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=N-Clean+Helsinki&query_place_id=ChIJLVoWd6cJkkYRdjMyQ5NC8AA",
+      "sourceUrl": "https://nclean.fi/siivouspalvelu-helsinki/",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": []
   },
   {
     "id": "siskon-siivous",
     "name": "Siskon Siivous",
     "description": "Yrityksille ja yhteisöille suunnattua toimisto- ja porrassiivousta sekä ikkunanpesua.",
-    "services": ["toimistosiivous", "taloyhtiosiivous", "ikkunanpesu"],
-    "areas": ["Helsinki", "Tampere", "Turku", "Oulu", "Jyväskylä"],
+    "services": [
+      "toimistosiivous",
+      "taloyhtiosiivous",
+      "ikkunanpesu"
+    ],
+    "areas": [
+      "Helsinki",
+      "Tampere",
+      "Turku",
+      "Oulu",
+      "Jyväskylä",
+      "Espoo"
+    ],
     "website": "https://siskonsiivous.fi/",
     "email": "asiakaspalvelu@siskonsiivous.fi",
     "phone": "029 3400 900",
     "price": null,
-    "priceNote": "Pyydä tarjous",
+    "priceNote": "Valitse palvelu ja kaupunki",
     "sourceUrl": "https://siskonsiivous.fi/yhteystiedot/",
     "checkedAt": "2026-12-09",
     "verifiedReviews": 0,
-    "logoInitials": "SS"
+    "logoInitials": "SS",
+    "prices": [
+      {
+        "service": "toimistosiivous",
+        "kind": "recurring",
+        "frequency": "any",
+        "amount": null,
+        "maxAmount": null,
+        "unit": "quote",
+        "vatIncluded": null,
+        "vatRate": null,
+        "areaScope": [
+          "Helsinki",
+          "Tampere",
+          "Turku",
+          "Oulu",
+          "Jyväskylä",
+          "Espoo"
+        ],
+        "isFrom": false,
+        "minimumHours": null,
+        "visitFee": null,
+        "feeNote": "",
+        "includesSupplies": true,
+        "conditions": "Kohdekohtainen tarjous; koko, siivoustaajuus ja sisältö vaikuttavat.",
+        "sourceUrl": "https://siskonsiivous.fi/mita-toimistosiivous-maksaa/",
+        "checkedAt": "2026-12-09",
+        "confidence": "confirmed"
+      }
+    ],
+    "priceSummary": "Kohdekohtainen tarjous.",
+    "priceFacts": [
+      {
+        "key": "priceBasis",
+        "value": "Yritys kertoo räätälöidystä hinnoittelusta; aineet ja välineet kuuluvat sovittuun kokonaisuuteen.",
+        "sourceUrl": "https://siskonsiivous.fi/mita-toimistosiivous-maksaa/"
+      }
+    ],
+    "evidence": [
+      {
+        "key": "price_public",
+        "status": "not_applicable",
+        "note": "Yrityssiivous hinnoitellaan kohdekohtaisesti; julkisen kuluttajatuntihinnan puuttuminen ei ole laatumiinus.",
+        "sourceUrl": "https://siskonsiivous.fi/teollisuussiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "scope_clear",
+        "status": "yes",
+        "note": "FAQ ja palvelusivut kuvaavat yrityssiivouksen palvelut, suunnittelun ja työn organisoinnin.",
+        "sourceUrl": "https://siskonsiivous.fi/usein-kysytyt-kysymykset/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "extras_clear",
+        "status": "partial",
+        "note": "Sisältö ja hinta sovitaan kohdekohtaisesti; yleispätevää lisämaksutaulukkoa ei vahvistettu.",
+        "sourceUrl": "https://siskonsiivous.fi/teollisuussiivous/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "terms_public",
+        "status": "not_found",
+        "note": "Tutkituista palvelusivuista ei löydetty yleisiä peruutus- tai irtisanomisehtoja.",
+        "sourceUrl": "https://siskonsiivous.fi/usein-kysytyt-kysymykset/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "identity_clear",
+        "status": "yes",
+        "note": "Siskon Siivous Oy, Y-tunnus 0977912-9 ja Helsingin osoite ovat julkisia.",
+        "sourceUrl": "https://siskonsiivous.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "contact_clear",
+        "status": "yes",
+        "note": "Asiakaspalvelun puhelin ja sähköposti ovat julkisia.",
+        "sourceUrl": "https://siskonsiivous.fi/yhteystiedot/",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "key": "guarantee_public",
+        "status": "yes",
+        "note": "Toimistosiivouksen kilpailutusartikkelissa yritys lupaa korjata laatupuutteet 24 tunnin sisällä.",
+        "sourceUrl": "https://siskonsiivous.fi/miten-kilpailuttaa-toimistosiivous/",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "highlights": [
+      {
+        "label": "Nimetty palveluesimies ja laaduntarkastukset.",
+        "sourceUrl": "https://siskonsiivous.fi/usein-kysytyt-kysymykset/"
+      },
+      {
+        "label": "Yritys lupaa korjata laatupuutteet 24 tunnissa.",
+        "sourceUrl": "https://siskonsiivous.fi/miten-kilpailuttaa-toimistosiivous/"
+      },
+      {
+        "label": "Yrityssiivousta myös Espoossa.",
+        "sourceUrl": "https://siskonsiivous.fi/yrityssiivous-espoo/"
+      }
+    ],
+    "google": {
+      "rating": null,
+      "reviewCount": null,
+      "provenance": "unverified_link",
+      "locationLabel": "Ruosilantie 11, Helsinki",
+      "scopeCities": [
+        "Helsinki"
+      ],
+      "placeId": "ChIJteTHaVsIkkYRe5oHR3CpSfQ",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Siskon+Siivous+Oy&query_place_id=ChIJteTHaVsIkkYRe5oHR3CpSfQ",
+      "sourceUrl": "https://siskonsiivous.fi/yhteystiedot/",
+      "checkedAt": "2026-12-09",
+      "useForRanking": false,
+      "note": "Linkki tunnistettuun toimipiste-ehdokkaaseen. Google-arvosanaa ei ole varmistettu eikä tallennettu tähän palveluun."
+    },
+    "platformReviews": {
+      "count": 0,
+      "status": "not_open",
+      "method": "Arviot kerätään jatkossa toteutuneesta palvelusta. Julkaistaan vasta tarkistuksen ja moderoinnin jälkeen."
+    },
+    "areaSources": [
+      {
+        "city": "Espoo",
+        "sourceUrl": "https://siskonsiivous.fi/yrityssiivous-espoo/",
+        "checkedAt": "2026-12-09"
+      }
+    ]
   }
 ]

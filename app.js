@@ -8,7 +8,11 @@
     toimistosiivous: 'Toimistosiivous',
     taloyhtiosiivous: 'Taloyhtiösiivous'
   };
-  var state = { companies: [], selected: new Set(), loaded: false, lastFocus: null };
+  var state = { companies: [], selected: new Set(), loaded: false, lastFocus: null, kind: 'recurring', cities: [], suggestions: [], activeCity: -1, benchmark: null, restored: false };
+  var engine = window.SiivousCompare;
+  var arrow = '<svg class="icon-arrow" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg>';
+  var star = '<svg class="icon-star" width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L2.2 7.7l5.4-.8Z"/></svg>';
+  var evidenceLabels = {price_public:'Hinnasto',scope_clear:'Palvelun sisältö',extras_clear:'Lisäkulut',terms_public:'Sopimus- ja peruutusehdot',identity_clear:'Yrityksen tunnistetiedot',contact_clear:'Yhteystiedot',guarantee_public:'Palvelulupaus ja reklamaatio-ohje'};
   var el = {};
 
   function escapeHTML(value) {
@@ -39,9 +43,58 @@
     return Number.isNaN(parsed.getTime()) ? '' : parsed.toLocaleDateString('fi-FI');
   }
   function serviceLabel(key) { return services[key] || key; }
-  function hasPrice(company) { return typeof company.price === 'number' && Number.isFinite(company.price) && company.price > 0; }
-  function priceLabel(company) {
-    return hasPrice(company) ? company.price.toLocaleString('fi-FI', { maximumFractionDigits: 2 }) + ' ' + (company.priceUnit || '€/h') : 'Pyydä tarjous';
+  function filters() { return { service: el.service.value, city: el.area.value.trim(), kind: state.kind, frequency: el.frequency.value }; }
+  function offerFor(company) { return engine ? engine.getOffer(company, filters()) : null; }
+  function money(number) { return Number(number).toLocaleString('fi-FI', { minimumFractionDigits: 0, maximumFractionDigits: 2 }); }
+  function hasPrice(company) { var offer = offerFor(company); return offer && typeof offer.amount === 'number' && Number.isFinite(offer.amount) && offer.amount > 0; }
+  function offerLabel(offer) {
+    if (!offer || typeof offer.amount !== 'number' || !Number.isFinite(offer.amount) || offer.amount <= 0) return 'Pyydä tarjous';
+    if (offer.amountLabel) return offer.amountLabel;
+    var range = typeof offer.maxAmount === 'number' && offer.maxAmount > offer.amount ? '–' + money(offer.maxAmount) : '';
+    return (offer.isFrom && !range ? 'alk. ' : '') + money(offer.amount) + range + (offer.unit === 'hour' ? ' €/h' : offer.unit === 'visit' ? ' €/käynti' : ' €');
+  }
+  function priceLabel(company) { return offerLabel(offerFor(company)); }
+  function frequencyLabel() { return {biweekly:'Joka toinen viikko',weekly:'Viikoittain',monthly:'Kerran kuussa'}[el.frequency.value] || 'Joka toinen viikko'; }
+  function basisLabel() { return state.kind === 'recurring' ? 'Säännöllinen · ' + frequencyLabel().toLocaleLowerCase('fi') : 'Kertasiivous'; }
+  function sourceLink(url, label, cssClass) { var href = safeURL(url); return href ? '<a class="' + (cssClass || 'source-link') + '" href="' + escapeHTML(href) + '" target="_blank" rel="noopener noreferrer">' + escapeHTML(label) + ' ' + arrow + '</a>' : escapeHTML(label); }
+  function googleSearch(company) { return safeURL(company.google && company.google.googleMapsUrl) || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(company.name + ' ' + (el.area.value.trim() || company.areas[0] || 'Suomi')); }
+  function reputationFor(company) { return engine ? engine.reputation(company, el.area.value.trim()) : null; }
+  function reputationLabel(google) {
+    if (!google) return 'Google-arviot';
+    if (google.provenance === 'company_reported') return 'Yrityksen ilmoittama Google-arvio';
+    if (google.provenance === 'google_direct') return 'Google Maps';
+    return google.sourceLabel || 'Julkinen yritysarvio';
+  }
+  function reviewMarkup(company, detailed) {
+    var g = reputationFor(company);
+    if (!g || typeof g.rating !== 'number' || !Number.isFinite(g.rating) || g.provenance === 'unverified') return '<div class="review-unavailable">' + sourceLink(googleSearch(company), 'Katso Google-arviot', 'review-link') + '</div>';
+    var count = typeof g.reviewCount === 'number' ? g.reviewCount.toLocaleString('fi-FI') + ' arviota' : 'arviomäärä ei vahvistettu';
+    var location = g.locationLabel || '';
+    var source = safeURL(g.sourceUrl) || googleSearch(company);
+    var html = '<div class="review-value">' + star + '<strong>' + money(g.rating) + '</strong><span>/ 5</span><span class="review-count">' + escapeHTML(count) + '</span></div><p class="review-provenance">' + sourceLink(source, reputationLabel(g), 'review-source') + (location ? '<span>' + escapeHTML(location) + '</span>' : '') + '</p>';
+    if (g.limitedSample) html += '<p class="metric-detail">Pieni arviomäärä: alle 20 arviota.</p>';
+    if (detailed) html += '<p class="metric-detail">Tarkistettu ' + escapeHTML(dateLabel(g.checkedAt)) + '. Arvosana koskee nimettyä profiilia' + (g.provenance === 'company_reported' ? ' ja on yrityksen omalla sivulla ilmoitettu tieto' : '') + '. Se ei ole koko ketjun tai yksittäisen tulevan siivouksen arvosana.</p>';
+    return html;
+  }
+  function transparencyFor(company) { return engine ? engine.transparency(company) : {score:0,max:0,percent:0,items:[]}; }
+  function transparencyLabel(company) { var t = transparencyFor(company); return t.available !== false && t.max ? money(t.score) + '/' + t.max : 'Ei kartoitettu'; }
+  function priceNotes(offer) {
+    if (!offer || offer.amount == null) return '';
+    var parts = [];
+    if (offer.locationUnspecified) parts.push('Hinta vaihtelee alueittain');
+    if (offer.vatIncluded === true) parts.push('sis. alv');
+    else if (offer.vatIncluded === false) parts.push('alv ei sisälly');
+    else parts.push('alv tarkistettava');
+    if (offer.unit === 'hour' && typeof offer.minimumHours === 'number') parts.push('min. ' + money(offer.minimumHours) + ' h');
+    return parts.join(' · ');
+  }
+  function cardFacts(company, offer) {
+    var facts = [];
+    if (offer && offer.feeNote) facts.push(offer.feeNote);
+    else if (offer && typeof offer.visitFee === 'number') facts.push(offer.visitFee === 0 ? 'Ei erillistä käyntimaksua' : 'Käyntimaksu ' + money(offer.visitFee) + ' €');
+    (company.highlights || []).forEach(function (item) { var label = typeof item === 'string' ? item : item.label; if (label && !facts.includes(label)) facts.push(label); });
+    if (!facts.length && company.description) facts.push(company.description);
+    return facts.slice(0, 2);
   }
   function companyById(id) { return state.companies.find(function (company) { return company.id === String(id); }); }
   function announce(message) { el.announcement.textContent = message; }
@@ -52,6 +105,28 @@
     document.getElementById('yritykset').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }
 
+  function restoreSearch() {
+    var params = new URLSearchParams(window.location.search);
+    var service = params.get('palvelu');
+    if (service === 'kaikki') el.service.value = '';
+    else if (service && Object.prototype.hasOwnProperty.call(services, service)) el.service.value = service;
+    var city = state.cities.find(function (name) {return normalise(name) === normalise(params.get('kaupunki'));});
+    if (city) el.area.value = city;
+    var kind = params.get('tyyppi');
+    if (kind === 'recurring' || kind === 'oneoff') state.kind = kind;
+    var frequency = params.get('tiheys');
+    if (['weekly','biweekly','monthly'].includes(frequency)) el.frequency.value = frequency;
+    state.restored = true;
+  }
+  function syncSearchURL() {
+    if (!window.history || !window.history.replaceState) return;
+    var url = new URL(window.location.href);
+    var city = state.cities.find(function (name) {return normalise(name) === normalise(el.area.value);});
+    var values = {kaupunki:city || '',palvelu:el.service.value === 'kotisiivous' ? '' : el.service.value || 'kaikki',tyyppi:state.kind === 'recurring' ? '' : state.kind,tiheys:state.kind === 'recurring' && el.frequency.value !== 'biweekly' ? el.frequency.value : ''};
+    Object.keys(values).forEach(function(key){if(values[key])url.searchParams.set(key,values[key]);else url.searchParams.delete(key);});
+    var relative=url.pathname+url.search+url.hash;
+    if(relative!==window.location.pathname+window.location.search+window.location.hash)window.history.replaceState(null,'',relative);
+  }
   async function loadCompanies() {
     el.grid.setAttribute('aria-busy', 'true');
     el.count.textContent = 'Ladataan yrityksiä…';
@@ -72,8 +147,8 @@
         });
       });
       state.loaded = true;
-      var areas = Array.from(new Set(state.companies.flatMap(function (company) { return company.areas; }))).sort(function (a, b) { return a.localeCompare(b, 'fi'); });
-      document.getElementById('available-cities').innerHTML = areas.map(function (area) { return '<option value="' + escapeHTML(area) + '"></option>'; }).join('');
+      state.cities = Array.from(new Set(state.companies.flatMap(function (company) { return company.areas; }))).filter(function (city) { return normalise(city) !== 'koko suomi'; }).sort(function (a, b) { return a.localeCompare(b, 'fi'); });
+      if (!state.restored) restoreSearch();
       applyFilters();
     } catch (error) {
       state.loaded = false;
@@ -85,55 +160,94 @@
   function applyFilters() {
     if (!state.loaded) return;
     var service = el.service.value;
+    var singleVisit = service === 'muuttosiivous' || service === 'ikkunanpesu';
+    if (singleVisit) state.kind = 'oneoff';
+    document.querySelectorAll('[data-kind]').forEach(function(node){ var active=node.dataset.kind===state.kind; node.classList.toggle('is-active',active); node.setAttribute('aria-pressed',String(active)); node.disabled=singleVisit&&node.dataset.kind==='recurring'; });
     var area = normalise(el.area.value);
     var keyword = normalise(el.keyword.value);
     var filtered = state.companies.filter(function (company) {
       var serviceMatch = !service || company.services.includes(service);
-      var areaMatch = !area || company.areas.some(function (place) {
-        var known = normalise(place);
-        return known === 'koko suomi' || known.includes(area);
-      });
+      var areaMatch = !area || company.areas.some(function (place) { var known = normalise(place); return known === 'koko suomi' || known === area; });
       return serviceMatch && areaMatch && (!keyword || normalise(company.name).includes(keyword));
     });
+    state.benchmark = engine ? engine.benchmark(state.companies, filters()) : null;
     filtered.sort(function (a, b) {
       if (el.sort.value === 'price') {
-        if (hasPrice(a) && !hasPrice(b)) return -1;
-        if (!hasPrice(a) && hasPrice(b)) return 1;
-        if (hasPrice(a) && hasPrice(b) && a.price !== b.price) return a.price - b.price;
+        var aOffer = offerFor(a); var bOffer = offerFor(b);
+        var aPrice = aOffer && aOffer.unit === 'hour' && aOffer.vatIncluded === true && aOffer.confidence === 'confirmed' && !aOffer.locationUnspecified && !aOffer.stale && !aOffer.benchmarkExcludedReason && !(aOffer.maxAmount > aOffer.amount) && typeof aOffer.amount === 'number' ? aOffer.amount : Infinity;
+        var bPrice = bOffer && bOffer.unit === 'hour' && bOffer.vatIncluded === true && bOffer.confidence === 'confirmed' && !bOffer.locationUnspecified && !bOffer.stale && !bOffer.benchmarkExcludedReason && !(bOffer.maxAmount > bOffer.amount) && typeof bOffer.amount === 'number' ? bOffer.amount : Infinity;
+        if (aPrice !== bPrice) return aPrice - bPrice;
       }
+      if (el.sort.value === 'transparency') { var diff = transparencyFor(b).percent - transparencyFor(a).percent; if (diff) return diff; }
       return a.name.localeCompare(b.name, 'fi');
     });
-    el.count.innerHTML = filtered.length + ' ' + (filtered.length === 1 ? 'yritys' : 'yritystä') + '<span>Yrityslista täydentyy</span>';
+    el.count.innerHTML = '<strong>' + filtered.length + ' ' + (filtered.length === 1 ? 'yritys' : 'yritystä') + '</strong>' + (area ? '<span>alueella ' + escapeHTML(el.area.value.trim()) + '</span>' : '<span>Valitse kaupunki tarkempaan vertailuun</span>');
     var tags = [];
     if (service) tags.push('<button class="filter-tag" type="button" data-clear="service">' + escapeHTML(serviceLabel(service)) + '<span aria-hidden="true">×</span><span class="sr-only">Poista palvelurajaus</span></button>');
     if (area) tags.push('<button class="filter-tag" type="button" data-clear="area">' + escapeHTML(el.area.value.trim()) + '<span aria-hidden="true">×</span><span class="sr-only">Poista aluerajaus</span></button>');
     if (keyword) tags.push('<button class="filter-tag" type="button" data-clear="keyword">' + escapeHTML(el.keyword.value.trim()) + '<span aria-hidden="true">×</span><span class="sr-only">Poista nimihaku</span></button>');
-    if (tags.length > 1) tags.push('<button class="clear-filters" type="button" data-action="clear-filters">Poista rajaukset</button>');
     el.filters.innerHTML = tags.join('');
-    if (!filtered.length) {
-      el.grid.innerHTML = '<div class="empty-state"><h3>Sopivia yrityksiä ei vielä löytynyt.</h3><p>Kokeile toista kaupunkia tai laajempaa palveluhakua. Ensimmäisen julkaisun yrityslista ei vielä kata koko Suomea.</p><button class="button button-dark" type="button" data-action="clear-filters">Näytä kaikki yritykset <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button></div>';
-    } else {
-      el.grid.innerHTML = filtered.map(renderCard).join('');
-    }
+    el.clearCity.hidden = !el.area.value;
+    el.frequencyControl.hidden = state.kind !== 'recurring';
+    renderBenchmark();
+    syncSearchURL();
+    if (!filtered.length) el.grid.innerHTML = '<div class="empty-state"><h3>Tälle haulle ei löytynyt yrityksiä.</h3><p>Valitse kaupunki ehdotuksista tai kokeile toista palvelua. Yrityslista täydentyy.</p><button class="button button-dark" type="button" data-action="clear-filters">Näytä kaikki yritykset ' + arrow + '</button></div>';
+    else el.grid.innerHTML = filtered.map(renderCard).join('');
     updateComparison();
+  }
+
+  function renderBenchmark() {
+    var b = state.benchmark;
+    var city = el.area.value.trim();
+    if (!city) {
+      el.benchmark.innerHTML = '<div class="benchmark-intro"><span class="small-label">ALUEEN HINTAPUNTARI</span><h3>Mitä siivous maksaa sinun alueellasi?</h3><p>Valitse kaupunki. Näet vertailun tuntihinnat ja niiden mediaanin.</p></div><div class="popular-cities">' + ['Espoo','Helsinki','Vantaa','Tampere','Turku'].filter(function (name) {return state.cities.includes(name);}).map(function (name) {return '<button type="button" data-city="' + escapeHTML(name) + '">' + escapeHTML(name) + ' ' + arrow + '</button>';}).join('') + '</div>';
+      return;
+    }
+    if (!b || !b.eligible) {
+      el.benchmark.innerHTML = '<div class="benchmark-intro"><span class="small-label">HINTAPUNTARI · ' + escapeHTML(city.toLocaleUpperCase('fi')) + '</span><h3>' + (b && b.n ? b.n + ' vertailukelpoista hintaa' : 'Pyydä tarjoukset ja vertaa sisältöä.') + '</h3><p>' + escapeHTML(b && b.reason || 'Hintapuntari tarvitsee vähintään kolmen yrityksen vertailukelpoisen tuntihinnan.') + '</p></div><button class="text-button" type="button" data-open="benchmark">Katso hintaperusteet</button>';
+      return;
+    }
+    var marker = b.max === b.min ? 50 : Math.max(8,Math.min(92,100 * (b.median - b.min) / (b.max - b.min)));
+    el.benchmark.innerHTML = '<div class="benchmark-intro"><span class="small-label">HINTAPUNTARI · ' + escapeHTML(city.toLocaleUpperCase('fi')) + '</span><h3>' + escapeHTML(serviceLabel(el.service.value)) + ' alueellasi</h3><p>' + escapeHTML(basisLabel()) + '<br>' + b.n + ' yrityksen hinnastot · sis. alv</p></div><div class="benchmark-main"><div class="benchmark-median"><strong>' + money(b.median) + '<span> €/h</span></strong><span>Vertailun mediaani</span></div><div class="benchmark-scale" aria-label="Tuntihinnat ' + money(b.min) + '–' + money(b.max) + ' euroa, mediaani ' + money(b.median) + ' euroa"><div class="benchmark-track"><span style="left:' + marker.toFixed(1) + '%"></span></div><div class="scale-labels"><span>' + money(b.min) + ' €/h</span><span>' + money(b.max) + ' €/h</span></div></div></div><div class="benchmark-footer"><p>Tuntihinnat ennen käynti- ja matkakuluja.' + (b.hasStartingPrices ? ' Mukana alkaen-hintoja.' : '') + ' Otos tämän vertailun yrityksistä.</p><button class="text-button" type="button" data-open="benchmark">Hinnat ja laskentaperusteet ' + arrow + '</button></div>';
   }
 
   function renderCard(company) {
     var selected = state.selected.has(company.id);
-    var checked = dateLabel(company.checkedAt);
-    var places = company.areas.slice(0, 3).join(', ');
-    if (company.areas.length > 3) places += ' +' + (company.areas.length - 3);
+    var offer = offerFor(company);
+    var score = transparencyFor(company);
+    var value = engine && offer ? engine.value(company, state.benchmark, offer) : null;
+    var places = el.area.value.trim() || company.areas.slice(0, 2).join(', ') + (company.areas.length > 2 ? ' +' + (company.areas.length - 2) : '');
+    var primary = emailFor(company) ? '<button type="button" class="button button-dark" data-action="quote" data-id="' + escapeHTML(company.id) + '">Pyydä tarjous ' + arrow + '</button>' : sourceLink(company.website, 'Pyydä tarjous yritykseltä', 'button button-dark');
+    var facts = cardFacts(company, offer);
     return '<article class="company-card' + (selected ? ' is-selected' : '') + '">' +
-      '<div class="card-top"><div class="company-monogram" aria-hidden="true">' + escapeHTML(initials(company)) + '</div><div><h3 class="card-title"><button type="button" data-action="profile" data-id="' + escapeHTML(company.id) + '">' + escapeHTML(company.name) + '</button></h3><p class="card-type">Julkinen yritysprofiili</p></div></div>' +
-      '<div class="card-body"><p class="card-description">' + escapeHTML(company.description || 'Tutustu yrityksen palveluihin ja toiminta-alueisiin.') + '</p>' +
-      '<div class="service-tags">' + company.services.slice(0, 4).map(function (service) { return '<span class="service-tag">' + escapeHTML(serviceLabel(service)) + '</span>'; }).join('') + '</div>' +
-      '<p class="card-location"><svg aria-hidden="true" viewBox="0 0 16 19"><path d="M14 7c0 4-6 10-6 10S2 11 2 7a6 6 0 1 1 12 0Z"/><circle cx="8" cy="7" r="2"/></svg><span>' + escapeHTML(places || 'Tarkista toiminta-alue yritykseltä') + '</span></p>' +
-      '<div class="card-metrics"><div><span class="card-metric-label">Hintatieto</span><span class="card-metric-value' + (hasPrice(company) ? ' has-price' : '') + '">' + escapeHTML(priceLabel(company)) + '</span>' + (hasPrice(company) && company.priceNote ? '<p class="card-metric-note">' + escapeHTML(company.priceNote) + '</p>' : '') + '</div>' +
-      '<div><span class="card-metric-label">Asiakasarviot</span><span class="card-metric-value">Avautuvat myöhemmin</span></div></div></div>' +
-      '<div class="card-actions"><button type="button" class="card-profile" data-action="profile" data-id="' + escapeHTML(company.id) + '">Tutustu yritykseen <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button><label class="compare-label"><input type="checkbox" data-compare="' + escapeHTML(company.id) + '" ' + (selected ? 'checked ' : '') + ((!selected && state.selected.size >= 3) ? 'disabled ' : '') + 'aria-label="Lisää ' + escapeHTML(company.name) + ' vertailuun">Vertailuun</label></div>' +
-      '<p class="card-source">' + (checked ? 'Julkiset tiedot tarkistettu ' + escapeHTML(checked) : 'Tiedot yrityksen julkisilta verkkosivuilta') + '</p></article>';
+      '<div class="card-top"><div class="company-monogram" aria-hidden="true">' + escapeHTML(initials(company)) + '</div><div class="card-identity"><h3 class="card-title"><button type="button" data-action="profile" data-id="' + escapeHTML(company.id) + '">' + escapeHTML(company.name) + '</button></h3><p class="card-area">' + escapeHTML(places) + '</p></div></div>' +
+      '<div class="card-body"><div class="card-price"><span class="small-label">' + escapeHTML(serviceLabel(el.service.value) || 'HINTA') + '</span><strong>' + escapeHTML(offerLabel(offer)) + '</strong><span class="price-basis">' + escapeHTML(priceNotes(offer) || 'Kerro tarpeesi yritykselle') + '</span>' + (value ? '<span class="price-position">' + escapeHTML(value.label) + '</span>' : '') + '</div>' +
+      '<div class="card-review">' + reviewMarkup(company, false) + '</div>' +
+      '<ul class="card-facts">' + facts.map(function (fact) { return '<li><span aria-hidden="true">✓</span>' + escapeHTML(fact) + '</li>'; }).join('') + '</ul>' +
+      '<button class="transparency-strip" type="button" data-action="evidence" data-id="' + escapeHTML(company.id) + '"><span>Tietojen avoimuus</span><strong>' + (score.available !== false && score.max ? money(score.score) + '<span>/' + score.max + '</span>' : '–') + '</strong><span class="mini-meter" aria-hidden="true"><i style="width:' + Math.max(0,Math.min(100,Number(score.percent)||0)) + '%"></i></span><span class="info-circle" aria-hidden="true">i</span></button></div>' +
+      '<div class="card-actions">' + primary + '<button class="card-details" type="button" data-action="profile" data-id="' + escapeHTML(company.id) + '">Tiedot</button>' + (phoneFor(company) ? '<a class="card-call" href="tel:' + escapeHTML(phoneFor(company)) + '" aria-label="Soita yritykselle ' + escapeHTML(company.name) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-2 2c1 3 3 5 6 6l2-2 5 3c0 3-2 5-5 4C8 19 5 16 3 8c-1-3 1-5 4-5Z"/></svg></a>' : '') + '</div>' +
+      '<div class="card-footer"><label class="compare-label"><input type="checkbox" data-compare="' + escapeHTML(company.id) + '" ' + (selected ? 'checked ' : '') + ((!selected && state.selected.size >= 3) ? 'disabled ' : '') + 'aria-label="Lisää ' + escapeHTML(company.name) + ' vertailuun">Lisää vertailuun</label><span>' + escapeHTML(dateLabel(company.checkedAt)) + '</span></div></article>';
   }
 
+  function openCities() {
+    var query = normalise(el.area.value);
+    var matches = state.cities.filter(function (city) { return !query || normalise(city).startsWith(query); });
+    if (!matches.length && query) matches = state.cities.filter(function (city) { return normalise(city).includes(query); });
+    var popular = ['Espoo','Helsinki','Vantaa','Tampere','Turku','Oulu'];
+    matches.sort(function(a,b) { var ai=popular.indexOf(a),bi=popular.indexOf(b); if(ai!==-1||bi!==-1) return (ai===-1?99:ai)-(bi===-1?99:bi); return a.localeCompare(b,'fi'); });
+    state.suggestions = matches.slice(0, 7); state.activeCity = -1;
+    el.cityList.innerHTML = state.suggestions.map(function (city,index) { return '<li id="city-option-' + index + '" role="option" aria-selected="false" data-city="' + escapeHTML(city) + '"><span>' + escapeHTML(city) + '</span><span aria-hidden="true">' + arrow + '</span></li>'; }).join('') || '<li class="city-empty" role="presentation">Kaupunkia ei löytynyt vertailusta</li>';
+    el.cityList.hidden = false; el.area.setAttribute('aria-expanded','true'); el.area.removeAttribute('aria-activedescendant'); el.clearCity.hidden = !el.area.value;
+  }
+  function closeCities() { el.cityList.hidden=true; el.area.setAttribute('aria-expanded','false'); el.area.removeAttribute('aria-activedescendant'); state.activeCity=-1; }
+  function chooseCity(city) { el.area.value=city; applyFilters(); el.area.focus({preventScroll:true}); closeCities(); announce('Kaupunki valittu: ' + city + '.'); }
+  function moveCity(direction) {
+    if (el.cityList.hidden) openCities();
+    if (!state.suggestions.length) return;
+    state.activeCity = state.activeCity < 0 ? (direction > 0 ? 0 : state.suggestions.length - 1) : (state.activeCity + direction + state.suggestions.length) % state.suggestions.length;
+    Array.from(el.cityList.querySelectorAll('[role="option"]')).forEach(function(option,index) { option.setAttribute('aria-selected',String(index===state.activeCity)); });
+    el.area.setAttribute('aria-activedescendant','city-option-'+state.activeCity);
+  }
   function clearFilters() {
     el.service.value = '';
     el.area.value = '';
@@ -183,47 +297,68 @@
     el.modalTitle.focus({ preventScroll: true });
   }
   function closeDialog() { el.dialog.close(); }
+  function priceDetail(company) {
+    var offer = offerFor(company);
+    if (!offer || offer.amount == null) return '<div class="info-panel">Tähän palveluun ja valintaan ei ole vahvistettua julkista hintaa. Pyydä yritykseltä kokonaistarjous.</div>';
+    var rows = [['Hintaperuste',basisLabel()],['Verollisuus',offer.vatIncluded === true ? 'Sisältää arvonlisäveron' : offer.vatIncluded === false ? 'Arvonlisävero lisätään hintaan' : 'Varmista arvonlisävero yritykseltä']];
+    if (typeof offer.minimumHours === 'number') rows.push(['Minimiveloitus',money(offer.minimumHours)+' h']);
+    rows.push(['Käyntimaksu',typeof offer.visitFee === 'number' ? money(offer.visitFee)+' €' : 'Varmista yritykseltä']);
+    if (offer.includesSupplies != null) rows.push(['Aineet ja perusvälineet',offer.includesSupplies ? 'Sisältyvät hinnaston ehtojen mukaisesti' : 'Katso hinnaston väline- ja lisämaksuehdot']);
+    var html = '<div class="profile-price-summary"><strong>' + escapeHTML(offerLabel(offer)) + '</strong><span>' + escapeHTML(serviceLabel(el.service.value)) + (el.area.value.trim() ? ' · ' + escapeHTML(el.area.value.trim()) : '') + '</span></div><dl class="detail-rows">' + rows.map(function(row) {return '<div><dt>'+escapeHTML(row[0])+'</dt><dd>'+escapeHTML(row[1])+'</dd></div>';}).join('')+'</dl>';
+    if (offer.conditions) html += '<p class="price-conditions">'+escapeHTML(offer.conditions)+'</p>';
+    if (offer.feeNote) html += '<p class="price-conditions">'+escapeHTML(offer.feeNote)+'</p>';
+    if (typeof offer.threeHourTotal === 'number') html += '<div class="info-panel"><strong>Esimerkkikäynti: '+money(offer.threeHourTotal)+' €</strong><p>Laskenta 3 henkilötyötunnille tai sitä suuremmalle minimiveloitukselle sekä tunnetuille pakollisille maksuille. Valinnaiset välineet ja erikseen sovittavat työt eivät sisälly. Varmista tarjous yritykseltä.</p></div>';
+    html += '<p class="profile-source">'+sourceLink(offer.sourceUrl,'Alkuperäinen hinnasto')+' · tarkistettu '+escapeHTML(dateLabel(offer.checkedAt))+'</p>';
+    return html;
+  }
+  function alternatePriceMarkup(company) {
+    var selected = offerFor(company);
+    var currentService = el.service.value;
+    var city = el.area.value.trim();
+    var alternate = [];
+    var seen = new Set();
+    (company.prices || []).forEach(function(raw){
+      if (currentService && raw.service !== currentService) return;
+      if (typeof raw.amount !== 'number' || !Number.isFinite(raw.amount) || raw.amount <= 0) return;
+      if (city && !(raw.areaScope || []).some(function(a){return normalise(a)===normalise(city);})) return;
+      if (selected && raw.kind===state.kind && (raw.kind!=='recurring'||raw.frequency==='any'||raw.frequency===el.frequency.value)) return;
+      var f={service:raw.service,city:city,kind:raw.kind,frequency:raw.frequency==='any'?'biweekly':raw.frequency};
+      var offer=engine ? engine.getOffer(company,f) : raw;
+      if (!offer || offer.amount==null) return;
+      var key=[raw.service,raw.kind,raw.frequency,offer.amount,offer.maxAmount].join('|');
+      if(seen.has(key))return; seen.add(key);
+      var label=serviceLabel(raw.service)+' · '+(raw.kind==='oneoff'?'Kertasiivous':({weekly:'Viikoittain',biweekly:'Joka toinen viikko',monthly:'Kerran kuussa',any:'Säännöllinen siivous'}[raw.frequency]||'Katso hinnaston siivoustiheys'));
+      alternate.push('<div class="alternate-price"><div><strong>'+escapeHTML(label)+'</strong><span>'+escapeHTML(offerLabel(offer))+'</span></div><p>'+escapeHTML(priceNotes(offer))+'</p>'+(offer.conditions?'<p>'+escapeHTML(offer.conditions)+'</p>':'')+sourceLink(offer.sourceUrl,'Hinnasto')+'</div>');
+    });
+    return alternate.length?'<details class="profile-details alternate-prices"'+(!selected?' open':'')+'><summary>Muut julkaistut hintavaihtoehdot</summary>'+alternate.join('')+'</details>':'';
+  }
+  function evidenceMarkup(company) {
+    var t=transparencyFor(company);
+    if (t.available === false) return '<div class="info-panel">Yrityksen tietojen avoimuutta ei ole vielä kartoitettu. Puuttuva kartoitus ei ole arvio palvelun laadusta.</div>';
+    var items = t.items || company.evidence || [];
+    return '<div class="evidence-summary"><strong>' + (t.max ? money(t.score)+'<span>/'+t.max+'</span>' : '–') + '</strong><div><h3>Tietojen avoimuus</h3><p>Kuinka kattavasti olennaiset tiedot löytyvät julkisista lähteistä.</p></div></div><ul class="evidence-list">'+items.map(function(item){var status=item.status||'not_found';var label= status==='yes'?'Löytyi':status==='partial'?'Osittain':status==='not_applicable'?'Ei sovellu':status==='not_checked'?'Ei kartoitettu':'Ei löytynyt';return '<li><span class="evidence-status '+status+'">'+(status==='yes'?'✓':status==='partial'?'½':'–')+'</span><div><strong>'+escapeHTML(item.label||evidenceLabels[item.key]||item.key)+'</strong><span class="evidence-verdict">'+label+'</span>'+(item.note?'<p>'+escapeHTML(item.note)+'</p>':'')+(item.sourceUrl?sourceLink(item.sourceUrl,'Lähde'):'')+'</div></li>';}).join('')+'</ul><p class="metric-detail">Löytyi = 1 piste, osittain = ½ pistettä. Ei sovellu -kohdat poistetaan enimmäispisteistä. Puuttuva tieto tarkoittaa, ettei sitä saatu vahvistettua; se ei osoita huonoa siivoustyötä. Maksu ei vaikuta pisteisiin.</p>';
+  }
   function profile(company) {
     if (!company) return;
-    var website = safeURL(company.website);
-    var email = emailFor(company);
-    var phone = phoneFor(company);
-    var source = sourceURL(company);
-    var checked = dateLabel(company.checkedAt);
-    var actions = '';
-    if (email) actions += '<button type="button" class="button button-dark" data-action="quote" data-id="' + escapeHTML(company.id) + '">Valmistele tarjouspyyntö <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></button>';
-    if (phone) actions += '<a class="button button-outline" href="tel:' + escapeHTML(phone) + '">Soita ' + escapeHTML(company.phone) + '</a>';
-    if (website) actions += '<a class="button button-outline" href="' + escapeHTML(website) + '" target="_blank" rel="noopener noreferrer">Yrityksen verkkosivuille <span aria-hidden="true"><svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></span></a>';
-    var content = '<p class="profile-intro">' + escapeHTML(company.description || '') + '</p>' +
-      '<dl class="profile-summary"><div><dt>Palvelut</dt><dd>' + company.services.map(function (key) { return escapeHTML(serviceLabel(key)); }).join('<br>') + '</dd></div>' +
-      '<div><dt>Toiminta-alueet</dt><dd>' + escapeHTML(company.areas.join(', ') || 'Varmista yritykseltä') + '</dd></div>' +
-      '<div><dt>Hinta</dt><dd>' + escapeHTML(priceLabel(company)) + '</dd>' + (company.priceNote && hasPrice(company) ? '<p class="card-metric-note">' + escapeHTML(company.priceNote) + '</p>' : '') + '</div>' +
-      '<div><dt>Asiakasarviot</dt><dd>Avautuvat myöhemmin</dd></div></dl>' +
-      '<h3>Yhteys suoraan yritykseen</h3><p>Varmista yritykseltä saatavuus, tarkka palvelusisältö ja kokonaishinta. Sopimus syntyy sinun ja valitsemasi yrityksen välille.</p>' +
-      '<div class="profile-contact">' + actions + '</div>' +
-      (email ? '<p>Tarjouspyyntö avataan luonnoksena omaan sähköpostiohjelmaasi. Tarkistat ja lähetät viestin siellä itse.</p>' : '<p>Yrityksen julkista sähköpostiosoitetta ei ole vahvistettu tähän profiiliin. Voit soittaa tai käyttää yrityksen omaa yhteydenottolomaketta sen verkkosivulla.</p>') +
-      '<p class="profile-source">Profiili on koottu julkisista tiedoista' + (checked ? '. Tiedot tarkistettu ' + escapeHTML(checked) : '') + '. ' + (source ? '<a href="' + escapeHTML(source) + '" target="_blank" rel="noopener noreferrer">Katso alkuperäinen lähde <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></a>' : '') + '<br>Yrityslistan tiedot eivät ole laatutodistus tai lupaus palvelun saatavuudesta.</p>';
-    openDialog(company.name, content);
+    var contact = emailFor(company) ? '<button type="button" class="button button-dark" data-action="quote" data-id="'+escapeHTML(company.id)+'">Pyydä tarjous '+arrow+'</button>' : sourceLink(company.website,'Pyydä tarjous yritykseltä','button button-dark');
+    if (phoneFor(company)) contact+='<a class="button button-outline" href="tel:'+escapeHTML(phoneFor(company))+'">Soita '+escapeHTML(company.phone)+'</a>';
+    var html = '<p class="profile-intro">'+escapeHTML(company.description||'')+'</p><div class="profile-contact">'+contact+sourceLink(company.website,'Yrityksen verkkosivu','button button-outline')+'</div><div class="profile-rating-row"><div>'+reviewMarkup(company,true)+'</div><button type="button" class="profile-score" data-action="evidence" data-id="'+escapeHTML(company.id)+'"><strong>'+transparencyLabel(company)+'</strong><span>Tietojen avoimuus</span></button></div><h3>Hinta ja ehdot</h3>'+priceDetail(company)+alternatePriceMarkup(company)+'<details class="profile-details"><summary>Palvelut ja toiminta-alueet</summary><dl class="detail-rows"><div><dt>Palvelut</dt><dd>'+company.services.map(function(key){return escapeHTML(serviceLabel(key));}).join(', ')+'</dd></div><div><dt>Alueet</dt><dd>'+escapeHTML(company.areas.join(', '))+'</dd></div></dl></details><details class="profile-details"><summary>Tietojen avoimuuden perusteet</summary>'+evidenceMarkup(company)+'</details><div class="own-review-note"><strong>Palvelun omat asiakasarviot</strong><p>Kerääminen avataan, kun siivouskokemuksen varmennus ja arvioiden käsittely ovat käytössä.</p><button class="inline-button" type="button" data-open="own-reviews">Näin arviot toimivat</button></div><p class="profile-source">'+sourceLink(sourceURL(company),'Yritystietojen lähde')+' · tarkistettu '+escapeHTML(dateLabel(company.checkedAt))+'</p>';
+    openDialog(company.name,html);
   }
-
   function showComparison() {
-    var companies = Array.from(state.selected).map(companyById).filter(Boolean);
-    if (companies.length < 2) return;
-    var rows = [
-      ['Palvelut', function (company) { return company.services.map(function (key) { return escapeHTML(serviceLabel(key)); }).join('<br>'); }],
-      ['Toiminta-alueet', function (company) { return escapeHTML(company.areas.join(', ')); }],
-      ['Hintatieto', function (company) { return '<strong>' + escapeHTML(priceLabel(company)) + '</strong>' + (hasPrice(company) && company.priceNote ? '<br>' + escapeHTML(company.priceNote) : ''); }],
-      ['Asiakasarviot', function () { return 'Avautuvat myöhemmin'; }],
-      ['Tietojen tarkistus', function (company) { return escapeHTML(dateLabel(company.checkedAt) || 'Julkiset verkkosivut'); }],
-      ['Yhteydenotto', function (company) { return '<button type="button" class="button button-dark" data-action="profile" data-id="' + escapeHTML(company.id) + '">Avaa profiili <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></button>'; }]
+    var companies=Array.from(state.selected).map(companyById).filter(Boolean); if(companies.length<2)return;
+    var rows=[
+      ['Tuntihinta / palvelu',function(company){return '<strong>'+escapeHTML(priceLabel(company))+'</strong><br><span class="metric-detail">'+escapeHTML(priceNotes(offerFor(company)))+'</span>';}],
+      ['Google ja muut lähdearviot',function(company){return reviewMarkup(company,false);}],
+      ['Tietojen avoimuus',function(company){return '<button class="inline-button" type="button" data-action="evidence" data-id="'+escapeHTML(company.id)+'">'+transparencyLabel(company)+' · näytä perusteet</button>';}],
+      ['Käyntimaksu',function(company){var o=offerFor(company);return o&&typeof o.visitFee==='number'?money(o.visitFee)+' €':'Varmista yritykseltä';}],
+      ['Minimiveloitus',function(company){var o=offerFor(company);return o&&typeof o.minimumHours==='number'?money(o.minimumHours)+' h':'Varmista yritykseltä';}],
+      ['Palvelun ehdot',function(company){var o=offerFor(company);return escapeHTML(o&&o.conditions||'Tarkista yrityksen tarjous.');}],
+      ['Yhteydenotto',function(company){return '<button type="button" class="button button-dark" data-action="'+(emailFor(company)?'quote':'profile')+'" data-id="'+escapeHTML(company.id)+'">'+(emailFor(company)?'Pyydä tarjous':'Avaa tiedot')+' '+arrow+'</button>';}]
     ];
-    var html = '<p class="comparison-note">Vertailussa näkyvät yritysten julkiset tiedot. Pienellä näytöllä voit vierittää taulukkoa sivusuunnassa.</p><div class="comparison-scroller" tabindex="0" role="region" aria-label="Yritysten vertailutaulukko"><table class="comparison-table"><thead><tr><th scope="col">Vertailutieto</th>' +
-      companies.map(function (company) { return '<th scope="col">' + escapeHTML(company.name) + '</th>'; }).join('') +
-      '</tr></thead><tbody>' + rows.map(function (row) { return '<tr><th scope="row">' + row[0] + '</th>' + companies.map(function (company) { return '<td>' + row[1](company) + '</td>'; }).join('') + '</tr>'; }).join('') +
-      '</tbody></table></div><div class="info-panel">Tuntihinta ei yksin kerro kokonaishintaa. Varmista tarjouksesta myös minimiveloitus, matkat, aineet ja välineet sekä mahdolliset lisäkulut.</div>';
-    openDialog('Sinun yritysvertailusi', html, true);
+    var html='<p class="comparison-note">'+escapeHTML(serviceLabel(el.service.value)||'Kaikki palvelut')+(el.area.value.trim()?' · '+escapeHTML(el.area.value.trim()):'')+' · '+escapeHTML(basisLabel())+'. Tuntihinnat ennen mahdollisia käynti- ja matkakuluja.</p><div class="comparison-scroller" tabindex="0" role="region" aria-label="Yritysten vertailutaulukko"><table class="comparison-table"><thead><tr><th scope="col">Vertailutieto</th>'+companies.map(function(company){return '<th scope="col">'+escapeHTML(company.name)+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(row){return '<tr><th scope="row">'+row[0]+'</th>'+companies.map(function(company){return '<td>'+row[1](company)+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
+    openDialog('Sinun yritysvertailusi',html,true);
   }
-
   function showQuote(company) {
     if (!company || !emailFor(company)) return;
     var selectedService = company.services.includes(el.service.value) ? el.service.value : company.services[0];
@@ -242,6 +377,8 @@
       '<div class="form-submit"><button class="button button-dark" type="submit">Avaa sähköpostiluonnos <svg class="icon-arrow" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M5 5h10v10"/></svg></button><button class="button button-outline" type="button" data-action="copy-quote">Kopioi tarjouspyyntö</button></div>' +
       '<p id="quote-status" class="quote-status" role="status" aria-live="polite">Viestiä ei lähetetä automaattisesti. Tarkista ja lähetä luonnos sähköpostiohjelmassasi.</p></form>';
     openDialog('Tarjouspyyntö: ' + company.name, html);
+    var frequencyField = document.getElementById('quote-frequency');
+    if (frequencyField) frequencyField.value = state.kind === 'recurring' ? frequencyLabel() : 'Kertasiivous';
   }
 
   function quoteDetails(form) {
@@ -307,14 +444,38 @@
     if (type === 'company') {
       openDialog('Oma yritysprofiili — tulossa', '<p class="profile-intro">Hyvä työ ansaitsee löytyä. Yritysprofiilin hallinta on suunnitteilla 50 euron vuosihinnalla.</p><div class="info-panel"><strong>50 € / vuosi</strong><p>Itsepalvelu ja maksaminen eivät ole vielä avoinna. Tässä julkaisussa ei voi tehdä tilausta eikä maksuja veloiteta.</p></div><h3>Mitä profiilin hallintaan kuuluu?</h3><ul><li>Yrityksen kuvauksen, palvelujen ja toiminta-alueiden muokkaaminen.</li><li>Hinnaston, kuvien ja yhteystietojen päivittäminen.</li><li>Profiilin tietojen hallinta varmennetulla yritystunnuksella.</li></ul><h3>Näkyvyys ja arviot</h3><p>Perusprofiili ja hakutuloksissa näkyminen ovat maksuttomia. Vuosimaksu koskee profiilin hallintaa. Maksaminen ei paranna asiakasarvosanaa tai orgaanista hakusijoitusta.</p><p>Yritystietoja kerätään tällä hetkellä julkisista lähteistä. Profiilin lähde ja tarkistuspäivä näytetään avoimesti.</p><button type="button" class="button button-dark" data-action="close-dialog">Selvä</button>');
     } else if (type === 'methodology') {
-      openDialog('Näin vertailu toimii', '<h3>Haku ja järjestys</h3><p>Haku rajaa yrityksiä valitsemasi palvelun, kaupungin ja mahdollisen nimihaun perusteella. Oletusjärjestys on aakkosellinen. Hintajärjestyksessä numeerisen hintatiedon sisältävät yritykset näkyvät ensin, pienimmästä suurimpaan. Puuttuvaa hintaa ei arvioida.</p><h3>Tietojen alkuperä</h3><p>Palvelut, toiminta-alueet ja yhteystiedot kootaan yritysten julkisilta verkkosivuilta. Profiilissa näytetään lähde ja tarkistuspäivä. Yrityslista täydentyy, eikä ensimmäinen julkaisu kata koko markkinaa.</p><h3>Asiakasarviot ja laatupisteet</h3><p>Arvostelujärjestelmä ei ole vielä avoinna. Siksi yrityksille ei näytetä tekaistuja tähtiä, arvosanoja tai suositusjärjestystä. Arviointiperusteet ja kokemusten varmennustapa julkaistaan ennen arvostelujen avaamista.</p><div class="info-panel">Yrityksen oma markkinointiteksti ei ole näyttö työn laadusta. Hintatieto, palvelusisältö ja asiakkaiden kokemukset käsitellään erillisinä tietoina.</div><h3>Sinä valitset vastaanottajan</h3><p>Selaaminen ei lähetä yhteystietojasi yrityksille. Sähköpostiluonnos avataan yhdelle itse valitsemallesi yritykselle. Vasta sinä lähetät viestin omasta sähköpostistasi.</p><h3>Yritysten vuosimaksu</h3><p>Suunniteltu 50 euron vuosimaksu koskee profiilin hallintaa. Se ei tuo yritykselle parempaa arvosanaa tai etusijaa hakutuloksissa.</p>');
+      openDialog('Mihin vertailu perustuu?', '<h3>Kolme erillistä näkökulmaa</h3><p><strong>Asiakkaiden kokemukset:</strong> lähteeseen yhdistetty arvosana, arvioiden määrä ja toimipiste. Yrityksen itse julkaisema Google-luku merkitään yrityksen ilmoittamaksi. Se ei ole palvelumme varmentama asiakasarvio.</p><p><strong>Tietojen avoimuus:</strong> tarkistuslista hinnastosta, palvelun sisällöstä, lisäkuluista, sopimusehdoista, yrityksen tunnistetiedoista, yhteystiedoista ja palvelulupauksesta. Löytynyt tieto saa yhden pisteen ja osittainen puoli pistettä. Soveltumattomat kohdat poistetaan jakajasta.</p><p><strong>Hintataso:</strong> saman palvelun ja valitun siivoustiheyden julkaistut verolliset tuntihinnat. Pienempi tuntihinta ei yksin osoita parempaa hinta-laatusuhdetta.</p><div class="info-panel">Hintalaatua arvioidaan yhdessä hinnan, asiakkaiden kokemusten ja ehtojen avulla. Avoimuuspisteet kuvaavat julkaistujen tietojen selkeyttä; työn laatu selviää toteutuneista asiakaskokemuksista.</div><h3>Hintapuntarin otos</h3><p>Mediaani näytetään, kun kaupungista ja valitusta palvelusta löytyy vähintään kolme vertailukelpoista yritystä. Jokaiselta yritykseltä otetaan yksi sopiva hinta. Hintapuntari kattaa mukana olevat hinnastot, ei koko alueen markkinaa. Alkaen-hinnat merkitään. Käynti- ja matkakulut eivät sisälly tuntihintojen mediaaniin.</p><h3>Hakujärjestys</h3><p>Oletuksena yritykset ovat aakkosjärjestyksessä. Voit järjestää tulokset verollisen tuntihinnan tai tietojen avoimuuden mukaan. Puuttuvia ja epävarmoja arvoja ei arvata. Yrityksen maksama profiilin vuosimaksu ei paranna pisteitä tai hakusijoitusta.</p>');
+    } else if (type === 'benchmark') {
+      var b = state.benchmark;
+      var offers = b && b.offers || [];
+      var html = '<p>'+escapeHTML(serviceLabel(el.service.value)||'Kaikki palvelut')+' · '+escapeHTML(el.area.value.trim()||'Valitse kaupunki')+' · '+escapeHTML(basisLabel())+'</p>';
+      if (b && b.eligible) html += '<div class="info-panel"><strong>Mediaani '+money(b.median)+' €/h</strong><p>'+b.n+' yritystä · vaihteluväli '+money(b.min)+'–'+money(b.max)+' €/h</p></div>';
+      else html += '<div class="info-panel">'+escapeHTML(b && b.reason || 'Valitse kaupunki nähdäksesi sen hintatiedot.')+'</div>';
+      if (offers.length) html += '<ul class="benchmark-sources">'+offers.map(function(o){return '<li><div><strong>'+escapeHTML(o.name)+'</strong><span>'+escapeHTML(dateLabel(o.checkedAt))+'</span></div><strong>'+(o.isFrom?'alk. ':'')+money(o.amount)+' €/h</strong>'+sourceLink(o.sourceUrl,'Hinnasto')+'</li>';}).join('')+'</ul>';
+      html += '<h3>Näin luku lasketaan</h3><p>Hinnat järjestetään pienimmästä suurimpaan. Mediaani on keskimmäinen arvo tai kahden keskimmäisen keskiarvo. Laskennassa on yksi vahvistettu, arvonlisäveron sisältävä tuntihinta yritystä kohti, samalle palvelulle, kaupungille ja siivoustiheydelle.</p><p>Tämä on mukana olevien yritysten hinnasto-otos. Alkaen-hinnat voivat olla ehdollisia. Tuntihinta ei sisällä mahdollisia käynti-, matka- tai muita erillisiä maksuja eikä kotitalousvähennystä.</p>';
+      openDialog('Hintapuntarin perusteet',html);
+    } else if (type === 'own-reviews') {
+      openDialog('Omat, varmennetut asiakasarviot', '<p class="profile-intro">Tavoitteena ovat aidot kokemukset toteutuneesta siivouksesta.</p><div class="info-panel"><strong>Arvioiden vastaanotto valmistellaan erikseen.</strong><p>Tässä vaiheessa palvelu ei vielä vastaanota tai julkaise omia asiakasarvioita. Näkyvät ulkopuoliset arviot pidetään niistä erillään.</p></div><h3>Mitä arvioidaan?</h3><ul><li>Työn jälki ja sovittujen tehtävien toteutuminen.</li><li>Täsmällisyys, yhteydenpito ja ongelmien ratkaisu.</li><li>Toteutunut hinta ja asiakkaan kokema hinta-laatusuhde.</li></ul><h3>Miten kokemus varmistetaan?</h3><p>Arvion yhteys toteutuneeseen palveluun ja arvioijan yhteystieto tarkistetaan yksityisesti. Henkilötiedot, tarkka kotiosoite ja lasku eivät tule julkiseen arvioon. Yritys voi vastata arvioon, mutta maksaminen ei anna oikeutta poistaa asiallista palautetta.</p><p>Varmennustapa, tietosuoja ja moderointikäytännöt julkaistaan ennen keräämisen avaamista.</p>');
     } else if (type === 'privacy') {
       openDialog('Tietosuoja tässä julkaisussa', '<h3>Haku ilman käyttäjätiliä</h3><p>Voit selata ja vertailla yrityksiä ilman kirjautumista. Sivusto ei käytä analytiikkaevästeitä tai markkinointiseurantaa eikä tallenna hakuja tai vertailuvalintoja selaimen pysyvään tallennustilaan.</p><h3>Tarjouspyyntö</h3><p>Lomakkeen tiedot käsitellään selaimessasi sähköpostiluonnoksen muodostamista varten. Sivusto ei lähetä niitä palvelimelle eikä yritykselle. Kun avaat luonnoksen, tiedot siirtyvät valitsemaasi sähköpostiohjelmaan. Lähetät viestin siellä itse.</p><h3>Ulkoiset palvelut</h3><p>Sivusto julkaistaan GitHub Pages -palvelussa, joka toimittaa sivun ja siihen kuuluvat tiedostot. Yritysten sivuille, GitHub-palautteeseen tai sähköpostiohjelmaan siirtyessä sovelletaan myös kyseisen palvelun omia käytäntöjä.</p><h3>Julkiset yritystiedot ja palaute</h3><p>Yritystiedot on koottu profiileissa mainituista julkisista lähteistä. Tietovirheistä voi ilmoittaa sivun alalaidan GitHub-linkin kautta. GitHub-ilmoitus on julkinen: älä lisää siihen omia tai muiden henkilötietoja, asiakastietoja tai tarjouspyyntöjä.</p><div class="info-panel">Asiakastilit, arvioiden lähettäminen ja yritysten maksullinen hallinta avautuvat myöhemmin. Niiden henkilötietojen käsittelyä koskevat tiedot julkaistaan ennen käyttöönottoa.</div>');
     }
   }
 
   function setupEvents() {
-    el.form.addEventListener('submit', function (event) { event.preventDefault(); applyFilters(); scrollToResults(); });
+    el.form.addEventListener('submit', function (event) { event.preventDefault(); var exact = state.cities.find(function(city){return normalise(city)===normalise(el.area.value);}); if(exact)el.area.value=exact; closeCities(); applyFilters(); scrollToResults(); });
+    el.service.addEventListener('change', applyFilters);
+    el.frequency.addEventListener('change', applyFilters);
+    el.area.addEventListener('input', openCities);
+    el.area.addEventListener('focus', openCities);
+    el.area.addEventListener('keydown', function(event){
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){event.preventDefault();moveCity(event.key==='ArrowDown'?1:-1);}
+      else if(event.key==='Enter'&&!el.cityList.hidden&&state.activeCity>=0){event.preventDefault();chooseCity(state.suggestions[state.activeCity]);}
+      else if(event.key==='Enter'&&!el.cityList.hidden&&state.suggestions.length===1){event.preventDefault();chooseCity(state.suggestions[0]);}
+      else if(event.key==='Escape'){event.preventDefault();closeCities();}
+      else if(event.key==='Tab')closeCities();
+    });
+    el.cityList.addEventListener('pointerdown',function(event){if(event.target.closest('[data-city]'))event.preventDefault();});
+    el.clearCity.addEventListener('click',function(){el.area.value='';applyFilters();el.area.focus();openCities();});
     el.keyword.addEventListener('input', applyFilters);
     el.sort.addEventListener('change', applyFilters);
     el.openCompare.addEventListener('click', showComparison);
@@ -325,8 +486,11 @@
       if (event.target.matches('[data-compare]')) toggleComparison(event.target.dataset.compare, event.target.checked);
     });
     document.addEventListener('click', function (event) {
-      var button = event.target.closest('[data-action], [data-service], [data-open], [data-clear]');
+      if (!event.target.closest('.location-field')) closeCities();
+      var button = event.target.closest('[data-action], [data-service], [data-open], [data-clear], [data-city], [data-kind]');
       if (!button) return;
+      if (button.hasAttribute('data-city')) { chooseCity(button.dataset.city); return; }
+      if (button.hasAttribute('data-kind')) { state.kind=button.dataset.kind; document.querySelectorAll('[data-kind]').forEach(function(node){var active=node.dataset.kind===state.kind;node.classList.toggle('is-active',active);node.setAttribute('aria-pressed',String(active));}); applyFilters(); return; }
       if (button.hasAttribute('data-service')) {
         el.service.value = button.dataset.service;
         applyFilters(); scrollToResults(); return;
@@ -341,6 +505,7 @@
       if (button.dataset.open) { showInformation(button.dataset.open); return; }
       switch (button.dataset.action) {
         case 'profile': profile(companyById(button.dataset.id)); break;
+        case 'evidence': var company=companyById(button.dataset.id); if(company)openDialog(company.name+' — tietojen avoimuus',evidenceMarkup(company)); break;
         case 'quote': showQuote(companyById(button.dataset.id)); break;
         case 'copy-quote': copyQuote(); break;
         case 'remove-compare': toggleComparison(button.dataset.id, false); break;
@@ -389,6 +554,11 @@
       form: document.getElementById('search-form'),
       service: document.getElementById('service-select'),
       area: document.getElementById('area-input'),
+      cityList: document.getElementById('city-suggestions'),
+      clearCity: document.getElementById('clear-city'),
+      frequency: document.getElementById('frequency-select'),
+      frequencyControl: document.getElementById('frequency-control'),
+      benchmark: document.getElementById('hintapuntari'),
       keyword: document.getElementById('company-search'),
       sort: document.getElementById('sort-select'),
       grid: document.getElementById('company-grid'),
