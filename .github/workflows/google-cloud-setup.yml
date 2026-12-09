@@ -1,0 +1,90 @@
+name: Google Cloud setup
+
+on:
+  workflow_dispatch:
+    inputs:
+      provider:
+        description: "Public Workload Identity Provider URI printed by the owner's setup"
+        required: false
+        type: string
+      mode:
+        description: "Inspect only, or prepare the restricted browser key"
+        type: choice
+        options: [inspect, configure]
+        default: inspect
+  push:
+    branches: [main]
+    paths:
+      - config/google-cloud.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: google-cloud-setup
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository_id == '1490247816' && github.repository_owner_id == '312113495' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      ready: ${{ steps.settings.outputs.ready }}
+      provider: ${{ steps.settings.outputs.provider }}
+      mode: ${{ steps.settings.outputs.mode }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the exact project and workflow
+        id: settings
+        env:
+          INPUT_PROVIDER: ${{ inputs.provider || '' }}
+          INPUT_MODE: ${{ inputs.mode || '' }}
+        run: python3 scripts/configure-google-cloud.py --validate-workflow
+      - name: Waiting for owner authorization
+        if: steps.settings.outputs.ready != 'true'
+        run: |
+          echo '### Google Cloud authorization is not active yet' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Project: siivouspalvelut-517219. No Cloud call was made. Run the reviewed owner bootstrap first.' >> "$GITHUB_STEP_SUMMARY"
+
+  prepare:
+    needs: validate
+    if: needs.validate.outputs.ready == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Use the owner's project-scoped authorization
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        with:
+          workload_identity_provider: ${{ needs.validate.outputs.provider }}
+          service_account: siivouspalvelut-github@siivouspalvelut-517219.iam.gserviceaccount.com
+          project_id: siivouspalvelut-517219
+          create_credentials_file: true
+          cleanup_credentials: true
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Inspect or prepare the restricted browser key
+        env:
+          INPUT_PROVIDER: ${{ needs.validate.outputs.provider }}
+          INPUT_MODE: ${{ needs.validate.outputs.mode }}
+        run: python3 scripts/configure-google-cloud.py --output-dir "$RUNNER_TEMP/siivouspalvelut-google"
+      - name: Preserve only the report and disabled browser configuration
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: siivouspalvelut-google-setup
+          path: |
+            ${{ runner.temp }}/siivouspalvelut-google/google-cloud-report.json
+            ${{ runner.temp }}/siivouspalvelut-google/google-ratings.disabled.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Record next step
+        run: |
+          echo '### Google setup completed' >> "$GITHUB_STEP_SUMMARY"
+          echo 'The report and optional browser configuration are in the artifact. The website has not been changed; live ratings remain disabled pending verification.' >> "$GITHUB_STEP_SUMMARY"

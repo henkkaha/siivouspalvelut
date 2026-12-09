@@ -5,3 +5,5 @@ __pycache__/
 .env.*
 playwright-report/
 test-results/
+gha-creds-*.json
+google-cloud-output/

@@ -72,3 +72,11 @@ Omaa siivouspalvelut.fi-verkkotunnusta ei ole vielä liitetty. CNAME-tiedostoa e
 Tarjouspyyntö avaa asiakkaan sähköpostiohjelman; asiakas lähettää itse. Palvelinlähetys, yritystunnukset, 50€/vuosi-maksaminen ja omien arvioiden keräys eivät ole vielä käytössä. Puuttuvaa lähetys- tai maksutoimintoa ei esitetä onnistuneena.
 
 Ei analytiikkaseurantaa, markkinointievästeitä tai tarjouspyyntöjen tallennusta. Hakukriteereissä ei käytetä yhteystietoja. Ulkoisilla yritys- ja Google-sivuilla on omat käytäntönsä. GitHub-palautteet ovat julkisia; sinne ei pidä kirjoittaa asiakastietoja.
+
+## Google Cloudin alkuvaltuutus
+
+Projektin `siivouspalvelut-517219` GitHub-valtuutus on valmisteltu, mutta Google-puolen hyväksyntä ja oikea yhteystesti ovat vielä tekemättä. Omistaja käynnistää kerran tarkistettavan [alkuvaltuutuksen](docs/google-cloud-authorization.md). Se rajaa avaimettoman palvelutilin käytön tämän repositorion päähaaran nimettyyn työnkulkuun.
+
+`Google Cloud setup` tarkistaa julkisen `config/google-cloud.json`-asetuksen. Tyhjä provider estää kaikki Google-kutsut. Valtuutuksen jälkeen `inspect` vain lukee tilan; `configure` ottaa käyttöön Maps JavaScriptin ja Places UI Kitin sekä luo valmiiksi sivustoon ja näihin API-palveluihin rajatun selainavaimen. Tulos on erillinen artefakti, jonka Google-näyttö on pois päältä. Sivuston aktivointi tehdään tarkistuksen jälkeen erillisenä julkaisuna.
+
+Paikalliset valtuutusrajatarkistukset: `python -m unittest discover -s tests -p test_google_cloud_setup.py` ja `python tests/google-cloud-bootstrap-checks.py`. Nämä eivät ota yhteyttä Googleen.

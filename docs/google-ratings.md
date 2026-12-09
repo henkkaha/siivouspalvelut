@@ -79,3 +79,11 @@ node --test tests/google-ratings.test.js tests/google-place-discovery.test.mjs
 ```
 
 Todellisen avaimen ja käyttöönoton puuttuessa näiden testien onnistuminen ei ole väite siitä, että Googlen arvosteluluvut olisi jo saatu sivustolle.
+
+## Projektikohtainen käyttöönotto valmisteltu
+
+Kohde on `siivouspalvelut-517219`. [Omistajan alkuvaltuutus](google-cloud-authorization.md) yhdistää rajatun GitHub-työnkulun avaimettomaan Google-palvelutiliin. Valmistelun tila on `config/google-cloud.json`-tiedostossa. Providerin puuttuessa työnkulku ei ota yhteyttä Googleen.
+
+Varsinaisen selainavaimen palvelurajaukset ovat `maps-backend.googleapis.com` ja `placewidgets.googleapis.com`. Rajattu selainavain toimitetaan tarkistettavassa `google-ratings.disabled.json`-artefaktissa; käyttöoikeustiedostoja ei sisällytetä artefaktiin. Julkista sivustoa ei muuteta tällä automaatiolla.
+
+Places UI Kit Query -palvelun 10 000 maksutonta kuukausipyyntöä ei ole kova kulutuskatto. Omistajan valtuutus, kustannusseuranta ja oikea Google-komponentin testi ovat erillisiä vaiheita.
