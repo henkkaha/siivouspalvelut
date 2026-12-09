@@ -26,7 +26,7 @@ test('turnover classes have exact lower-inclusive boundaries and zero is not mis
 });
 
 test('profitability distinguishes losses, exact zero, ordinary profit, and above ten percent', () => {
-  for (const [margin, profit, label, level] of [[-1, -20000, 'Tappiollinen', 1], [0, 0, 'Nollatulos', 2], [0.1, 2000, 'Kannattava', 2], [10, 200000, 'Kannattava', 2], [10.01, 200200, 'Vahva', 3]]) {
+  for (const [margin, profit, label, level] of [[-1, -20000, 'Tappiollinen', 1], [0, 0, 'Nollatulos', 2], [0.1, 2000, 'Kannattava', 2], [10, 200000, 'Kannattava', 2], [10.01, 200200, 'Todella kannattava', 3]]) {
     const f = facts({ operatingMarginPercent: margin, operatingProfitEur: profit });
     assert.equal(f.profitability.label, label);
     assert.equal(f.profitability.level, level);

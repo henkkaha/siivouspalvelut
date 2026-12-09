@@ -213,7 +213,7 @@
     if (profitability.marginPercent !== null) {
       var sign = margin === 0 && operatingProfit !== null ? Math.sign(operatingProfit) : Math.sign(margin);
       profitability.level = sign < 0 ? 1 : margin > 10 ? 3 : 2;
-      profitability.label = sign < 0 ? 'Tappiollinen' : sign === 0 ? 'Nollatulos' : margin > 10 ? 'Vahva' : 'Kannattava';
+      profitability.label = sign < 0 ? 'Tappiollinen' : sign === 0 ? 'Nollatulos' : margin > 10 ? 'Todella kannattava' : 'Kannattava';
     } else profitability.reason = !appropriate ? 'Ketjun tai konsernin tulosta ei siirretä paikalliselle yritykselle.' : stale ? 'Tilinpäätöstiedot ovat yli kaksi vuotta vanhoja.' : 'Lähteistetty liiketulos tai vertailukelpoinen tilikausi puuttuu.';
     var scopeLabel = { legal_entity: 'Yhtiön tiedot', group: 'Konsernin tiedot', network: 'Ketjun tiedot' }[input.scope] || 'Yhtiö varmistamatta';
     if (input.cardScopeAppropriate === false) scopeLabel = 'Paikallinen yhtiö varmistettava';
@@ -234,7 +234,7 @@
         operatingMarginPercent: margin, reportedOperatingMarginPercent: reportedMargin, marginCalculated: marginCalculated, registeredAt: registeredAt }),
       methodology: {
         size: 'Palvelun oma liikevaihtoluokitus 12 kuukauden tilikaudesta: pieni alle 1 M€, keskisuuri 1–alle 10 M€, suuri vähintään 10 M€. Tämä ei ole virallinen pk-yritysluokitus.',
-        profitability: 'Liiketulos suhteessa liikevaihtoon: tappiollinen alle 0 %, kannattava yli 0–10 %, vahva yli 10 %. Tarkka nollatulos merkitään erikseen. Luokat eivät ole toimialan keskiarvoja. Liiketulos on ennen rahoituseriä ja veroja; se ei yksin kuvaa maksukykyä tai siivoustyön laatua.'
+        profitability: 'Liiketulos suhteessa liikevaihtoon: tappiollinen alle 0 %, kannattava yli 0–10 %, todella kannattava yli 10 %. Tarkka nollatulos merkitään erikseen. Luokat eivät ole toimialan keskiarvoja. Liiketulos on ennen rahoituseriä ja veroja; se ei yksin kuvaa maksukykyä tai siivoustyön laatua.'
       }
     };
   }

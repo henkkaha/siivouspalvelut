@@ -6,12 +6,12 @@ Kannattavuusprosentti alla on laskettu ilmoitetusta liikevoitosta / liikevaihdos
 
 | Yritys / Y-tunnus | Tilikausi päättyy | Liikevaihto € | Liikevoitto € | Laskettu marginaali | Koko | Kannattavuus | Yhtiön alku |
 |---|---|---:|---:|---:|---|---|---|
-| Ametro Oy · 2499036-0 | 12/2025 | 4 375 000 | 550 000 | 12,57 % | Keskisuuri | Vahva | Rekisteröity 2013 |
+| Ametro Oy · 2499036-0 | 12/2025 | 4 375 000 | 550 000 | 12,57 % | Keskisuuri | Todella kannattava | Rekisteröity 2013 |
 | Freska Finland Oy · 3246808-9 | 12/2025 | 5 353 000 | 161 000 | 3,01 % | Keskisuuri | Kannattava | Rekisteröity 2021 |
 | Helgi Palvelut Oy · 2930334-7 | 12/2025 | 324 165 | 7 443 | 2,3 % | Pieni | Kannattava | Rekisteröity 2018 |
-| Sahera Koti Puhtaaksi Oy · 2395527-2 | 12/2025 | 11 373 000 | 1 411 000 | 12,41 % | Suuri | Vahva | Perustettu 2011 |
+| Sahera Koti Puhtaaksi Oy · 2395527-2 | 12/2025 | 11 373 000 | 1 411 000 | 12,41 % | Suuri | Todella kannattava | Perustettu 2011 |
 | Kotirinki Oy · 1784293-3 | 12/2025 | 4 158 000 | −51 000 | −1,23 % | — | — | Paikallinen yhtiö varmistettava |
-| Kotova Oy · 2947291-7 | 03/2026 | 3 654 000 | 690 000 | 18,88 % | Keskisuuri | Vahva | Rekisteröity 2018 |
+| Kotova Oy · 2947291-7 | 03/2026 | 3 654 000 | 690 000 | 18,88 % | Keskisuuri | Todella kannattava | Rekisteröity 2018 |
 | Lempi kodinhoito Oy · 3141130-4 | 12/2025 | 8 300 000 | −178 000 | −2,14 % | Keskisuuri | Tappiollinen | Rekisteröity 2020 |
 | N-Clean Oy · 1009938-2 | 12/2025 | 73 578 000 | 3 060 000 | 4,16 % | Suuri | Kannattava | Rekisteröity 1995 |
 | Siskon Siivous Oy · 0977912-9 | 12/2025 · 11 kk | 35 733 000 | 2 550 000 | 7,14 % | — | Kannattava | Perustettu 1994 |

@@ -28,7 +28,7 @@ Palvelu ei vielä vastaanota omia asiakasarvioita. Jatkossa ne pidetään erill�
 
 ## Talous- ja taustatiedot
 
-Yhdeksän yrityksen lähteistetyt taloustiedot on lisätty. Kokoluokka käyttää 12 kuukauden liikevaihtoa: pieni alle 1 M€, keskisuuri 1–alle 10 M€, suuri vähintään 10 M€. Kannattavuus käyttää samasta tilikaudesta laskettua liikevoittoa / liikevaihtoa: tappiollinen alle 0 %, kannattava yli 0–10 %, vahva yli 10 %. Tarkka nollatulos nimetään erikseen. Nämä ovat palvelun omia luokkia, eivät toimialan keskiarvoja.
+Yhdeksän yrityksen lähteistetyt taloustiedot on lisätty. Kokoluokka käyttää 12 kuukauden liikevaihtoa: pieni alle 1 M€, keskisuuri 1–alle 10 M€, suuri vähintään 10 M€. Kannattavuus käyttää samasta tilikaudesta laskettua liikevoittoa / liikevaihtoa: tappiollinen alle 0 %, kannattava yli 0–10 %, todella kannattava yli 10 %. Tarkka nollatulos nimetään erikseen. Nämä ovat palvelun omia luokkia, eivät toimialan keskiarvoja.
 
 Kotiringin ketjuyhtiön lukuja ei siirretä paikalliselle yrittäjälle. Siskon Siivouksen poikkeavaa jaksoa ei vuositasoiteta kokoluokaksi. Brändihistoria ja nykyisen Y-tunnuksen ikä erotetaan. Kaikkien tietojen lähteet ja rajaukset: [data/financial-sources.md](data/financial-sources.md).
 
